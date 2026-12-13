@@ -1,0 +1,1754 @@
+# Fream API reference texts
+#
+# Read by tools/build.py, joined with the endpoints found in the code
+#   ## English group name | German group name      starts a group, "en:" and "de:" lines below describe it
+#   ### METHOD /path                               one endpoint, must exist in the code
+#   title: English | German                        short summary
+#   en: / de:                                      explanation, several lines are joined
+#   right: key, key                                rights the endpoint checks, overrides the detected ones
+#   rightnote: English | German                    how the rights are checked, if not simply all of them
+#   public: true                                   no login needed
+#   param: name | English | German                 explanation of a path, query or form parameter
+#   body: {"key": "value"}                         example request body, one line of JSON
+#   bodytype: multipart                            form upload instead of JSON
+#   response: {"key": "value"}                     example response, one line of JSON or plain text
+#                                                  (empty), (file), (zip file), (image), (HTML page) become a sentence
+#   200: English | German                          one response code, 401 and 403 are added automatically
+#   hidden: true                                   not shown in the reference
+#
+# Short, simple sentences, no game titles or company names
+
+## System | System
+en: Version information and server control.
+de: Versionsinfos und Steuerung des Servers.
+
+### GET /api/info
+title: Server version | Server-Version
+en: Returns the name, the version of the server and the version of the plugin API. Clients and plugins use it to check what the server supports.
+de: Liefert den Namen, die Version des Servers und die Version der Plugin-API. Clients und Plugins prüfen damit, was der Server kann.
+public: true
+response: {"name": "Fream", "version": "0.7.0", "pluginApiVersion": "1.4"}
+200: Version information. | Versionsinfos.
+
+### GET /api/valid
+title: Is this a Fream server | Ist das ein Fream Server
+en: The client calls this endpoint when a server address is entered. If the answer is the text below, the address points to a Fream server.
+de: Der Client ruft diesen Endpunkt auf, wenn man eine Serveradresse eingibt. Kommt der Text unten zurück, ist es ein Fream Server.
+public: true
+response: Valid Fream Backend Server
+200: The address is a Fream server. | Die Adresse ist ein Fream Server.
+
+### POST /api/admin/system/restart
+title: Restart the server | Server neu starten
+en: Restarts the server inside the running process. Plugins that were installed, removed or updated in the meantime are taken over. The answer comes before the restart starts.
+de: Startet den Server im laufenden Prozess neu. Dabei werden Plugins übernommen, die inzwischen installiert, entfernt oder aktualisiert wurden. Die Antwort kommt, bevor der Neustart beginnt.
+response: {"restarting": true}
+202: The restart begins in half a second. | Der Neustart beginnt in einer halben Sekunde.
+409: A restart is already running, or the server was not started through its main class. | Ein Neustart läuft schon oder der Server wurde nicht über seine Main Class gestartet.
+
+### GET /error
+hidden: true
+
+## Authentication | Anmeldung
+en: Login with name and password, Quick Connect for devices without a keyboard, and token checks. Every other endpoint expects the token in the header `Authorization: Bearer <token>`. Streams may pass it as query parameter `token` instead.
+de: Anmeldung mit Name und Passwort, Schnelles Anmelden für Geräte ohne Tastatur und die Prüfung des Tokens. Alle anderen Endpunkte erwarten den Token im Header `Authorization: Bearer <token>`. Streams dürfen ihn stattdessen als Query Parameter `token` mitgeben.
+
+### POST /api/auth/login
+title: Log in | Anmelden
+en: Logs a user in with name and password and returns a JWT. The token holds no rights. The server looks them up with every request, so changes and locks apply at once. SSO accounts cannot log in here.
+de: Meldet einen Nutzer mit Name und Passwort an und liefert ein JWT. Der Token enthält keine Rechte. Der Server liest sie bei jeder Anfrage neu, damit Änderungen und Sperren sofort gelten. SSO-Konten können sich hier nicht anmelden.
+public: true
+body: {"username": "alice", "password": "secret"}
+response: {"token": "eyJhbGciOiJIUzI1NiJ9...", "expiresAt": 1795000000000, "userId": "6f1d2c4e-8a1b-4c7e-9d2f-1a2b3c4d5e6f"}
+200: Logged in. | Angemeldet.
+401: Wrong name or password, or the account is an SSO account. | Name oder Passwort falsch oder es ist ein SSO-Konto.
+403: The account is locked (`ACCOUNT_LOCKED`) or has no role (`NO_ROLE`). Only said after the right password. | Das Konto ist gesperrt (`ACCOUNT_LOCKED`) oder hat keine Rolle (`NO_ROLE`). Das wird erst nach dem richtigen Passwort gesagt.
+
+### POST /api/auth/register
+title: Register | Registrieren
+en: Creates a new account with name and password. The new user gets the roles marked "assign to new users". Admins can switch registration off in the settings (`registration_enabled`).
+de: Legt ein neues Konto mit Name und Passwort an. Der neue Nutzer bekommt die Rollen, die für neue Nutzer markiert sind. Admins können die Registrierung in den Einstellungen abschalten (`registration_enabled`).
+public: true
+body: {"username": "alice", "password": "secret"}
+response: {"message": "Registration successfully"}
+200: Account created. | Konto angelegt.
+400: Name or password missing (`INVALID_FORM`). | Name oder Passwort fehlt (`INVALID_FORM`).
+401: The name is taken. | Der Name ist vergeben.
+403: Registration is switched off (`REGISTRATION_DISABLED`). | Die Registrierung ist abgeschaltet (`REGISTRATION_DISABLED`).
+
+### GET /api/auth/exists
+title: Is a name taken | Ist ein Name vergeben
+en: Tells the login form whether a name exists and whether registration is open. The form then offers "log in" or "register".
+de: Sagt dem Login-Formular, ob ein Name existiert und ob die Registrierung offen ist. Das Formular bietet dann "Anmelden" oder "Registrieren" an.
+public: true
+param: username | Name typed in the form | Im Formular eingegebener Name
+response: {"exists": true, "registrationEnabled": true}
+200: Answer. | Antwort.
+
+### GET /api/auth/validate
+title: Check the token | Token prüfen
+en: Answers 200 while the token is valid and the account may log in. Clients call it at start to decide whether to show the login.
+de: Antwortet mit 200, solange der Token gültig ist und das Konto sich anmelden darf. Clients rufen das beim Start auf und entscheiden so, ob sie den Login zeigen.
+response: {"status": "valid"}
+200: Token valid. | Token gültig.
+
+### GET /api/auth/currentID
+title: Own user id | Eigene User ID
+en: Returns the id of the logged in user.
+de: Liefert die ID des angemeldeten Nutzers.
+response: "6f1d2c4e-8a1b-4c7e-9d2f-1a2b3c4d5e6f"
+200: The id. | Die ID.
+
+### POST /api/auth/quick/start
+title: Start Quick Connect | Schnelles Anmelden starten
+en: A device without keyboard asks for a short code. The user enters it on a device that is already logged in. The device then polls with the session key until the login is approved.
+de: Ein Gerät ohne Tastatur fordert einen kurzen Code an. Der Nutzer gibt ihn auf einem Gerät ein, das schon angemeldet ist. Das neue Gerät fragt danach mit dem Session-Key nach, bis die Anmeldung bestätigt ist.
+public: true
+body: {"deviceName": "Living room PC"}
+response: {"session": "k3J9...", "code": "K7Q2MX", "expiresInMs": 300000}
+200: Code created. | Code erstellt.
+503: Too many open codes at the moment. | Gerade zu viele offene Codes.
+
+### POST /api/auth/quick/poll
+title: Poll Quick Connect | Schnelles Anmelden abfragen
+en: Asks whether the code was approved. While waiting the status is `pending`. After approval the answer holds a token like the normal login. An unknown or expired session gives `expired`.
+de: Fragt, ob der Code bestätigt wurde. Während des Wartens ist der Status `pending`. Nach der Bestätigung enthält die Antwort einen Token wie beim normalen Login. Eine unbekannte oder abgelaufene Session ergibt `expired`.
+public: true
+body: {"session": "k3J9..."}
+response: {"status": "success", "token": "eyJhbGciOiJIUzI1NiJ9...", "expiresAt": 1795000000000, "userId": "6f1d2c4e-8a1b-4c7e-9d2f-1a2b3c4d5e6f"}
+200: State of the code, with token once approved. | Stand des Codes, nach der Bestätigung mit Token.
+403: The approving account is locked. | Das bestätigende Konto ist gesperrt.
+
+### GET /api/auth/quick/lookup
+title: Look up a code | Code nachschlagen
+en: Shows which device waits behind a code before the user approves it.
+de: Zeigt, welches Gerät hinter einem Code wartet, bevor der Nutzer ihn bestätigt.
+param: code | The code shown on the new device | Der Code auf dem neuen Gerät
+response: {"deviceName": "Living room PC"}
+200: Device found. | Gerät gefunden.
+404: Unknown or expired code (`INVALID_CODE`). | Unbekannter oder abgelaufener Code (`INVALID_CODE`).
+429: Too many wrong codes in a short time (`RATE_LIMITED`). | Zu viele falsche Codes in kurzer Zeit (`RATE_LIMITED`).
+
+### POST /api/auth/quick/approve
+title: Approve a code | Code bestätigen
+en: Logs the waiting device in as the current user.
+de: Meldet das wartende Gerät als aktuellen Nutzer an.
+param: code | The code shown on the new device | Der Code auf dem neuen Gerät
+response: {"deviceName": "Living room PC"}
+200: Approved. The device gets its token with the next poll. | Bestätigt. Das Gerät bekommt seinen Token bei der nächsten Abfrage.
+404: Unknown or expired code (`INVALID_CODE`). | Unbekannter oder abgelaufener Code (`INVALID_CODE`).
+429: Too many wrong codes in a short time (`RATE_LIMITED`). | Zu viele falsche Codes in kurzer Zeit (`RATE_LIMITED`).
+
+## Single Sign On | Single Sign On
+en: Login through an OpenID Connect provider and the management of providers. The desktop client opens the browser for the login and polls for its token.
+de: Anmeldung über einen OpenID Connect Provider und die Verwaltung der Provider. Der Desktop-Client öffnet für die Anmeldung den Browser und fragt danach seinen Token ab.
+
+### GET /api/sso/providers/public
+title: Providers for the login screen | Provider für den Login
+en: Lists the enabled providers with name and banner. Nothing secret is included.
+de: Listet die aktiven Provider mit Name und Banner. Geheime Werte sind nicht enthalten.
+public: true
+response: [{"id": "1c2d3e4f-0000-4000-8000-000000000001", "name": "Company Login", "bannerMediaId": "..."}]
+200: List of providers. | Liste der Provider.
+
+### GET /api/sso/banner/{mediaId}
+title: Banner of a provider | Banner eines Providers
+en: Streams the banner image of a provider. It is public because the login screen shows it before anyone is logged in.
+de: Streamt das Bannerbild eines Providers. Es ist öffentlich, weil der Login es zeigt, bevor jemand angemeldet ist.
+public: true
+response: (image)
+200: The image. | Das Bild.
+404: No banner with this id. | Kein Banner mit dieser ID.
+
+### GET /api/sso/authorize/{providerId}
+title: Start an SSO login | SSO-Login starten
+en: Builds the URL of the provider's login page. The caller opens it in the browser. `state` connects the browser login with the waiting client.
+de: Baut die URL der Login-Seite des Providers. Der Aufrufer öffnet sie im Browser. `state` verbindet die Anmeldung im Browser mit dem wartenden Client.
+public: true
+param: redirectUri | Where the provider sends the browser back to | Wohin der Provider den Browser zurückschickt
+param: state | Random value chosen by the client | Zufallswert des Clients
+response: {"authorizationUrl": "https://login.example.org/authorize?...", "state": "a8f3..."}
+200: URL built. | URL erstellt.
+400: The provider could not be reached or is set up wrong. | Der Provider ist nicht erreichbar oder falsch eingerichtet.
+404: Unknown or disabled provider. | Unbekannter oder abgeschalteter Provider.
+
+### POST /api/sso/callback/{providerId}
+title: Finish an SSO login (web) | SSO-Login abschließen (Web)
+en: Exchanges the code from the provider for a Fream token. A new user is created if the provider allows new users. Roles come from the group mappings of the provider.
+de: Tauscht den Code des Providers gegen einen Fream-Token. Ein neuer Nutzer wird angelegt, wenn der Provider neue Nutzer erlaubt. Die Rollen kommen aus den Gruppen-Zuordnungen des Providers.
+public: true
+param: code | Code from the provider | Code vom Provider
+param: redirectUri | The same redirect URI as before | Dieselbe Redirect URI wie vorher
+response: {"token": "eyJhbGciOiJIUzI1NiJ9...", "expiresAt": 1795000000000, "userId": "6f1d2c4e-8a1b-4c7e-9d2f-1a2b3c4d5e6f"}
+200: Logged in. | Angemeldet.
+401: The code was not accepted by the provider. | Der Provider hat den Code nicht akzeptiert.
+403: No new users allowed, no mapped group, or the account is locked. | Keine neuen Nutzer erlaubt, keine passende Gruppe oder das Konto ist gesperrt.
+
+### GET /api/sso/client-callback
+title: Finish an SSO login (client) | SSO-Login abschließen (Client)
+en: The provider sends the browser here when the desktop client started the login. The server exchanges the code, keeps the token under the `state` key and shows a page that can be closed.
+de: Hierhin schickt der Provider den Browser, wenn der Desktop-Client die Anmeldung gestartet hat. Der Server tauscht den Code, hält den Token unter dem Schlüssel `state` bereit und zeigt eine Seite, die man schließen kann.
+public: true
+param: code | Code from the provider | Code vom Provider
+param: state | Value from the start of the login | Wert vom Start der Anmeldung
+param: error | Error reported by the provider | Fehler, den der Provider meldet
+response: (HTML page)
+200: Login done, the page says so. | Anmeldung fertig, die Seite sagt das.
+400: The provider reported an error or values are missing. | Der Provider meldet einen Fehler oder es fehlen Werte.
+401: The code was not accepted. The page shows the error. | Der Code wurde nicht akzeptiert. Die Seite zeigt den Fehler.
+403: No new users allowed, no mapped group, or the account is locked. | Keine neuen Nutzer erlaubt, keine passende Gruppe oder das Konto ist gesperrt.
+
+### GET /api/sso/client-poll
+title: Poll the SSO token | SSO-Token abfragen
+en: The desktop client asks for its token with the `state` value. The answer is `pending` until the browser login is done.
+de: Der Desktop-Client fragt mit dem Wert `state` nach seinem Token. Bis die Anmeldung im Browser fertig ist, lautet die Antwort `pending`.
+public: true
+param: state | Value from the start of the login | Wert vom Start der Anmeldung
+response: {"status": "success", "token": "eyJhbGciOiJIUzI1NiJ9...", "expiresAt": 1795000000000, "userId": "6f1d2c4e-8a1b-4c7e-9d2f-1a2b3c4d5e6f"}
+200: State of the login, with token when done. | Stand der Anmeldung, am Ende mit Token.
+
+### GET /api/sso/providers
+title: All providers | Alle Provider
+en: Lists all providers with their configuration for the admin panel. The client secret is never sent, `clientSecretSet` tells whether one is stored. An empty secret when editing keeps it.
+de: Listet alle Provider mit ihrer Konfiguration für das Adminpanel. Das Client Secret wird nie gesendet, `clientSecretSet` sagt, ob eines gespeichert ist. Ein leeres Secret beim Bearbeiten behält es.
+response: [{"id": "...", "name": "Company Login", "enabled": true, "openIdEndpoint": "https://login.example.org", "clientId": "fream", "clientSecretSet": true, "allowNewUsers": true, "roleMappings": []}]
+200: List of providers. | Liste der Provider.
+
+### POST /api/sso/provider/create
+title: Create a provider | Provider anlegen
+en: Adds an OpenID Connect provider. `roleMappings` maps groups of the provider to Fream roles. `roleClaim` names the claim that holds the groups.
+de: Fügt einen OpenID Connect Provider hinzu. `roleMappings` ordnet Gruppen des Providers Fream Rollen zu. `roleClaim` nennt den Claim, in dem die Gruppen stehen.
+body: {"name": "Company Login", "enabled": true, "openIdEndpoint": "https://login.example.org", "clientId": "fream", "clientSecret": "...", "allowNewUsers": true, "assignDefaultRoles": true, "requireMappedGroup": false, "roleMappings": [{"group": "players", "roleId": "..."}], "roleClaim": "groups"}
+response: {"id": "...", "name": "Company Login"}
+200: Provider created. | Provider angelegt.
+400: Missing or invalid values. | Fehlende oder ungültige Werte.
+500: The provider could not be saved. | Der Provider konnte nicht gespeichert werden.
+
+### POST /api/sso/provider/{providerId}/edit
+title: Change a provider | Provider ändern
+en: Changes a provider. Fields that are left out stay as they are.
+de: Ändert einen Provider. Weggelassene Felder bleiben, wie sie sind.
+body: {"enabled": false}
+response: {"id": "...", "name": "Company Login", "enabled": false}
+200: Changed. | Geändert.
+404: Unknown provider. | Unbekannter Provider.
+
+### DELETE /api/sso/provider/{providerId}/delete
+title: Delete a provider | Provider löschen
+en: Removes a provider. Accounts created through it stay but can no longer log in through it.
+de: Entfernt einen Provider. Konten, die darüber entstanden sind, bleiben, können sich darüber aber nicht mehr anmelden.
+response: SSO Provider deleted successfully
+200: Deleted. | Gelöscht.
+500: The provider could not be deleted. | Der Provider konnte nicht gelöscht werden.
+
+### POST /api/sso/provider/{providerId}/banner
+title: Upload a banner | Banner hochladen
+en: Sets the image the login screen shows for this provider.
+de: Setzt das Bild, das der Login für diesen Provider zeigt.
+bodytype: multipart
+param: file | The image | Das Bild
+response: {"bannerMediaId": "..."}
+200: Banner set. | Banner gesetzt.
+404: Unknown provider. | Unbekannter Provider.
+
+### DELETE /api/sso/provider/{providerId}/banner
+title: Remove the banner | Banner entfernen
+en: Removes the banner of a provider.
+de: Entfernt das Banner eines Providers.
+response: Banner removed successfully
+200: Removed. | Entfernt.
+404: Unknown provider. | Unbekannter Provider.
+
+## Users | Nutzer
+en: Own account data, profile media and the user management of the admin panel.
+de: Eigene Kontodaten, Profilmedien und die Nutzerverwaltung des Adminpanels.
+
+### GET /api/user/permissions
+title: Own rights | Eigene Rechte
+en: Returns all granted rights and the value of every limit for the logged in user. Clients use it to hide functions, the server checks every request independently.
+de: Liefert alle erlaubten Rechte und die Werte aller Limits des angemeldeten Nutzers. Clients blenden damit Funktionen aus, der Server prüft jede Anfrage unabhängig davon.
+response: {"admin": false, "permissions": ["account.login", "chat.use", "store.view"], "limits": {"savegame.history": 5, "chat.attachment_mb": 25}}
+200: Rights and limits. | Rechte und Limits.
+
+### GET /api/user/summary
+title: Short user info | Kurze Nutzerinfo
+en: Name, profile picture and frame of a user. This is what a client needs to show a user in a list, a chat or a comment.
+de: Name, Profilbild und Rahmen eines Nutzers. Mehr braucht ein Client nicht, um einen Nutzer in einer Liste, einem Chat oder einem Kommentar zu zeigen.
+param: userUUID | The user | Der Nutzer
+response: {"uuid": "6f1d2c4e-...", "username": "alice", "profilePictureId": "...", "profileFrameId": ""}
+200: Summary. | Zusammenfassung.
+404: Unknown user. | Unbekannter Nutzer.
+
+### GET /api/user/card
+title: User card | Nutzerkarte
+en: Data of the user card shown when hovering a name, with picture, frame, card background and online state. Friends and the user also see the game currently played.
+de: Daten der Nutzerkarte beim Überfahren eines Namens mit Bild, Rahmen, Kartenhintergrund und Online-Status. Freunde und der Nutzer selbst sehen zusätzlich das laufende Spiel.
+param: userUUID | The user | Der Nutzer
+response: {"uuid": "6f1d2c4e-...", "username": "alice", "online": true, "isFriend": true, "isSelf": false, "playingGameTitle": "Demo Game", "profilePictureId": "...", "profileFrameId": "", "cardBackground": null}
+200: Card data. | Kartendaten.
+404: Unknown user. | Unbekannter Nutzer.
+
+### GET /api/user/name
+title: Name of a user | Name eines Nutzers
+en: Returns only the name of a user. For an unknown id the text `Not found` comes back.
+de: Liefert nur den Namen eines Nutzers. Bei einer unbekannten ID kommt der Text `Not found` zurück.
+param: userUUID | The user | Der Nutzer
+response: alice
+200: The name. | Der Name.
+
+### GET /api/user/profile-media/limits
+title: Limits for profile media | Limits für Profilmedien
+en: Maximum size and accepted formats per profile media slot. The edit page shows them before the upload.
+de: Maximale Größe und erlaubte Formate je Profilmedien-Slot. Die Bearbeiten-Seite zeigt sie vor dem Upload.
+response: {"maxSizeMb": 25, "formats": {"picture": ["image/png", "image/gif", "image/jpeg"], "background": ["image/png", "video/webm"]}}
+200: Limits. | Limits.
+
+### POST /api/user/profile-media/{slot}
+title: Upload profile media | Profilmedium hochladen
+en: Uploads the profile picture, the frame, the profile background or the card background. Slots are `picture`, `frame`, `background` and `card-background`. Each slot has its own right.
+de: Lädt das Profilbild, den Rahmen, den Profilhintergrund oder den Kartenhintergrund hoch. Die Slots heißen `picture`, `frame`, `background` und `card-background`. Jeder Slot hat ein eigenes Recht.
+right: profile.media.picture, profile.media.frame, profile.media.background, profile.media.card
+rightnote: Only the right of the chosen slot is needed. | Nur das Recht des gewählten Slots wird gebraucht.
+bodytype: multipart
+param: slot | `picture`, `frame`, `background` or `card-background` | `picture`, `frame`, `background` oder `card-background`
+param: file | The image or video | Das Bild oder Video
+response: {"mediaId": "...", "mimeType": "image/png"}
+200: Saved. | Gespeichert.
+400: Empty file or format not allowed for this slot (`EMPTY_FILE`, `UNSUPPORTED_FORMAT`). | Leere Datei oder Format für diesen Slot nicht erlaubt (`EMPTY_FILE`, `UNSUPPORTED_FORMAT`).
+404: Unknown slot (`UNKNOWN_SLOT`). | Unbekannter Slot (`UNKNOWN_SLOT`).
+413: Larger than the limit `profile.media_mb`. | Größer als das Limit `profile.media_mb`.
+
+### DELETE /api/user/profile-media/{slot}
+title: Remove profile media | Profilmedium entfernen
+en: Removes the medium of one slot.
+de: Entfernt das Medium eines Slots.
+right: profile.media.picture, profile.media.frame, profile.media.background, profile.media.card
+rightnote: Only the right of the chosen slot is needed. | Nur das Recht des gewählten Slots wird gebraucht.
+param: slot | `picture`, `frame`, `background` or `card-background` | `picture`, `frame`, `background` oder `card-background`
+response: {"status": "removed"}
+200: Removed. | Entfernt.
+404: Unknown slot (`UNKNOWN_SLOT`). | Unbekannter Slot (`UNKNOWN_SLOT`).
+
+### POST /api/user/profile-picture
+title: Upload profile picture (short form) | Profilbild hochladen (Kurzform)
+en: Same as `POST /api/user/profile-media/picture`.
+de: Dasselbe wie `POST /api/user/profile-media/picture`.
+bodytype: multipart
+param: file | The image | Das Bild
+response: {"mediaId": "...", "mimeType": "image/png"}
+200: Saved. | Gespeichert.
+400: Empty file or format not allowed. | Leere Datei oder Format nicht erlaubt.
+413: Larger than the limit `profile.media_mb`. | Größer als das Limit `profile.media_mb`.
+
+### DELETE /api/user/profile-picture
+title: Remove profile picture (short form) | Profilbild entfernen (Kurzform)
+en: Same as `DELETE /api/user/profile-media/picture`.
+de: Dasselbe wie `DELETE /api/user/profile-media/picture`.
+response: Profile picture deleted successfully
+200: Removed. | Entfernt.
+
+### POST /api/user/edit/pb
+title: Use an uploaded image as profile picture | Hochgeladenes Bild als Profilbild nutzen
+en: Sets an already uploaded medium as profile picture.
+de: Setzt ein schon hochgeladenes Medium als Profilbild.
+param: profilePictureId | Id of the medium | ID des Mediums
+response: Profile picture updated
+200: Set. | Gesetzt.
+404: Unknown user. | Unbekannter Nutzer.
+
+### GET /api/user/list
+title: All users | Alle Nutzer
+en: Lists all users with their roles for the admin panel.
+de: Listet alle Nutzer mit ihren Rollen für das Adminpanel.
+response: {"6f1d2c4e-...": {"username": "alice", "roles": "Admin, User"}}
+200: Users by id. | Nutzer nach ID.
+
+### GET /api/user/information
+title: Details of a user | Details eines Nutzers
+en: Name, roles, friends, owned games, comments and profile picture of a user for the admin panel.
+de: Name, Rollen, Freunde, eigene Spiele, Kommentare und Profilbild eines Nutzers für das Adminpanel.
+param: userUUID | The user | Der Nutzer
+response: {"username": "alice", "roles": ["User"], "friends": [], "ownedGames": [], "comments": [], "profilePictureId": ""}
+200: Details. | Details.
+404: Unknown user. | Unbekannter Nutzer.
+
+### POST /api/user/add
+title: Create a user | Nutzer anlegen
+en: Creates an account with name and password. The new user gets the roles marked for new users.
+de: Legt ein Konto mit Name und Passwort an. Der neue Nutzer bekommt die Rollen, die für neue Nutzer markiert sind.
+body: {"username": "bob", "password": "secret"}
+response: User added!
+200: Created. | Angelegt.
+
+### POST /api/user/edit
+title: Change a user | Nutzer ändern
+en: Changes the name or the password of a user. Empty fields stay as they are.
+de: Ändert Name oder Passwort eines Nutzers. Leere Felder bleiben, wie sie sind.
+param: userUUID | The user | Der Nutzer
+body: {"username": "bob", "password": ""}
+response: User updated successfully!
+200: Changed. | Geändert.
+404: Unknown user. | Unbekannter Nutzer.
+
+### POST /api/user/delete
+title: Delete a user | Nutzer löschen
+en: Deletes an account. The last admin cannot be deleted.
+de: Löscht ein Konto. Der letzte Admin kann nicht gelöscht werden.
+param: userUUID | The user | Der Nutzer
+response: User deleted!
+200: Deleted. | Gelöscht.
+404: Unknown user. | Unbekannter Nutzer.
+409: This is the last admin (`LAST_ADMIN`). | Das ist der letzte Admin (`LAST_ADMIN`).
+
+## Profiles and friends | Profile und Freunde
+en: Profile pages, user search, friend requests and the "playing now" state.
+de: Profilseiten, Nutzersuche, Freundschaftsanfragen und der Status "spielt gerade".
+
+### GET /api/profile/me
+title: Own profile | Eigenes Profil
+en: The profile of the logged in user with friends, owned games, open friend requests and online state.
+de: Das Profil des angemeldeten Nutzers mit Freunden, eigenen Spielen, offenen Freundschaftsanfragen und Online-Status.
+response: {"uuid": "6f1d2c4e-...", "username": "alice", "description": "", "friends": [], "ownedGames": [], "commentCount": 3, "online": true, "myProfile": true, "incomingFriendRequests": [], "outgoingFriendRequests": []}
+200: Profile. | Profil.
+
+### GET /api/profile/{userUUID}
+title: Profile of a user | Profil eines Nutzers
+en: The profile page of another user. It also says whether both users are friends or a request is open.
+de: Die Profilseite eines anderen Nutzers. Sie sagt auch, ob man befreundet ist oder eine Anfrage offen ist.
+right: profile.view.others
+rightnote: Only needed for the profiles of others. | Nur für die Profile anderer nötig.
+response: {"uuid": "...", "username": "bob", "myProfile": false, "isAlreadyMyFriend": false, "isAlreadyRequested": false, "online": false}
+200: Profile. | Profil.
+404: Unknown user. | Unbekannter Nutzer.
+
+### GET /api/profile/search/{searchTerm}
+title: Search users | Nutzer suchen
+en: Finds users whose name contains the search term.
+de: Findet Nutzer, deren Name den Suchbegriff enthält.
+response: ["6f1d2c4e-...", "8a2b..."]
+200: Ids of the users found. | IDs der gefundenen Nutzer.
+
+### POST /api/profile/me/edit/{field}
+title: Change own profile | Eigenes Profil ändern
+en: Changes one field of the own account. Fields are `username`, `password` and `description`.
+de: Ändert ein Feld des eigenen Kontos. Felder sind `username`, `password` und `description`.
+param: field | username, password or description | username, password oder description
+param: value | New value | Neuer Wert
+response: description changed and saved
+200: Saved. | Gespeichert.
+400: The name is taken. | Der Name ist vergeben.
+404: Unknown user. | Unbekannter Nutzer.
+
+### POST /api/profile/FriendRequest/send
+title: Send a friend request | Freundschaftsanfrage senden
+en: Sends a friend request. If the other user already sent one, both become friends at once.
+de: Sendet eine Freundschaftsanfrage. Hat der andere Nutzer schon gefragt, seid ihr sofort befreundet.
+param: friendUUID | The other user | Der andere Nutzer
+response: Requested
+200: Sent, or accepted when the other user had asked already. | Gesendet oder angenommen, wenn der andere schon gefragt hatte.
+400: Request to oneself. | Anfrage an sich selbst.
+404: Unknown user. | Unbekannter Nutzer.
+409: Already friends. | Schon befreundet.
+
+### POST /api/profile/FriendRequest/{status}
+title: Answer a friend request | Freundschaftsanfrage beantworten
+en: Accepts or declines a friend request of another user.
+de: Nimmt eine Freundschaftsanfrage an oder lehnt sie ab.
+param: status | accept or decline | accept oder decline
+param: friendUUID | The user who asked | Der Nutzer, der gefragt hat
+response: Updated
+200: Done. | Erledigt.
+400: Status is neither accept nor decline. | Status ist weder accept noch decline.
+404: Unknown user or no open request from this user. | Unbekannter Nutzer oder keine offene Anfrage dieses Nutzers.
+
+### POST /api/profile/friend/remove
+title: Remove a friend | Freund entfernen
+en: Ends a friendship.
+de: Beendet eine Freundschaft.
+param: friendsUUID | The friend | Der Freund
+response: Friend deleted
+200: Removed. | Entfernt.
+404: No friendship with this user. | Keine Freundschaft mit diesem Nutzer.
+
+### POST /api/profile/gaming/start/{owningGameUUID}
+title: Now playing | Spielt gerade
+en: The client reports that a game started. Friends see it on the profile and on the user card.
+de: Der Client meldet, dass ein Spiel gestartet ist. Freunde sehen das im Profil und auf der Nutzerkarte.
+param: owningGameUUID | The game | Das Spiel
+response: (empty)
+200: Saved. | Gespeichert.
+
+### POST /api/profile/gaming/stop/{owningGameUUID}
+title: Stopped playing | Spielt nicht mehr
+en: The client reports that the game ended.
+de: Der Client meldet, dass das Spiel beendet ist.
+param: owningGameUUID | The game | Das Spiel
+response: (empty)
+200: Saved. | Gespeichert.
+
+## Roles and rights | Rollen und Rechte
+en: Roles bundle rights and limits. A user can have several roles. See the chapter Administration for the rules.
+de: Rollen bündeln Rechte und Limits. Ein Nutzer kann mehrere Rollen haben. Die Regeln stehen im Kapitel Administration.
+
+### GET /api/admin/permissions
+title: All rights and limits | Alle Rechte und Limits
+en: All rights and limits known to the server, from the core, from plugins and as content rights per library and tag. The admin panel builds its editors from this list.
+de: Alle Rechte und Limits des Servers aus dem Kern, aus Plugins und als Inhaltsrechte pro Bibliothek und Tag. Das Adminpanel baut seine Editoren aus dieser Liste.
+response: {"permissions": [{"key": "chat.use", "name": "Chat", "description": "Chat with others", "grantedByDefault": true, "group": "chat"}], "limits": [{"key": "chat.attachment_mb", "name": "Chat attachment size", "defaultValue": 25, "unit": "MB", "group": "chat"}]}
+200: Definitions. | Definitionen.
+
+### GET /api/admin/roles
+title: All roles | Alle Rollen
+en: Lists the roles from the highest to the lowest priority. `editable` and `assignable` say what the caller may do with each role.
+de: Listet die Rollen von der höchsten zur niedrigsten Priorität. `editable` und `assignable` sagen, was der Aufrufer mit der Rolle tun darf.
+response: [{"id": "...", "name": "Moderator", "priority": 50, "adminRole": false, "followsDefaults": true, "assignToNewUsers": false, "grants": {"moderation.comments.delete": "ALLOW"}, "limits": {}, "editable": true, "assignable": true}]
+200: Roles. | Rollen.
+
+### POST /api/admin/roles
+title: Create a role | Rolle anlegen
+en: Creates a role below the own highest role. `grants` sets rights to `ALLOW` or `DENY`. Rights that are not listed follow the defaults if `followsDefaults` is on.
+de: Legt eine Rolle unter der eigenen höchsten Rolle an. `grants` setzt Rechte auf `ALLOW` oder `DENY`. Nicht genannte Rechte folgen den Standards, wenn `followsDefaults` an ist.
+body: {"name": "Moderator", "description": "Keeps the comments clean", "followsDefaults": true, "assignToNewUsers": false, "grants": {"moderation.comments.delete": "ALLOW"}, "limits": {"chat.attachment_mb": 50}}
+response: {"id": "...", "name": "Moderator", "priority": 50}
+200: Created. | Angelegt.
+400: Invalid name, unknown right, or a right the caller does not have (`INVALID`). | Ungültiger Name, unbekanntes Recht oder ein Recht, das der Aufrufer nicht hat (`INVALID`).
+
+### PUT /api/admin/roles/{id}
+title: Change a role | Rolle ändern
+en: Changes name, description, switches, rights and limits of a role. The admin role and roles at or above the own highest role cannot be changed.
+de: Ändert Name, Beschreibung, Schalter, Rechte und Limits einer Rolle. Die Admin-Rolle und Rollen auf oder über der eigenen höchsten Rolle sind nicht änderbar.
+body: {"name": "Moderator", "grants": {"moderation.users.lock": "ALLOW"}}
+response: {"id": "...", "name": "Moderator"}
+200: Changed. | Geändert.
+400: Not allowed or invalid (`INVALID`). | Nicht erlaubt oder ungültig (`INVALID`).
+
+### DELETE /api/admin/roles/{id}
+title: Delete a role | Rolle löschen
+en: Deletes a role and removes it from all users. The admin role cannot be deleted.
+de: Löscht eine Rolle und entfernt sie bei allen Nutzern. Die Admin-Rolle kann nicht gelöscht werden.
+response: {"deleted": "..."}
+200: Deleted. | Gelöscht.
+400: Not allowed (`INVALID`). | Nicht erlaubt (`INVALID`).
+
+### POST /api/admin/roles/{id}/move
+title: Move a role | Rolle verschieben
+en: Moves a role one place up or down. The order decides which role wins and who may manage whom.
+de: Verschiebt eine Rolle um einen Platz nach oben oder unten. Die Reihenfolge entscheidet, welche Rolle gewinnt und wer wen verwalten darf.
+param: up | true moves up, false moves down | true nach oben, false nach unten
+response: [{"id": "...", "name": "Moderator", "priority": 60}]
+200: New order of all roles. | Neue Reihenfolge aller Rollen.
+400: Not allowed (`INVALID`). | Nicht erlaubt (`INVALID`).
+
+### GET /api/admin/users/{id}/rights
+title: Rights of a user | Rechte eines Nutzers
+en: Shows the roles of a user, personal changes, the effective rights with their source and the limits. `manageable` says whether the caller may change this user.
+de: Zeigt die Rollen eines Nutzers, persönliche Anpassungen, die wirksamen Rechte mit ihrer Quelle und die Limits. `manageable` sagt, ob der Aufrufer diesen Nutzer ändern darf.
+response: {"userId": "...", "username": "bob", "ssoAccount": false, "admin": false, "locked": false, "roles": [{"roleId": "...", "name": "User", "source": "MANUAL", "priority": 10}], "personalGrants": {}, "personalLimits": {}, "effective": [], "limits": {}, "manageable": true}
+200: Rights. | Rechte.
+404: Unknown user (`UNKNOWN_USER`). | Unbekannter Nutzer (`UNKNOWN_USER`).
+
+### PUT /api/admin/users/{id}/roles
+title: Set roles of a user | Rollen eines Nutzers setzen
+en: Replaces the manually given roles of a user. Roles from SSO stay. Only roles below the own highest role can be given.
+de: Ersetzt die von Hand vergebenen Rollen eines Nutzers. Rollen aus SSO bleiben. Vergeben kann man nur Rollen unter der eigenen höchsten Rolle.
+body: {"roleIds": ["..."]}
+response: {"userId": "...", "roles": []}
+200: New rights of the user. | Neue Rechte des Nutzers.
+400: Not allowed (`INVALID`). | Nicht erlaubt (`INVALID`).
+
+### PUT /api/admin/users/{id}/personal
+title: Personal adjustments | Persönliche Anpassungen
+en: Sets rights and limits for one user only. They win over all roles.
+de: Setzt Rechte und Limits nur für einen Nutzer. Sie gewinnen gegen alle Rollen.
+body: {"grants": {"game.download": "ALLOW"}, "limits": {"savegame.history": 10}}
+response: {"userId": "...", "personalGrants": {"game.download": "ALLOW"}}
+200: New rights of the user. | Neue Rechte des Nutzers.
+400: Not allowed (`INVALID`). | Nicht erlaubt (`INVALID`).
+
+### POST /api/admin/users/{id}/lock
+title: Lock or unlock a user | Nutzer sperren oder entsperren
+en: Locks an account or unlocks it. A locked user cannot log in and open sessions end with the next request. Moderators may only lock users with lower roles.
+de: Sperrt ein Konto oder entsperrt es. Ein gesperrter Nutzer kann sich nicht anmelden und offene Sitzungen enden mit der nächsten Anfrage. Moderatoren dürfen nur Nutzer mit niedrigeren Rollen sperren.
+right: moderation.users.lock, admin.roles.manage
+rightnote: One of the two is enough. | Eines der beiden reicht.
+param: value | true locks, false unlocks | true sperrt, false entsperrt
+response: {"userId": "...", "locked": true}
+200: Done. | Erledigt.
+400: Not allowed for this user (`INVALID`). | Bei diesem Nutzer nicht erlaubt (`INVALID`).
+
+## Games | Spiele
+en: The games of the server, the own library and the maintenance of game data. A game is hidden from a user if a library or tag right denies it. Hidden games answer like unknown games.
+de: Die Spiele des Servers, die eigene Bibliothek und die Pflege der Spieldaten. Ein Spiel ist für einen Nutzer versteckt, wenn ein Bibliotheks- oder Tag-Recht es verbietet. Versteckte Spiele antworten wie unbekannte Spiele.
+
+### GET /api/gm/games
+title: All games | Alle Spiele
+en: Returns all games the user may see, keyed by id. Without the right `store.view` only the games in the own library come back. This is no error, the catalog just stays empty.
+de: Liefert alle Spiele, die der Nutzer sehen darf, nach ID. Ohne das Recht `store.view` kommen nur die Spiele der eigenen Bibliothek zurück. Das ist kein Fehler, der Katalog bleibt nur leer.
+right: none
+rightnote: `store.view` decides between the whole catalog and the own games. | `store.view` entscheidet zwischen dem ganzen Katalog und den eigenen Spielen.
+response: {"3b8e...": {"id": "3b8e...", "title": "Demo Game", "description": "...", "releaseYear": "2024", "coverMediaId": "...", "gameExecutors": ["..."], "tagIds": [], "mntSize": 4831838208}}
+200: Games by id. | Spiele nach ID.
+
+### GET /api/gm/game
+title: One game | Ein Spiel
+en: Returns the data of one game, keyed by its id.
+de: Liefert die Daten eines Spiels, unter seiner ID.
+param: gameUUID | The game | Das Spiel
+response: {"3b8e...": {"id": "3b8e...", "title": "Demo Game"}}
+200: The game. | Das Spiel.
+404: Unknown or hidden game. | Unbekanntes oder verstecktes Spiel.
+
+### GET /api/gm/games/owned
+title: Own library | Eigene Bibliothek
+en: The games the user added to the own library.
+de: Die Spiele, die der Nutzer seiner Bibliothek hinzugefügt hat.
+response: [{"userUUID": "6f1d...", "gameUUID": "3b8e...", "owningGameUUID": "c41a..."}]
+200: Owned games. | Eigene Spiele.
+
+### POST /api/gm/game/buy
+title: Add to the library | Zur Bibliothek hinzufügen
+en: Adds a game to the own library. Nothing is paid. The name comes from the store like view of the client.
+de: Fügt ein Spiel der eigenen Bibliothek hinzu. Es wird nichts bezahlt. Der Name kommt aus der Shop-Ansicht des Clients.
+param: gameUUID | The game | Das Spiel
+response: Game added to User owned Games
+200: Added, or it was already in the library. | Hinzugefügt oder war schon in der Bibliothek.
+404: Unknown or hidden game. | Unbekanntes oder verstecktes Spiel.
+
+### GET /api/gm/genres
+title: Genres | Genres
+en: All genres, keyed by id.
+de: Alle Genres, nach ID.
+response: {"0d9c...": "Strategy", "51ab...": "Puzzle"}
+200: Genres. | Genres.
+
+### GET /api/gm/tags
+title: Tags | Tags
+en: All tags, sorted by name. Admins use tags to group games. Rights can allow or deny tags.
+de: Alle Tags, nach Name sortiert. Admins gruppieren Spiele mit Tags. Rechte können Tags erlauben oder verbieten.
+response: [{"id": "...", "name": "Couch", "description": "Good with several controllers"}]
+200: Tags. | Tags.
+
+### POST /api/admin/tags
+title: Create a tag | Tag anlegen
+en: Creates a tag. The server adds the content right `content.tag.<id>` for it.
+de: Legt einen Tag an. Der Server legt dafür das Inhaltsrecht `content.tag.<id>` an.
+body: {"name": "Couch", "description": "Good with several controllers"}
+response: {"id": "...", "name": "Couch", "description": "Good with several controllers"}
+200: Created. | Angelegt.
+400: Name empty, longer than 40 characters or taken (`INVALID_NAME`). | Name leer, länger als 40 Zeichen oder vergeben (`INVALID_NAME`).
+
+### PUT /api/admin/tags/{id}
+title: Change a tag | Tag ändern
+en: Renames a tag or changes its description.
+de: Benennt einen Tag um oder ändert seine Beschreibung.
+body: {"name": "Local multiplayer", "description": ""}
+response: {"id": "...", "name": "Local multiplayer", "description": ""}
+200: Changed. | Geändert.
+400: Invalid name (`INVALID_NAME`). | Ungültiger Name (`INVALID_NAME`).
+404: Unknown tag (`UNKNOWN_TAG`). | Unbekannter Tag (`UNKNOWN_TAG`).
+
+### DELETE /api/admin/tags/{id}
+title: Delete a tag | Tag löschen
+en: Deletes a tag. It is removed from all games, roles and users.
+de: Löscht einen Tag. Er verschwindet von allen Spielen, Rollen und Nutzern.
+right: admin.games.manage
+response: {"deleted": "..."}
+200: Deleted. | Gelöscht.
+404: Unknown tag (`UNKNOWN_TAG`). | Unbekannter Tag (`UNKNOWN_TAG`).
+
+### PUT /api/admin/games/{gameId}/tags
+title: Set the tags of a game | Tags eines Spiels setzen
+en: Replaces all tags of a game.
+de: Ersetzt alle Tags eines Spiels.
+body: ["...", "..."]
+response: {"gameId": "...", "tagIds": ["..."]}
+200: Saved. | Gespeichert.
+400: Unknown tag (`UNKNOWN_TAG`). | Unbekannter Tag (`UNKNOWN_TAG`).
+404: Unknown game (`UNKNOWN_GAME`). | Unbekanntes Spiel (`UNKNOWN_GAME`).
+
+### POST /api/gm/game/edit
+title: Edit a game | Spiel bearbeiten
+en: Overrides title, description, year, genres, start file, save entries and platform of a game. Empty fields stay as they are, only `platformId` set to an empty text removes the platform.
+de: Überschreibt Titel, Beschreibung, Jahr, Genres, Startdatei, Spielstand-Einträge und Plattform eines Spiels. Leere Felder bleiben, wie sie sind, nur `platformId` mit leerem Text entfernt die Plattform.
+body: {"uuid": "3b8e...", "title": "Demo Game", "description": "A short text", "releaseYear": "2024", "execPath": "bin/game.exe", "genres": ["Puzzle"], "saveEntries": [], "platformId": "7c1d..."}
+response: Game edited!
+200: Saved. | Gespeichert.
+400: Invalid save entries (the body names the entry and the problem) or unknown platform (`INVALID_GAME_DATA`). Nothing is changed. | Ungültige Spielstand-Einträge (der Body nennt Eintrag und Problem) oder unbekannte Plattform (`INVALID_GAME_DATA`). Nichts wird geändert.
+404: Unknown game. | Unbekanntes Spiel.
+
+### POST /api/gm/game/identify
+title: Identify a game | Spiel identifizieren
+en: Links a game with an entry of a metadata provider and loads title, text and pictures from there.
+de: Verknüpft ein Spiel mit einem Eintrag eines Metadaten-Providers und lädt Titel, Text und Bilder von dort.
+param: gameUUID | The game | Das Spiel
+param: providerGameId | Id at the provider | ID beim Provider
+param: igdbID | Older name of providerGameId | Älterer Name von providerGameId
+param: providerName | Provider to use, the active one if empty | Zu nutzender Provider, sonst der aktive
+response: Game updated
+200: Identified. | Identifiziert.
+400: Id missing or the provider failed. | ID fehlt oder der Provider ist gescheitert.
+404: Unknown game. | Unbekanntes Spiel.
+
+### POST /api/gm/game/ignore
+title: Ignore a game | Spiel ignorieren
+en: Marks a found folder as no game. The scan then leaves it out.
+de: Markiert einen gefundenen Ordner als kein Spiel. Der Scan lässt ihn dann aus.
+param: gameUUID | The game | Das Spiel
+response: Game ignored
+200: Ignored. | Ignoriert.
+404: Unknown game. | Unbekanntes Spiel.
+
+### GET /api/gm/providers
+title: Metadata providers | Metadaten-Provider
+en: Lists the metadata providers. Plugins can add more. `active` marks the one used by default.
+de: Listet die Metadaten-Provider. Plugins können weitere hinzufügen. `active` markiert den Standard.
+response: [{"name": "<provider>", "active": true}]
+200: Providers. | Provider.
+500: The providers could not be read. | Die Provider konnten nicht gelesen werden.
+
+### GET /api/gm/game/metadata/search
+title: Search metadata | Metadaten suchen
+en: Searches a metadata provider for a title. The result helps to identify a game.
+de: Sucht bei einem Metadaten-Provider nach einem Titel. Das Ergebnis hilft beim Identifizieren eines Spiels.
+param: searchTerm | Text to search | Suchtext
+param: providerName | Provider to use, the active one if empty | Zu nutzender Provider, sonst der aktive
+response: [{"name": "Demo Game", "year": 2024, "cover_id": "co1abc", "coverUrl": "https://...", "igdbID": "12345", "providerName": "<provider>"}]
+200: Results. | Treffer.
+400: The provider reported an error. | Der Provider meldet einen Fehler.
+404: The search failed. | Die Suche ist gescheitert.
+
+### GET /api/gm/game/media/available
+title: Pictures at the provider | Bilder beim Provider
+en: Lists covers, logos, banners, screenshots and trailers a provider has for a game.
+de: Listet Cover, Logos, Banner, Screenshots und Trailer, die ein Provider für ein Spiel hat.
+param: providerGameId | Id at the provider | ID beim Provider
+param: providerName | Provider to use | Zu nutzender Provider
+response: {"covers": ["co1abc"], "logos": [], "artworks": [], "screenshots": ["sc2def"], "trailers": []}
+200: Available media. | Verfügbare Medien.
+
+### GET /api/gm/game/media/url
+title: URL of a provider picture | URL eines Provider-Bildes
+en: Builds the full URL of a picture at the provider, for a preview.
+de: Baut die volle URL eines Bildes beim Provider, für eine Vorschau.
+param: mediaIdentifier | Id of the picture at the provider | ID des Bildes beim Provider
+param: category | GAME_COVER, GAME_LOGO, GAME_BANNER, GAME_SCREENSHOT or GAME_TRAILER | GAME_COVER, GAME_LOGO, GAME_BANNER, GAME_SCREENSHOT oder GAME_TRAILER
+param: providerName | Provider to use | Zu nutzender Provider
+response: {"url": "https://..."}
+200: URL, empty if unknown. | URL, leer wenn unbekannt.
+
+### POST /api/gm/game/media/add
+title: Add a picture to a game | Bild zu einem Spiel hinzufügen
+en: Downloads a picture from the provider and adds it to the game.
+de: Lädt ein Bild vom Provider und fügt es dem Spiel hinzu.
+param: gameUUID | The game | Das Spiel
+param: mediaIdentifier | Id of the picture at the provider | ID des Bildes beim Provider
+param: category | Kind of picture | Art des Bildes
+param: providerName | Provider to use | Zu nutzender Provider
+response: Media added to game successfully.
+200: Added. | Hinzugefügt.
+400: The picture could not be added. | Das Bild konnte nicht hinzugefügt werden.
+
+### POST /api/gm/game/media/remove
+title: Remove a picture from a game | Bild von einem Spiel entfernen
+en: Removes a picture from a game.
+de: Entfernt ein Bild von einem Spiel.
+param: gameUUID | The game | Das Spiel
+param: mediaUUID | The picture | Das Bild
+param: category | Kind of picture | Art des Bildes
+response: Media removed from game successfully.
+200: Removed. | Entfernt.
+400: The picture could not be removed. | Das Bild konnte nicht entfernt werden.
+
+### POST /api/gm/game/executor/add
+title: Give a game an executor | Executor zu einem Spiel hinzufügen
+en: Links an executor with a game. The executor decides how the client starts the game.
+de: Verknüpft einen Executor mit einem Spiel. Der Executor bestimmt, wie der Client das Spiel startet.
+param: gameExecutorUUID | The executor | Der Executor
+param: gameUUID | The game | Das Spiel
+response: Game Executor added to Game!
+200: Linked. | Verknüpft.
+404: Unknown executor or game. | Unbekannter Executor oder unbekanntes Spiel.
+
+### POST /api/gm/game/executor/remove
+title: Remove an executor from a game | Executor von einem Spiel entfernen
+en: Removes the link between an executor and a game.
+de: Entfernt die Verknüpfung zwischen Executor und Spiel.
+param: gameExecutorUUID | The executor | Der Executor
+param: gameUUID | The game | Das Spiel
+response: Game Executor removed from Game!
+200: Removed. | Entfernt.
+404: Unknown executor or game. | Unbekannter Executor oder unbekanntes Spiel.
+
+### GET /api/gm/executors
+title: Executors for the client | Executoren für den Client
+en: All executors with their execution plans. The client reads them to start games.
+de: Alle Executoren mit ihren Execution Plans. Der Client liest sie, um Spiele zu starten.
+response: {"9e1f...": {"name": "Wine", "operatorType": "CompatibilityRuntimeOperator", "hostOs": "LINUX", "platformIds": ["7c1d..."], "runtimeIds": ["..."], "executionPlan": {"steps": []}}}
+200: Executors by id. | Executoren nach ID.
+
+## Downloads | Downloads
+en: Games lie in the library as chunks with a SHA256 manifest. The client downloads the chunks in parallel and checks each one.
+de: Spiele liegen in der Bibliothek als Chunks mit einem SHA256-Manifest. Der Client lädt die Chunks parallel und prüft jeden einzeln.
+
+### GET /api/gm/game/download/{gameUUID}/manifest
+title: Manifest of a game | Manifest eines Spiels
+en: Returns the file `manifest.sha256` of a game with one line per chunk containing checksum and file name.
+de: Liefert die Datei `manifest.sha256` eines Spiels mit einer Zeile pro Chunk aus Prüfsumme und Dateiname.
+param: gameUUID | The game | Das Spiel
+response: 9f2c...e1  chunk_0001.tar.gz
+200: The manifest as text. | Das Manifest als Text.
+404: Unknown or hidden game, or no manifest. | Unbekanntes oder verstecktes Spiel oder kein Manifest.
+
+### GET /api/gm/game/download/{gameUUID}/chunk/{chunkName}
+title: One chunk | Ein Chunk
+en: Returns one chunk file of a game as binary data.
+de: Liefert eine Chunk-Datei eines Spiels als Binärdaten.
+param: gameUUID | The game | Das Spiel
+param: chunkName | File name from the manifest | Dateiname aus dem Manifest
+response: (file)
+200: The chunk. | Der Chunk.
+400: The name contains a path. | Der Name enthält einen Pfad.
+404: Unknown or hidden game, or unknown chunk. | Unbekanntes oder verstecktes Spiel oder unbekannter Chunk.
+
+## Libraries and tasks | Bibliotheken und Aufgaben
+en: A library is a folder on the server with one subfolder per game. Each subfolder holds the chunks and the manifest made by `fream-packer.sh`. The server scans the library and looks up the metadata of new games. Long tasks report their progress as Server Sent Events.
+de: Eine Bibliothek ist ein Ordner auf dem Server mit einem Unterordner pro Spiel. Jeder Unterordner enthält die Chunks und das Manifest von `fream-packer.sh`. Der Server scannt die Bibliothek und sucht die Metadaten neuer Spiele. Lange Aufgaben melden ihren Fortschritt als Server Sent Events.
+
+### GET /api/gm/platforms
+title: All platforms | Alle Plattformen
+en: The platforms games run on natively, sorted by name.
+de: Die Plattformen, auf denen Spiele nativ laufen, sortiert nach Name.
+response: [{"id": "7c1d...", "name": "Windows"}]
+200: The platforms. | Die Plattformen.
+
+### GET /api/gm/platforms/usage
+title: Use of the platforms | Nutzung der Plattformen
+en: How many games, libraries (as default) and executors (as suited) use each platform.
+de: Wie viele Spiele, Bibliotheken (als Standard) und Executoren (als geeignet) jede Plattform nutzen.
+response: {"7c1d...": {"games": 12, "libraries": 1, "executors": 0}}
+200: Use by platform id. | Nutzung nach Plattform-ID.
+
+### POST /api/gm/platforms
+title: Create a platform | Plattform anlegen
+en: Creates a platform. The name is trimmed, has at most 60 characters and is unique ignoring case.
+de: Legt eine Plattform an. Der Name wird gekürzt, hat höchstens 60 Zeichen und ist ohne Rücksicht auf Groß und Kleinschreibung eindeutig.
+body: {"name": "Handheld"}
+response: {"id": "7c1d...", "name": "Handheld"}
+200: Created. | Angelegt.
+400: Name empty, too long or taken (`INVALID_PLATFORM`). | Name leer, zu lang oder vergeben (`INVALID_PLATFORM`).
+
+### PUT /api/gm/platforms/{id}
+title: Rename a platform | Plattform umbenennen
+en: Renames a platform, same rules as for creating it.
+de: Benennt eine Plattform um, mit denselben Regeln wie beim Anlegen.
+param: id | The platform | Die Plattform
+body: {"name": "Retro console"}
+response: {"id": "7c1d...", "name": "Retro console"}
+200: Renamed. | Umbenannt.
+400: Name empty, too long or taken (`INVALID_PLATFORM`). | Name leer, zu lang oder vergeben (`INVALID_PLATFORM`).
+404: Unknown platform (`UNKNOWN_PLATFORM`). | Unbekannte Plattform (`UNKNOWN_PLATFORM`).
+
+### DELETE /api/gm/platforms/{id}
+title: Delete a platform | Plattform löschen
+en: Deletes a platform no game, library or executor uses.
+de: Löscht eine Plattform, die kein Spiel, keine Bibliothek und kein Executor nutzt.
+param: id | The platform | Die Plattform
+204: Deleted. | Gelöscht.
+404: Unknown platform (`UNKNOWN_PLATFORM`). | Unbekannte Plattform (`UNKNOWN_PLATFORM`).
+409: Still used (`PLATFORM_IN_USE`), with the numbers of games, libraries and executors. | Noch genutzt (`PLATFORM_IN_USE`), mit der Zahl der Spiele, Bibliotheken und Executoren.
+
+### GET /api/gm/libraries
+title: All libraries | Alle Bibliotheken
+en: Lists the libraries with name, folder and default platform.
+de: Listet die Bibliotheken mit Name, Ordner und Standard-Plattform.
+response: {"a1b2...": {"name": "Games", "folderPath": "/srv/games", "defaultPlatformId": "7c1d..."}}
+200: Libraries by id. | Bibliotheken nach ID.
+
+### POST /api/gm/library/add
+title: Add a library | Bibliothek hinzufügen
+en: Adds a folder as library. The server adds the content right `content.library.<id>` for it.
+de: Fügt einen Ordner als Bibliothek hinzu. Der Server legt dafür das Inhaltsrecht `content.library.<id>` an.
+body: {"name": "Games", "folderPath": "/srv/games", "defaultPlatformId": "7c1d..."}
+response: {"message": "Library added!"}
+200: Added. | Hinzugefügt.
+400: Unknown platform (`UNKNOWN_PLATFORM`). | Unbekannte Plattform (`UNKNOWN_PLATFORM`).
+500: The folder does not exist. | Der Ordner existiert nicht.
+
+### GET /api/gm/library/details
+title: Details of a library | Details einer Bibliothek
+en: Shows the games and folders found in a library.
+de: Zeigt die Spiele und Ordner, die in einer Bibliothek gefunden wurden.
+param: libraryUUID | The library | Die Bibliothek
+response: {"name": "Games", "folderPath": "/srv/games", "scannedFolders": []}
+200: Details. | Details.
+404: Unknown library. | Unbekannte Bibliothek.
+
+### POST /api/gm/library/update
+title: Change a library | Bibliothek ändern
+en: Changes name, folder or default platform of a library. The default platform applies to games of later scans.
+de: Ändert Name, Ordner oder Standard-Plattform einer Bibliothek. Die Standard-Plattform gilt für Spiele späterer Scans.
+param: libraryUUID | The library | Die Bibliothek
+param: newName | New name | Neuer Name
+param: newLibraryPath | New folder | Neuer Ordner
+param: defaultPlatformId | New default platform, empty for none | Neue Standard-Plattform, leer für keine
+response: Library updated!
+200: Changed, or nothing to change. | Geändert oder nichts zu ändern.
+400: Unknown platform (`UNKNOWN_PLATFORM`). | Unbekannte Plattform (`UNKNOWN_PLATFORM`).
+
+### POST /api/gm/library/remove
+title: Remove a library | Bibliothek entfernen
+en: Removes a library. Its content right is removed from all roles and users. The files on disk stay.
+de: Entfernt eine Bibliothek. Ihr Inhaltsrecht verschwindet bei allen Rollen und Nutzern. Die Dateien auf der Platte bleiben.
+right: admin.libraries.manage
+param: libraryUUID | The library | Die Bibliothek
+response: Library deleted
+200: Removed. | Entfernt.
+404: Unknown library. | Unbekannte Bibliothek.
+
+### POST /api/gm/library/removeScannedFolder
+title: Forget a scanned folder | Gescannten Ordner vergessen
+en: Removes one found folder and its game from a library.
+de: Entfernt einen gefundenen Ordner und sein Spiel aus einer Bibliothek.
+param: libraryUUID | The library | Die Bibliothek
+param: scannedFolder | The folder | Der Ordner
+param: gameUUID | The game of the folder | Das Spiel des Ordners
+response: Scanned-Folder removed!
+200: Removed. | Entfernt.
+404: Unknown library or folder. | Unbekannte Bibliothek oder unbekannter Ordner.
+
+### POST /api/gm/library/scan
+title: Scan a library | Bibliothek scannen
+en: Starts a scan in the background. New folders become games, the metadata comes from the main provider. Games whose folder is gone are removed.
+de: Startet einen Scan im Hintergrund. Neue Ordner werden zu Spielen, die Metadaten kommen vom Haupt-Provider. Spiele, deren Ordner fehlt, werden entfernt.
+param: libraryUUID | The library | Die Bibliothek
+response: Scan initiated
+200: Started. | Gestartet.
+404: Unknown library. | Unbekannte Bibliothek.
+
+### POST /api/gm/library/scan/all
+title: Scan all libraries | Alle Bibliotheken scannen
+en: Starts a scan of every library.
+de: Startet einen Scan aller Bibliotheken.
+response: Scans initiated
+200: Started. | Gestartet.
+
+### GET /api/gm/tasks/status
+title: Progress of a task | Fortschritt einer Aufgabe
+en: Opens a Server Sent Events stream with the progress messages of a background task, for example a scan or a runtime download.
+de: Öffnet einen Server-Sent-Events-Stream mit den Fortschrittsmeldungen einer Hintergrundaufgabe, zum Beispiel eines Scans oder eines Runtime-Downloads.
+param: name | Name of the task | Name der Aufgabe
+response: data: Downloading runtime package (312.4 MB)...
+200: Event stream. | Event-Stream.
+
+### GET /api/gm/emitters
+title: Running tasks | Laufende Aufgaben
+en: Names of the background tasks that are running now.
+de: Namen der Hintergrundaufgaben, die gerade laufen.
+response: ["scan-a1b2...", "download-runtime-wine-9.0"]
+200: Task names. | Namen der Aufgaben.
+
+### GET /api/gm/tasks/links
+title: Pages of running tasks | Seiten laufender Aufgaben
+en: The page of the admin panel that each running task opens, for tasks that have one.
+de: Die Seite des Adminpanels, die jede laufende Aufgabe öffnet, für Aufgaben, die eine haben.
+response: {"Example task": "/plugin/example/tasks#/activity"}
+200: Task name to path. | Name der Aufgabe zu Pfad.
+
+## Executors | Executoren
+en: An executor defines how a client runs a game, natively or through runtimes, together with an execution plan for install, launch and exit. Plans are described in the chapter Administration.
+de: Ein Executor legt fest, wie ein Client ein Spiel ausführt, nativ oder über Runtimes, zusammen mit einem Execution Plan für Installation, Start und Ende. Plans beschreibt das Kapitel Administration.
+
+### GET /api/gm/executor
+title: All executors | Alle Executoren
+en: All executors for the admin panel.
+de: Alle Executoren für das Adminpanel.
+response: {"9e1f...": {"name": "Wine", "operatorType": "CompatibilityRuntimeOperator", "runtimeIds": ["..."], "runtimeNames": ["Wine 9.0"], "gameUUIDs": []}}
+200: Executors by id. | Executoren nach ID.
+
+### GET /api/gm/executor/{id}
+title: One executor | Ein Executor
+en: One executor with its plan. Clients use it to update a single plan.
+de: Ein Executor mit seinem Plan. Clients aktualisieren damit einen einzelnen Plan.
+response: {"id": "9e1f...", "name": "Wine", "executionPlan": {"usesPrefix": true, "environmentVariables": {}, "steps": []}}
+200: The executor. | Der Executor.
+404: Unknown executor. | Unbekannter Executor.
+
+### POST /api/gm/executor/add
+title: Create an executor | Executor anlegen
+en: Creates an executor. `operatorType` is `NativeOperator` or `CompatibilityRuntimeOperator`. `hostOs` is the system of the client it runs on, `platformIds` the game platforms it suits. The runtimes are given in order, the plan refers to them as `{RUNTIME_PATH_0}`, `{RUNTIME_PATH_1}` and so on.
+de: Legt einen Executor an. `operatorType` ist `NativeOperator` oder `CompatibilityRuntimeOperator`. `hostOs` ist das System des Clients, auf dem er läuft, `platformIds` die Spiel-Plattformen, für die er geeignet ist. Die Runtimes werden der Reihe nach angegeben, der Plan nutzt sie als `{RUNTIME_PATH_0}`, `{RUNTIME_PATH_1}` und so weiter.
+body: {"name": "Wine", "operatorType": "CompatibilityRuntimeOperator", "hostOs": "LINUX", "platformIds": ["7c1d..."], "runtimeIds": ["..."], "tag": "Wine", "executionPlan": {"usesPrefix": true, "environmentVariables": {"WINEPREFIX": "{PREFIX_PATH}/pfx"}, "steps": [{"phase": "ON_GAME_START", "type": "EXECUTE_COMMAND", "commandOrPath": "\"{RUNTIME_PATH_0}/bin/wine\" \"{GAME_EXE}\" {LAUNCH_OPTIONS}"}]}}
+response: {"id": "9e1f...", "name": "Wine"}
+200: Created. | Angelegt.
+400: Invalid path variables or save entries in the plan, or unknown platform (`UNKNOWN_PLATFORM`). | Ungültige Pfadvariablen oder Spielstand-Einträge im Plan oder unbekannte Plattform (`UNKNOWN_PLATFORM`).
+
+### PUT /api/gm/executor/{id}
+title: Change an executor | Executor ändern
+en: Changes an executor. Without `executionPlan` the old plan stays. `platformIds` replaces the suited platforms.
+de: Ändert einen Executor. Ohne `executionPlan` bleibt der alte Plan. `platformIds` ersetzt die geeigneten Plattformen.
+body: {"name": "Wine", "operatorType": "CompatibilityRuntimeOperator", "hostOs": "LINUX", "platformIds": ["7c1d..."], "runtimeIds": ["..."]}
+response: {"id": "9e1f...", "name": "Wine"}
+200: Changed. | Geändert.
+400: Invalid plan. | Ungültiger Plan.
+404: Unknown executor. | Unbekannter Executor.
+
+### PUT /api/gm/executor/{id}/execution-plan
+title: Change only the plan | Nur den Plan ändern
+en: Replaces the execution plan of an executor. Clients fetch the new plan with their next sync.
+de: Ersetzt den Execution Plan eines Executors. Clients holen den neuen Plan bei ihrem nächsten Abgleich.
+body: {"usesPrefix": true, "environmentVariables": {}, "pathVariables": {"USER_HOME": "{PREFIX_PATH}/home"}, "steps": [], "saveEntries": [], "saveEntriesMode": "MERGE"}
+response: {"id": "9e1f...", "executionPlan": {}}
+200: Saved. | Gespeichert.
+400: Invalid path variables or save entries. | Ungültige Pfadvariablen oder Spielstand-Einträge.
+404: Unknown executor. | Unbekannter Executor.
+
+### POST /api/gm/executor/remove
+title: Delete an executor | Executor löschen
+en: Deletes an executor and removes it from all games.
+de: Löscht einen Executor und entfernt ihn von allen Spielen.
+param: executerUUID | The executor | Der Executor
+response: Game Executor removed!
+200: Deleted. | Gelöscht.
+400: Not a valid id. | Keine gültige ID.
+404: Unknown executor. | Unbekannter Executor.
+
+## Runtimes | Runtimes
+en: Runtimes are tools a game needs next to its own files, for example a compatibility layer or an emulator. The server keeps them, clients download them when an executor needs them.
+de: Runtimes sind Werkzeuge, die ein Spiel neben seinen eigenen Dateien braucht, zum Beispiel ein Compatibility Layer oder ein Emulator. Der Server hält sie bereit, Clients laden sie, wenn ein Executor sie braucht.
+
+### GET /api/gm/runtime-sources
+title: Runtime sources | Runtime-Quellen
+en: Lists the sources the server can download runtimes from, for example a release page of a repository.
+de: Listet die Quellen, aus denen der Server-Runtimes laden kann, zum Beispiel die Releaseseite eines Repositorys.
+response: [{"id": "...", "name": "wine", "providerName": "<provider>", "repoIdentifier": "owner/repo", "category": "Compatibility"}]
+200: Sources. | Quellen.
+
+### POST /api/gm/runtime-sources/add
+title: Add a source | Quelle hinzufügen
+en: Adds a runtime source.
+de: Fügt eine Runtime-Quelle hinzu.
+body: {"name": "wine", "providerName": "<provider>", "repoIdentifier": "owner/repo", "category": "Compatibility"}
+response: {"id": "...", "name": "wine"}
+200: Added. | Hinzugefügt.
+
+### POST /api/gm/runtime-sources/remove
+title: Remove a source | Quelle entfernen
+en: Removes a runtime source. Runtimes already downloaded stay.
+de: Entfernt eine Runtime-Quelle. Schon geladene Runtimes bleiben.
+param: id | The source | Die Quelle
+response: Runtime source removed!
+200: Removed. | Entfernt.
+
+### GET /api/gm/runtime-sources/{sourceId}/releases
+title: Releases of a source | Releases einer Quelle
+en: Lists the newest releases of a source with download URL and size.
+de: Listet die neuesten Releases einer Quelle mit Download-URL und Größe.
+param: limit | How many releases, 10 by default | Wie viele Releases, Standard 10
+response: [{"repository": "owner/repo", "versionTag": "9.0", "releaseName": "Release 9.0", "downloadUrl": "https://...", "archiveFilename": "wine-9.0.tar.xz", "sizeBytes": 327680000, "publishedAt": "2026-10-01T10:00:00"}]
+200: Releases. | Releases.
+400: The source could not be read. | Die Quelle konnte nicht gelesen werden.
+
+### GET /api/gm/runtimes/installed
+title: Runtimes on the server | Runtimes auf dem Server
+en: All runtimes the server holds.
+de: Alle Runtimes, die der Server hat.
+response: [{"id": "...", "name": "wine", "versionTag": "9.0", "category": "Compatibility", "archiveType": ".tar.xz", "sizeBytes": 327680000, "mediaId": "..."}]
+200: Runtimes. | Runtimes.
+
+### GET /api/gm/runtimes/{id}
+title: One runtime | Eine Runtime
+en: Data of one runtime. The client downloads the file through `GET /api/media/{mediaId}`.
+de: Daten einer Runtime. Die Datei lädt der Client über `GET /api/media/{mediaId}`.
+response: {"id": "...", "name": "wine", "versionTag": "9.0", "mediaId": "..."}
+200: The runtime. | Die Runtime.
+404: Unknown runtime. | Unbekannte Runtime.
+
+### POST /api/gm/runtimes/download
+title: Download a runtime to the server | Runtime auf den Server laden
+en: The server downloads a release in the background. The answer names the task. Its progress comes through `GET /api/gm/tasks/status`.
+de: Der Server lädt ein Release im Hintergrund. Die Antwort nennt die Aufgabe. Ihren Fortschritt liefert `GET /api/gm/tasks/status`.
+body: {"sourceId": "...", "versionTag": "9.0", "downloadUrl": "https://...", "archiveFilename": "wine-9.0.tar.xz", "sizeBytes": 327680000}
+response: {"taskName": "download-runtime-wine-9.0", "message": "Download started in background."}
+200: Download started. | Download gestartet.
+400: This version is already on the server. | Diese Version ist schon auf dem Server.
+404: Unknown source. | Unbekannte Quelle.
+
+### POST /api/gm/runtimes/upload
+title: Upload a runtime | Runtime hochladen
+en: Adds a runtime from an uploaded file, for files that are not on a release page. The file is stored as it is. The steps in `ON_RUNTIME_INSTALL` of the executor decide what happens with it.
+de: Fügt eine Runtime aus einer hochgeladenen Datei hinzu, für Dateien, die auf keiner Release-Seite liegen. Die Datei wird unverändert gespeichert. Die Schritte in `ON_RUNTIME_INSTALL` des Executors bestimmen, was damit passiert.
+bodytype: multipart
+param: file | The file | Die Datei
+param: name | Name of the runtime | Name der Runtime
+param: versionTag | Version | Version
+param: category | Free text category, shown in the admin panel | Freie Kategorie, das Adminpanel zeigt sie an
+response: {"id": "...", "name": "firmware", "versionTag": "1.0", "archiveFilename": "firmware.zip"}
+200: Stored. | Gespeichert.
+400: Values missing, empty file, or this version exists. | Werte fehlen, leere Datei oder diese Version gibt es schon.
+500: The file could not be stored. | Die Datei konnte nicht gespeichert werden.
+
+### POST /api/gm/runtimes/remove
+title: Delete a runtime | Runtime löschen
+en: Deletes a runtime from the server. Runtimes that an executor still uses cannot be deleted.
+de: Löscht eine Runtime vom Server. Runtimes, die ein Executor noch nutzt, lassen sich nicht löschen.
+param: id | The runtime | Die Runtime
+response: Runtime deleted successfully.
+200: Deleted. | Gelöscht.
+400: An executor still uses it. | Ein Executor nutzt sie noch.
+
+## Media | Medien
+en: Pictures, videos and files such as covers, profile media, attachments, runtimes and saves. Access depends on the kind of medium.
+de: Bilder, Videos und Dateien wie Cover, Profilmedien, Anhänge, Runtimes und Spielstände. Der Zugriff hängt von der Art des Mediums ab.
+
+### GET /api/media/{mediaId}
+title: Stream a medium | Medium streamen
+en: Sends the file with the file name of the upload in `Content-Disposition`, so a saved download keeps its name. Range requests work, so videos can be seeked. Game pictures, profile media and comment attachments are open to every logged in user. Chat attachments only to members of the chat, save games only to their owner. Runtimes need the right `runtime.download`.
+de: Sendet die Datei mit dem Dateinamen des Uploads in `Content-Disposition`, ein gespeicherter Download behält also seinen Namen. Range-Requests funktionieren, Videos lassen sich also spulen. Spielbilder, Profilmedien und Kommentar-Anhänge sind für alle angemeldeten Nutzer offen. Chat-Anhänge nur für Mitglieder des Chats, Spielstände nur für ihren Besitzer. Runtimes brauchen das Recht `runtime.download`.
+right: runtime.download
+rightnote: Only for runtimes. | Nur bei Runtimes.
+response: (file)
+200: The file. | Die Datei.
+206: Part of the file for a range request. | Teil der Datei bei einem Range-Request.
+403: No access to this medium. | Kein Zugriff auf dieses Medium.
+404: Unknown medium or the file is missing. | Unbekanntes Medium oder die Datei fehlt.
+
+### GET /api/media/{mediaId}/info
+title: Info about a medium | Infos zu einem Medium
+en: File name, type, size and upload time of a medium. The same access rules as for streaming apply.
+de: Dateiname, Typ, Größe und Uploadzeit eines Mediums. Es gelten dieselben Regeln wie beim Streamen.
+response: {"id": "...", "originalFilename": "cover.png", "mimeType": "image/png", "mediaType": "IMAGE", "category": "GAME_COVER", "sizeBytes": 183402, "uploadDateTime": "2026-11-01T12:00:00"}
+200: Info. | Infos.
+403: No access to this medium. | Kein Zugriff auf dieses Medium.
+404: Unknown medium. | Unbekanntes Medium.
+
+### POST /api/media/upload
+title: Upload a medium | Medium hochladen
+en: Stores a file in a category. Profile media have their own endpoints and are refused here.
+de: Speichert eine Datei in einer Kategorie. Profilmedien haben eigene Endpunkte und werden hier abgelehnt.
+bodytype: multipart
+param: file | The file | Die Datei
+param: category | Category of the medium | Kategorie des Mediums
+response: {"mediaId": "...", "originalFilename": "picture.png", "category": "OTHER"}
+200: Stored. | Gespeichert.
+400: Profile media category. | Kategorie für Profilmedien.
+500: The file could not be stored. | Die Datei konnte nicht gespeichert werden.
+
+## Comments | Kommentare
+en: Comments on games and on profiles. The owner of a profile may delete comments on it.
+de: Kommentare zu Spielen und auf Profilen. Der Besitzer eines Profils darf Kommentare darauf löschen.
+
+### GET /api/comment/get
+title: Comments of an object | Kommentare eines Objekts
+en: All comments on a game or a profile. `deleteAble` says whether the caller may delete the comment. Comments of hidden games come back as an empty list.
+de: Alle Kommentare zu einem Spiel oder einem Profil. `deleteAble` sagt, ob der Aufrufer den Kommentar löschen darf. Kommentare versteckter Spiele kommen als leere Liste.
+right: comment.read
+param: commentableObjectUUID | Id of the game or the user | ID des Spiels oder des Nutzers
+response: [{"commentId": "...", "writerUUID": "...", "deleteAble": true, "message": {"text": "Nice"}, "createdAt": "2026-11-10T18:00:00", "mimeType": null}]
+200: Comments. | Kommentare.
+
+### POST /api/comment/write
+title: Write a comment | Kommentar schreiben
+en: Writes a text comment. The owner of a commented profile gets a notification.
+de: Schreibt einen Text-Kommentar. Der Besitzer eines kommentierten Profils bekommt eine Benachrichtigung.
+body: {"commentableObjectUUID": "...", "commentText": "Nice"}
+response: {"id": "...", "writersUUID": "...", "createdAt": "2026-11-10T18:00:00"}
+200: Saved. | Gespeichert.
+404: Unknown or hidden object. | Unbekanntes oder verstecktes Objekt.
+
+### POST /api/comment/write-media
+title: Comment with attachment | Kommentar mit Anhang
+en: Writes a comment with a picture or video.
+de: Schreibt einen Kommentar mit Bild oder Video.
+bodytype: multipart
+param: commentableObjectUUID | Id of the game or the user | ID des Spiels oder des Nutzers
+param: commentText | Optional text | Optionaler Text
+param: file | The attachment | Der Anhang
+response: {"id": "...", "writersUUID": "...", "createdAt": "2026-11-10T18:00:00"}
+200: Saved. | Gespeichert.
+404: Unknown or hidden object. | Unbekanntes oder verstecktes Objekt.
+413: Larger than the limit `comment.attachment_mb`. | Größer als das Limit `comment.attachment_mb`.
+
+### DELETE /api/comment/delete
+title: Delete a comment | Kommentar löschen
+en: Deletes a comment. Allowed for the writer, for the owner of the commented profile and for users with `moderation.comments.delete`.
+de: Löscht einen Kommentar. Erlaubt für den Verfasser, für den Besitzer des kommentierten Profils und für Nutzer mit `moderation.comments.delete`.
+right: none
+param: commentUUID | The comment | Der Kommentar
+response: {"message": "Comment deleted"}
+200: Deleted. | Gelöscht.
+403: Not the user's own comment. | Nicht der eigene Kommentar.
+404: Unknown comment. | Unbekannter Kommentar.
+
+## Chat | Chat
+en: Direct and group chats. New messages are fetched with `GET /api/messaging/pull`. System messages, for example friend requests, come through the same way.
+de: Direkt und Gruppenchats. Neue Nachrichten holt man mit `GET /api/messaging/pull`. Systemnachrichten wie Freundschaftsanfragen kommen auf demselben Weg.
+
+### GET /api/messaging/pull
+title: New messages | Neue Nachrichten
+en: Returns the messages that arrived since the last call and marks them as delivered. Clients call it every few seconds.
+de: Liefert die Nachrichten seit dem letzten Aufruf und markiert sie als zugestellt. Clients rufen das alle paar Sekunden auf.
+response: [{"id": "...", "chatIds": ["..."], "message": {"type": "DATA", "content": "Hello", "senderId": "..."}, "createdAt": "2026-11-10T18:00:00"}]
+200: New messages, often empty. | Neue Nachrichten, oft leer.
+
+### GET /api/messaging/chat
+title: Own chats | Eigene Chats
+en: The chats of the user, newest first.
+de: Die Chats des Nutzers, die neuesten zuerst.
+response: [{"id": "...", "chatterIds": ["...", "..."], "lastActivity": "2026-11-10T18:00:00"}]
+200: Chats. | Chats.
+
+### POST /api/messaging/chat/create
+title: Open a chat | Chat öffnen
+en: Opens the chat with the given users, or returns the existing one. More than one other user makes a group chat, which needs `chat.group.create`.
+de: Öffnet den Chat mit den angegebenen Nutzern oder liefert den bestehenden. Mehr als ein anderer Nutzer ergibt einen Gruppenchat, der `chat.group.create` braucht.
+right: chat.use, chat.group.create
+rightnote: `chat.group.create` only for group chats. | `chat.group.create` nur für Gruppenchats.
+param: targetUserId | One or more users, the parameter can repeat | Ein oder mehrere Nutzer, der Parameter darf sich wiederholen
+response: "c9d8..."
+200: Id of the chat. | ID des Chats.
+
+### GET /api/messaging/chat/{chatId}/messages
+title: Messages of a chat | Nachrichten eines Chats
+en: All messages of a chat the user belongs to.
+de: Alle Nachrichten eines Chats, zu dem der Nutzer gehört.
+response: [{"id": "...", "message": {"type": "DATA", "content": "Hello"}}]
+200: Messages. | Nachrichten.
+403: Not a member of this chat. | Kein Mitglied dieses Chats.
+
+### POST /api/messaging/send
+title: Send a message | Nachricht senden
+en: Sends text, a file or both. Files need `chat.attachments` and are limited by `chat.attachment_mb`.
+de: Sendet Text, eine Datei oder beides. Dateien brauchen `chat.attachments` und sind durch `chat.attachment_mb` begrenzt.
+right: chat.use, chat.attachments
+rightnote: `chat.attachments` only with a file. | `chat.attachments` nur mit Datei.
+bodytype: multipart
+param: chatId | The chat | Der Chat
+param: content | Text | Text
+param: file | Attachment | Anhang
+response: {"id": "...", "chatIds": ["..."], "message": {"type": "DATA", "content": "Hello", "mediaId": null}}
+200: Sent. | Gesendet.
+400: Neither text nor file. | Weder Text noch Datei.
+403: Not a member of this chat, or attachment right missing. | Kein Mitglied dieses Chats oder Recht für Anhänge fehlt.
+413: Larger than the limit `chat.attachment_mb`. | Größer als das Limit `chat.attachment_mb`.
+500: The file could not be stored. | Die Datei konnte nicht gespeichert werden.
+
+### DELETE /api/messaging/chat/{chatId}/leave
+title: Leave a chat | Chat verlassen
+en: Leaves a chat. In a group the others get a notice.
+de: Verlässt einen Chat. In einer Gruppe bekommen die anderen einen Hinweis.
+response: {"message": "Left chat successfully."}
+200: Left. | Verlassen.
+404: Not a member of this chat. | Kein Mitglied dieses Chats.
+
+### GET /api/messaging/gifs/search
+title: Search GIFs | GIFs suchen
+en: Searches GIFs at all active GIF providers and mixes the results. Without a search text it returns trending GIFs.
+de: Sucht GIFs bei allen aktiven GIF-Providern und mischt die Treffer. Ohne Suchtext kommen Trend GIFs.
+param: q | Search text | Suchtext
+response: [{"id": "...", "url": "https://...", "previewUrl": "https://...", "provider": "..."}]
+200: GIFs. | GIFs.
+503: No GIF provider is active (`NO_GIF_PROVIDERS`). | Kein GIF-Provider ist aktiv (`NO_GIF_PROVIDERS`).
+
+## Devices | Geräte
+en: Every client reports itself with a heartbeat. Devices of the same user can send commands to each other, for example "download this game" or "start Remote Play".
+de: Jeder Client meldet sich mit einem Heartbeat. Geräte desselben Nutzers können sich Befehle schicken, zum Beispiel "lade dieses Spiel" oder "starte Remote Play".
+
+### POST /api/devices/heartbeat
+title: Heartbeat | Heartbeat
+en: The client reports its state every few seconds, including installed and running games, downloads, screen size and Remote Play. The response lists the online devices of the user and the commands waiting for this device.
+de: Der Client meldet alle paar Sekunden seinen Zustand mit installierten und laufenden Spielen, Downloads, Bildschirmgröße und Remote Play. Die Antwort enthält die Geräte des Nutzers, die online sind, und die Befehle für dieses Gerät.
+body: {"deviceId": "d-1234", "deviceName": "Desk PC", "platform": "linux", "screenWidth": 2560, "screenHeight": 1440, "installedGameIds": ["3b8e..."], "runningGameId": null, "activeDownloads": {}, "remotePlayActive": false, "activeStreamSessionId": null}
+response: {"devices": [{"deviceId": "d-1234", "deviceName": "Desk PC", "online": true}], "commands": []}
+200: Devices and waiting commands. | Geräte und wartende Befehle.
+
+### GET /api/devices/list
+title: Online devices | Geräte online
+en: The devices of the user that sent a heartbeat recently.
+de: Die Geräte des Nutzers, die kürzlich einen Heartbeat geschickt haben.
+response: [{"deviceId": "d-1234", "deviceName": "Desk PC", "installedGameIds": [], "runningGameId": null}]
+200: Devices. | Geräte.
+
+### GET /api/devices/known
+title: Known devices | Bekannte Geräte
+en: All devices the user ever used, also offline ones. The most recent first.
+de: Alle Geräte, die der Nutzer je benutzt hat, auch offline. Die zuletzt gesehenen zuerst.
+response: [{"deviceId": "d-1234", "name": "Desk PC", "firstSeen": "2026-10-01T10:00:00", "lastSeen": "2026-11-17T08:00:00", "online": true}]
+200: Devices. | Geräte.
+
+### DELETE /api/devices/known/{deviceId}
+title: Forget a device | Gerät vergessen
+en: Removes a stored device. With `deleteSaves` its per device save archives go too. A device still in use comes back with its next heartbeat.
+de: Entfernt ein gespeichertes Gerät. Mit `deleteSaves` verschwinden auch seine geräteeigenen Spielstand-Archive. Ein Gerät, das noch benutzt wird, kommt mit seinem nächsten Heartbeat zurück.
+param: deleteSaves | Also delete its per device saves | Auch geräteeigene Spielstände löschen
+response: {"deletedSaves": 2}
+200: Removed. | Entfernt.
+404: Unknown device. | Unbekanntes Gerät.
+
+### POST /api/devices/command
+title: Command to an own device | Befehl an ein eigenes Gerät
+en: Queues a command for another device of the same user. The target gets it with its next heartbeat. The required right depends on the type. `START_REMOTE_PLAY` and `STOP_REMOTE_PLAY` need `remoteplay.own`, `DOWNLOAD_GAME` needs `devices.manage` and `game.download`, save conflict messages need `savegame.sync`, all others `devices.manage`.
+de: Stellt einen Befehl für ein anderes Gerät desselben Nutzers bereit. Das Ziel bekommt ihn mit seinem nächsten Heartbeat. Das nötige Recht hängt vom Typ ab. `START_REMOTE_PLAY` und `STOP_REMOTE_PLAY` brauchen `remoteplay.own`, `DOWNLOAD_GAME` braucht `devices.manage` und `game.download`, Meldungen zu Spielstand-Konflikten brauchen `savegame.sync`, alle anderen `devices.manage`.
+right: remoteplay.own, devices.manage, game.download, savegame.sync
+rightnote: Depends on the command type, see above. | Hängt vom Befehlstyp ab, siehe oben.
+body: {"targetDeviceId": "d-5678", "sourceDeviceId": "d-1234", "type": "DOWNLOAD_GAME", "gameId": "3b8e..."}
+response: {"status": "queued", "commandId": "..."}
+200: Queued. | Bereitgestellt.
+400: `targetDeviceId` missing. | `targetDeviceId` fehlt.
+
+## Multiplayer | Multiplayer
+en: Lobbies are virtual networks. Every member gets a virtual IP address, the clients connect peer to peer. Games then see each other as if they were in the same local network.
+de: Lobbys sind virtuelle Netzwerke. Jedes Mitglied bekommt eine virtuelle IP-Adresse, die Clients verbinden sich Peer-to-Peer. Spiele sehen sich dann, als wären sie im selben lokalen Netzwerk.
+
+### GET /api/multiplayer/config
+title: Network settings | Netzwerk-Einstellungen
+en: Network settings a client needs for peer to peer, with lobby subnet, subnets never used as candidates and STUN servers.
+de: Netzwerkeinstellungen, die ein Client für Peer-to-Peer benötigt, mit Lobby-Subnetz, nie als Kandidaten genutzten Subnetzen und STUN-Servern.
+response: {"lobbySubnet": "10.0.0.0/24", "p2pIgnoredSubnets": ["172.17.0.0/16"], "stunServers": ["stun:stun.example.org:3478"]}
+200: Settings. | Einstellungen.
+
+### GET /api/multiplayer/networks
+title: Own lobbies | Eigene Lobbys
+en: The lobbies the user is a member of.
+de: Die Lobbys, in denen der Nutzer Mitglied ist.
+response: [{"id": "...", "name": "Evening round", "hostId": "...", "baseIp": "10.0.0.0", "subnetMask": "255.255.255.0", "createdAt": "2026-11-17T19:00:00"}]
+200: Lobbies. | Lobbys.
+
+### POST /api/multiplayer/network/create
+title: Create a lobby | Lobby erstellen
+en: Creates a lobby with the caller as host.
+de: Erstellt eine Lobby mit dem Aufrufer als Host.
+body: {"name": "Evening round", "invitedUserIds": []}
+response: {"id": "...", "name": "Evening round", "hostId": "...", "baseIp": "10.0.0.0", "subnetMask": "255.255.255.0", "createdAt": "2026-11-17T19:00:00"}
+200: Created. | Erstellt.
+400: Empty name. | Leerer Name.
+500: The lobby could not be created. | Die Lobby konnte nicht erstellt werden.
+
+### POST /api/multiplayer/network/join
+title: Join a lobby | Lobby beitreten
+en: Joins a lobby and gets a virtual IP address. `permissions` lists the call and Remote Play rights of the member, so the others know what is allowed.
+de: Tritt einer Lobby bei und bekommt eine virtuelle IP-Adresse. `permissions` listet die Call und Remote-Play-Rechte des Mitglieds, damit die anderen wissen, was erlaubt ist.
+param: networkId | The lobby | Die Lobby
+response: {"id": "...", "userId": "...", "virtualIpAddress": "10.0.0.3", "virtualMacAddress": "02:00:0a:00:00:03", "joinedAt": "2026-11-17T19:01:00", "permissions": ["call.voice"]}
+200: Joined. | Beigetreten.
+404: Unknown lobby. | Unbekannte Lobby.
+409: The lobby is full or already joined. | Die Lobby ist voll oder man ist schon drin.
+500: Joining failed. | Beitritt gescheitert.
+
+### POST /api/multiplayer/network/leave
+title: Leave a lobby | Lobby verlassen
+en: Leaves a lobby. An empty lobby is deleted.
+de: Verlässt eine Lobby. Eine leere Lobby wird gelöscht.
+param: networkId | The lobby | Die Lobby
+response: Successfully left the network
+200: Left. | Verlassen.
+500: Leaving failed. | Verlassen gescheitert.
+
+### GET /api/multiplayer/network/members
+title: Members of a lobby | Mitglieder einer Lobby
+en: The members with their virtual addresses. Only members and moderators with `moderation.lobbies.delete` may see them.
+de: Die Mitglieder mit ihren virtuellen Adressen. Nur Mitglieder und Moderatoren mit `moderation.lobbies.delete` dürfen sie sehen.
+right: none
+param: networkId | The lobby | Die Lobby
+response: [{"id": "...", "userId": "...", "virtualIpAddress": "10.0.0.1", "permissions": ["call.voice", "remoteplay.host"]}]
+200: Members. | Mitglieder.
+404: Unknown lobby, or not a member. | Unbekannte Lobby oder kein Mitglied.
+500: The members could not be read. | Die Mitglieder konnten nicht gelesen werden.
+
+### POST /api/multiplayer/network/invite
+title: Invite into a lobby | In eine Lobby einladen
+en: Adds another user to a lobby the caller is a member of.
+de: Fügt einen anderen Nutzer einer Lobby hinzu, in der der Aufrufer Mitglied ist.
+param: networkId | The lobby | Die Lobby
+param: targetUserId | The invited user | Der eingeladene Nutzer
+response: {"id": "...", "userId": "...", "virtualIpAddress": "10.0.0.4"}
+200: Invited. | Eingeladen.
+404: Unknown lobby or user, or the caller is no member. | Unbekannte Lobby oder unbekannter Nutzer oder der Aufrufer ist kein Mitglied.
+409: The lobby is full or the user is already in. | Die Lobby ist voll oder der Nutzer ist schon drin.
+
+### DELETE /api/multiplayer/network/delete
+title: Delete a lobby | Lobby löschen
+en: Deletes any lobby. Meant for moderators.
+de: Löscht eine beliebige Lobby. Gedacht für Moderatoren.
+param: networkId | The lobby | Die Lobby
+response: Network deleted successfully
+200: Deleted. | Gelöscht.
+500: Deleting failed. | Löschen gescheitert.
+
+## Save games | Spielstände
+en: Cloud saves. A save archive is one save entry of a game, of a group of games or global. Every upload is a new version. The limit `savegame.history` decides how many old versions stay.
+de: Cloud Saves. Ein Spielstand-Archiv ist ein Spielstand-Eintrag eines Spiels, einer Gruppe von Spielen oder global. Jeder Upload ist eine neue Version. Das Limit `savegame.history` bestimmt, wie viele alte Versionen bleiben.
+
+### GET /api/user/save-games
+title: Save versions | Spielstand-Versionen
+en: All versions of the user's archives. With `owningGameUUID` only those of this game, its groups, and the global ones. Versions of games the user no longer owns are deleted.
+de: Alle Versionen der Archive des Nutzers. Mit `owningGameUUID` nur die dieses Spiels, seiner Gruppen und die globalen. Versionen von Spielen, die der Nutzer nicht mehr besitzt, werden gelöscht.
+param: owningGameUUID | Optional game | Optionales Spiel
+response: [{"saveGameUUID": "...", "binding": "GAME", "owningGameUUID": "...", "shareKey": null, "entryName": "saves", "slotDeviceId": null, "kind": "DIRECTORY", "modified": "2026-11-16T21:00:00", "checksum": "...", "checksumType": "sha256", "deviceId": "d-1234", "deviceName": "Desk PC"}]
+200: Versions. | Versionen.
+404: The game is not in the library. | Das Spiel ist nicht in der Bibliothek.
+
+### POST /api/user/save-game/create
+title: Upload a version | Version hochladen
+en: Uploads a new version of an archive as zip. `binding` is `GAME`, `GROUP` or `GLOBAL`. `kind` is `DIRECTORY` or `FILE`. With `perDevice` the archive belongs to this device only.
+de: Lädt eine neue Version eines Archivs als Zip hoch. `binding` ist `GAME`, `GROUP` oder `GLOBAL`. `kind` ist `DIRECTORY` oder `FILE`. Mit `perDevice` gehört das Archiv nur zu diesem Gerät.
+bodytype: multipart
+param: file | The zip | Das Zip
+param: binding | GAME, GROUP or GLOBAL | GAME, GROUP oder GLOBAL
+param: owningGameUUID | The game (not for GLOBAL) | Das Spiel (nicht bei GLOBAL)
+param: shareKey | Group name for GROUP | Gruppenname bei GROUP
+param: entryName | Name of the save entry | Name des Spielstand-Eintrags
+param: perDevice | Archive only for this device | Archiv nur für dieses Gerät
+param: kind | DIRECTORY or FILE | DIRECTORY oder FILE
+param: checksum | Checksum of the content | Prüfsumme des Inhalts
+param: checksumType | Kind of checksum | Art der Prüfsumme
+param: deviceId | Uploading device | Hochladendes Gerät
+param: deviceName | Its name | Sein Name
+response: {"saveGameUUID": "...", "binding": "GAME", "entryName": "saves", "kind": "DIRECTORY"}
+200: Stored. | Gespeichert.
+400: File, kind or device missing, or invalid archive values. | Datei, Art oder Gerät fehlt oder ungültige Archivwerte.
+404: The game is not in the library. | Das Spiel ist nicht in der Bibliothek.
+409: The archive exists with another kind (`KIND_MISMATCH`). | Das Archiv gibt es schon mit anderer Art (`KIND_MISMATCH`).
+
+### GET /api/user/save-game/{id}
+title: Download a version | Version herunterladen
+en: Returns one version as zip.
+de: Liefert eine Version als Zip.
+response: (zip file)
+200: The zip. | Das Zip.
+404: Unknown version, or not the user's own. | Unbekannte Version oder nicht die eigene.
+
+### POST /api/user/save-game/{id}/restore
+title: Restore a version | Version wiederherstellen
+en: Makes an older version the newest again. The other devices take it over with their next sync.
+de: Macht eine ältere Version wieder zur neuesten. Die anderen Geräte übernehmen sie bei ihrem nächsten Abgleich.
+param: deviceId | Device that restores | Gerät, das wiederherstellt
+response: {"saveGameUUID": "...", "modified": "2026-11-17T08:00:00"}
+200: Restored. | Wiederhergestellt.
+404: Unknown version, or not the user's own. | Unbekannte Version oder nicht die eigene.
+
+### POST /api/user/save-game/delete
+title: Delete a version | Version löschen
+en: Deletes one version. Users delete their own versions, admins any.
+de: Löscht eine Version. Nutzer löschen ihre eigenen Versionen, Admins alle.
+param: saveGameUUID | The version | Die Version
+response: SaveGame deleted!
+200: Deleted. | Gelöscht.
+403: Not the user's own version. | Nicht die eigene Version.
+404: Unknown version. | Unbekannte Version.
+
+### POST /api/user/save-games/delete-slot
+title: Delete an archive | Archiv löschen
+en: Deletes all versions of one archive, for example of a save entry that is no longer used.
+de: Löscht alle Versionen eines Archivs, zum Beispiel eines Spielstand-Eintrags, der nicht mehr genutzt wird.
+body: {"binding": "GAME", "owningGameUUID": "...", "shareKey": null, "entryName": "saves", "deviceId": null}
+response: {"deleted": 6}
+200: Number of deleted versions. | Anzahl gelöschter Versionen.
+400: Invalid archive values. | Ungültige Archivwerte.
+
+## Settings | Einstellungen
+en: Server settings, grouped by category. Plugins add their own settings with the prefix `plugin.<id>.`.
+de: Server-Einstellungen, nach Kategorie gruppiert. Plugins fügen eigene Einstellungen mit dem Präfix `plugin.<id>.` hinzu.
+
+### GET /api/settings/get
+title: All settings | Alle Einstellungen
+en: All settings by category and id, each with name, key, value and default. Secret settings come without value and default, `isSet` tells whether a value is stored.
+de: Alle Einstellungen nach Kategorie und ID, jede mit Name, Schlüssel, Wert und Standard. Geheime Einstellungen kommen ohne Wert und Standard, `isSet` sagt, ob ein Wert gespeichert ist.
+response: {"GENERAL": {"...": {"name": "Registration", "key": "registration_enabled", "value": "true", "defaultValue": "true", "secret": false}}, "API": {"...": {"name": "IGDB Secret", "key": "igdb_secret", "value": "", "defaultValue": "", "secret": true, "isSet": true}}}
+200: Settings. | Einstellungen.
+
+### POST /api/settings/set
+title: Change a setting | Einstellung ändern
+en: Sets a new value. Validators check the value first. Settings of plugins may also be changed with `admin.plugins.manage`, except the switch `.enabled`. For a secret setting the answer does not repeat the value.
+de: Setzt einen neuen Wert. Validatoren prüfen den Wert vorher. Einstellungen von Plugins darf man auch mit `admin.plugins.manage` ändern, außer dem Schalter `.enabled`. Bei einer geheimen Einstellung wiederholt die Antwort den Wert nicht.
+right: admin.settings.manage, admin.plugins.manage
+rightnote: `admin.plugins.manage` is enough for plugin settings. | Für Plugin-Einstellungen reicht `admin.plugins.manage`.
+param: key | Key of the setting | Schlüssel der Einstellung
+param: value | New value | Neuer Wert
+response: registration_enabled has been set to false
+200: Saved. | Gespeichert.
+400: The validator refused the value. The body says why. | Der Validator hat den Wert abgelehnt. Der Body sagt warum.
+404: Unknown key. | Unbekannter Schlüssel.
+
+## Plugin management | Plugin-Verwaltung
+en: Install, update, switch and remove plugins. New jars go to the folder `staging` first and are taken over by the next start. The chapter Plugins explains the whole flow.
+de: Plugins installieren, aktualisieren, schalten und entfernen. Neue Jars landen zuerst im Ordner `staging` und werden beim nächsten Start übernommen. Das Kapitel Plugins erklärt den ganzen Ablauf.
+
+### GET /api/admin/plugins
+title: All plugins | Alle Plugins
+en: All plugins, also rejected ones, with state, problems, requirements and rights.
+de: Alle Plugins, auch abgelehnte, mit Zustand, Problemen, Voraussetzungen und Rechten.
+response: [{"id": "example", "name": "Example", "version": "1.0.0", "author": "...", "description": "...", "state": "RUNNING", "problems": [], "requiredApi": ">=1.0", "dependencies": [], "permissions": [], "kind": "client-server", "clientLevel": "ui", "origin": null, "hasConfigPage": false, "settings": []}]
+200: Plugins. | Plugins.
+
+### GET /api/admin/sandbox
+title: Sandbox of the server | Sandbox des Servers
+en: Checks anew whether the sandbox for untrusted programs works here, whether memory and CPU limits and a virtual display are possible, and what is missing.
+de: Prüft neu, ob die Sandbox für fremde Programme hier funktioniert, ob Grenzen für Speicher und CPU und eine virtuelle Anzeige möglich sind und was fehlt.
+response: {"available": true, "limits": true, "display": false, "problems": ["Xvfb is not installed, jobs cannot get a display"]}
+200: The status. | Der Status.
+
+### GET /api/admin/plugin-pages
+title: Pages of plugins | Seiten von Plugins
+en: The pages running plugins add to the navigation of the admin panel (`AdminPage`), only those whose right the admin has. `url` is the page, `badge` the endpoint of its counter or null.
+de: Die Seiten, die laufende Plugins der Navigation des Adminpanels hinzufügen (`AdminPage`), nur die, deren Recht der Admin hat. `url` ist die Seite, `badge` der Endpunkt ihres Zählers oder null.
+right: admin.panel
+response: [{"pluginId": "example", "pluginName": "Example", "key": "tasks", "title": "Tasks", "url": "/api/plugins/example/admin/tasks.html", "badge": "/api/plugins/example/tasks/badge"}]
+200: Pages. | Seiten.
+
+### POST /api/admin/plugins/{id}/enabled
+title: Switch a plugin | Plugin schalten
+en: Starts or stops a plugin without a restart.
+de: Startet oder stoppt ein Plugin ohne Neustart.
+param: value | true starts, false stops | true startet, false stoppt
+response: {"id": "example", "state": "STOPPED", "problems": []}
+200: New state. | Neuer Zustand.
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+409: The plugin was rejected at start (`PLUGIN_REJECTED`). | Das Plugin wurde beim Start abgelehnt (`PLUGIN_REJECTED`).
+
+### POST /api/admin/plugins/upload
+title: Upload a plugin | Plugin hochladen
+en: Uploads a plugin jar and optionally its signature into `staging`. The next start takes it over.
+de: Lädt eine Plugin-Jar und optional ihre Signatur nach `staging`. Der nächste Start übernimmt sie.
+bodytype: multipart
+param: file | The jar | Die Jar
+param: signature | The .sig file | Die .sig Datei
+response: {"fileName": "example-plugin-1.0.0.jar", "id": "example", "name": "Example", "version": "1.0.0", "signed": true}
+200: Staged. | Bereitgelegt.
+400: Not a valid plugin jar (`INVALID_PLUGIN_JAR`). | Keine gültige Plugin-Jar (`INVALID_PLUGIN_JAR`).
+500: The plugin folder is not writable (`PLUGIN_FOLDER`). | Der Plugin-Ordner ist nicht beschreibbar (`PLUGIN_FOLDER`).
+
+### GET /api/admin/plugins/staging
+title: Waiting uploads | Wartende Uploads
+en: The jars in `staging` that wait for the next start.
+de: Die Jars in `staging`, die auf den nächsten Start warten.
+response: [{"fileName": "example-plugin-1.0.0.jar", "id": "example", "name": "Example", "version": "1.0.0", "signed": true}]
+200: Staged jars. | Bereitgelegte Jars.
+
+### DELETE /api/admin/plugins/staging/{fileName}
+title: Remove a waiting upload | Wartenden Upload entfernen
+en: Removes a jar from `staging` before the next start.
+de: Entfernt eine Jar aus `staging` vor dem nächsten Start.
+response: {"removed": "example-plugin-1.0.0.jar"}
+200: Removed. | Entfernt.
+400: Invalid file name (`INVALID_FILE_NAME`). | Ungültiger Dateiname (`INVALID_FILE_NAME`).
+404: No such file (`NOT_STAGED`). | Keine solche Datei (`NOT_STAGED`).
+
+### POST /api/admin/plugins/{id}/uninstall
+title: Uninstall a plugin | Plugin deinstallieren
+en: Marks a plugin for removal at the next start. `value=false` withdraws it. The data of the plugin stays until it is deleted on its own.
+de: Merkt ein Plugin zum Entfernen beim nächsten Start vor. `value=false` nimmt das zurück. Die Daten des Plugins bleiben, bis man sie eigens löscht.
+param: value | true removes, false withdraws | true entfernt, false nimmt zurück
+response: {"pendingRemoval": true}
+200: Marked. | Vorgemerkt.
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+500: The plugin folder is not writable (`PLUGIN_FOLDER`). | Der Plugin-Ordner ist nicht beschreibbar (`PLUGIN_FOLDER`).
+
+### POST /api/admin/plugins/{id}/delete-data
+title: Delete plugin data | Plugin-Daten löschen
+en: Deletes the database schema, the key value entries and the settings of a plugin. Only while the plugin is stopped.
+de: Löscht das Datenbankschema, die Key-Value-Einträge und die Einstellungen eines Plugins. Nur, solange das Plugin gestoppt ist.
+response: {"schema": "plugin_example", "dataEntries": 12, "media": 0, "settings": 3}
+200: Deleted. | Gelöscht.
+400: Invalid plugin id (`INVALID_PLUGIN_ID`). | Ungültige Plugin-ID (`INVALID_PLUGIN_ID`).
+409: The plugin is running (`PLUGIN_RUNNING`). | Das Plugin läuft (`PLUGIN_RUNNING`).
+500: Database error (`DATABASE`). | Datenbankfehler (`DATABASE`).
+
+### GET /api/admin/plugins/launch
+title: Last start decision | Entscheidung beim letzten Start
+en: What the last start decided about each jar, also about those not loaded and why. Includes the plugin folder.
+de: Was der letzte Start über jede Jar entschieden hat, auch über nicht geladene und warum. Mit dem Plugin-Ordner.
+response: {"directory": "/srv/fream/plugins", "startError": "", "state": {"plugins": {"example": {"id": "example", "version": "1.0.0", "signature": "SIGNED_TRUSTED", "loaded": true, "problems": []}}, "warnings": [], "pendingRemoval": []}}
+200: Decisions. | Entscheidungen.
+
+### POST /api/admin/plugins/launch/check
+title: Check the next start | Nächsten Start prüfen
+en: Shows what the next start would decide, for example signatures of new jars in `staging`. Useful before a restart.
+de: Zeigt, was der nächste Start entscheiden würde, zum Beispiel zu Signaturen neuer Jars in `staging`. Nützlich vor einem Neustart.
+response: {"plugins": {"example": {"id": "example", "signature": "SIGNED_TRUSTED", "loaded": true, "problems": []}}, "stagingProblems": {}, "warnings": []}
+200: Expected decisions. | Erwartete Entscheidungen.
+500: The plugin folder is not readable (`PLUGIN_FOLDER`). | Der Plugin-Ordner ist nicht lesbar (`PLUGIN_FOLDER`).
+
+### POST /api/admin/plugins/launch/{id}/accept
+title: Allow an unsigned plugin | Unsigniertes Plugin erlauben
+en: The admin confirms loading a plugin without trusted signature. The confirmation is bound to the jar as it is now. `value=false` withdraws it.
+de: Der Admin bestätigt das Laden eines Plugins ohne vertrauenswürdige Signatur. Die Bestätigung gilt für die Jar, wie sie jetzt ist. `value=false` nimmt sie zurück.
+param: value | true allows, false withdraws | true erlaubt, false nimmt zurück
+response: {"id": "example", "signature": "UNSIGNED", "acceptedSha256": "9f2c...", "loaded": false, "problems": []}
+200: Saved. | Gespeichert.
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+500: The plugin folder is not writable (`PLUGIN_FOLDER`). | Der Plugin-Ordner ist nicht beschreibbar (`PLUGIN_FOLDER`).
+
+### GET /api/admin/plugins/repositories
+title: Repositories | Repositorys
+en: The added repositories with their plugins, including installed version, available update, kind and rights. `fingerprint` is the pinned key. When the catalog names another key, `keyChange` holds its state (`ADDED`, `CHANGED` or `REMOVED`) and the new fingerprint, and the repository offers no plugins until the change is confirmed.
+de: Die hinzugefügten Repositorys mit ihren Plugins, jeweils mit installierter Version, verfügbarem Update, Art und Rechten. `fingerprint` ist der festgenagelte Schlüssel. Nennt der Katalog einen anderen Schlüssel, enthält `keyChange` den Zustand (`ADDED`, `CHANGED` oder `REMOVED`) und den neuen Fingerabdruck, und das Repository bietet keine Plugins an, bis die Änderung bestätigt ist.
+response: {"repositories": [{"url": "https://plugins.example.org/catalog.json", "name": "Example repository", "fingerprint": "3b1f9c...", "keyChange": null, "error": null, "plugins": [{"repository": "https://plugins.example.org/catalog.json", "id": "example", "name": "Example", "kind": "server", "latestCompatible": "1.1.0", "versions": ["1.1.0", "1.0.0"], "permissions": [], "installedVersion": "1.0.0", "updateAvailable": true, "installedFromHere": true}]}]}
+200: Repositories. | Repositorys.
+
+### GET /api/admin/plugins/repositories/preview
+title: Read a repository before adding it | Repository vor dem Hinzufügen lesen
+en: Reads a catalog and returns its name, the number of its plugins and the fingerprint of its signing key, `null` without a key. The admin confirms this fingerprint when adding the repository.
+de: Liest einen Katalog und liefert seinen Namen, die Zahl seiner Plugins und den Fingerabdruck seines Signierschlüssels, `null` ohne Schlüssel. Diesen Fingerabdruck bestätigt der Admin beim Hinzufügen.
+param: url | URL of the catalog | URL des Katalogs
+response: {"url": "https://plugins.example.org/catalog.json", "name": "Example repository", "fingerprint": "3b1f9c...", "plugins": 3}
+200: The catalog. | Der Katalog.
+400: Invalid URL, catalog or key, or added already (`INVALID_REPOSITORY`). | Ungültige URL, ungültiger Katalog oder Schlüssel, oder schon hinzugefügt (`INVALID_REPOSITORY`).
+503: The repository could not be reached. | Das Repository war nicht erreichbar.
+
+### POST /api/admin/plugins/repositories
+title: Add a repository | Repository hinzufügen
+en: Adds a repository and pins the signing key the admin confirmed. The server reads the catalog again and refuses it when it names another key. `fingerprint` is empty for a catalog without key.
+de: Fügt ein Repository hinzu und nagelt den Signierschlüssel fest, den der Admin bestätigt hat. Der Server liest den Katalog erneut und lehnt ab, wenn er einen anderen Schlüssel nennt. `fingerprint` ist leer bei einem Katalog ohne Schlüssel.
+body: {"url": "https://plugins.example.org/catalog.json", "fingerprint": "3b1f9c..."}
+response: {"url": "https://plugins.example.org/catalog.json"}
+200: Added. | Hinzugefügt.
+400: Invalid URL, catalog or key (`INVALID_REPOSITORY`). | Ungültige URL, ungültiger Katalog oder Schlüssel (`INVALID_REPOSITORY`).
+409: The catalog names another key than the confirmed one (`KEY_MISMATCH`). | Der Katalog nennt einen anderen als den bestätigten Schlüssel (`KEY_MISMATCH`).
+503: The repository could not be reached. | Das Repository war nicht erreichbar.
+
+### POST /api/admin/plugins/repositories/key
+title: Confirm a changed key | Geänderten Schlüssel bestätigen
+en: Trusts the key a catalog names now, after its key changed, was added or removed. The old key is no longer trusted. `fingerprint` is empty when the catalog names no key any more.
+de: Vertraut dem Schlüssel, den ein Katalog jetzt nennt, nachdem sein Schlüssel geändert, hinzugefügt oder entfernt wurde. Dem alten Schlüssel wird nicht mehr vertraut. `fingerprint` ist leer, wenn der Katalog keinen Schlüssel mehr nennt.
+body: {"url": "https://plugins.example.org/catalog.json", "fingerprint": "8d02e4..."}
+response: {"changed": true}
+200: Confirmed, `changed` is false when the key had not changed. | Bestätigt, `changed` ist false, wenn sich der Schlüssel nicht geändert hatte.
+400: Unknown repository or invalid catalog (`INVALID_REPOSITORY`). | Unbekanntes Repository oder ungültiger Katalog (`INVALID_REPOSITORY`).
+409: The catalog names another key than the confirmed one (`KEY_MISMATCH`). | Der Katalog nennt einen anderen als den bestätigten Schlüssel (`KEY_MISMATCH`).
+503: The repository could not be reached. | Das Repository war nicht erreichbar.
+
+### DELETE /api/admin/plugins/repositories
+title: Remove a repository | Repository entfernen
+en: Removes a repository. Not possible while an installed plugin from it has auto update on.
+de: Entfernt ein Repository. Nicht möglich, solange ein installiertes Plugin daraus Auto Update an hat.
+param: url | URL of the repository | URL des Repositorys
+response: {"removed": "https://plugins.example.org/catalog.json"}
+200: Removed. | Entfernt.
+404: Unknown repository (`UNKNOWN_REPOSITORY`). | Unbekanntes Repository (`UNKNOWN_REPOSITORY`).
+409: Still in use (`REPOSITORY_IN_USE`). | Noch in Benutzung (`REPOSITORY_IN_USE`).
+
+### POST /api/admin/plugins/repositories/install
+title: Install from a repository | Aus einem Repository installieren
+en: Downloads a plugin and its missing dependencies into `staging`. From a repository with a key every jar must be signed by that key, and nothing is installed while its key change is not confirmed.
+de: Lädt ein Plugin und fehlende Abhängigkeiten nach `staging`. Aus einem Repository mit Schlüssel muss jede Jar mit diesem Schlüssel signiert sein, und solange eine Schlüsseländerung nicht bestätigt ist, wird nichts installiert.
+param: repository | URL of the repository | URL des Repositorys
+param: id | Plugin id | Plugin-ID
+param: version | Version, the newest if empty | Version, sonst die neueste
+response: [{"fileName": "example-plugin-1.1.0.jar", "id": "example", "version": "1.1.0"}]
+200: Staged jars. | Bereitgelegte Jars.
+400: Install not possible (`INSTALL_FAILED`). | Installation nicht möglich (`INSTALL_FAILED`).
+502: Download failed (`DOWNLOAD_FAILED`). | Download gescheitert (`DOWNLOAD_FAILED`).
+503: The repository could not be reached. | Das Repository war nicht erreichbar.
+
+### POST /api/admin/plugins/{id}/auto-update
+title: Auto update | Auto Update
+en: Switches auto update for a plugin that came from a repository. The server checks two minutes after start and then every six hours.
+de: Schaltet Auto Update für ein Plugin aus einem Repository. Der Server prüft zwei Minuten nach dem Start und danach alle sechs Stunden.
+param: value | true or false | true oder false
+response: {"repository": "https://plugins.example.org/catalog.json", "autoUpdate": true, "repositoryPresent": true}
+200: Saved. | Gespeichert.
+404: The plugin did not come from a repository (`NO_REPOSITORY_ORIGIN`). | Das Plugin kam nicht aus einem Repository (`NO_REPOSITORY_ORIGIN`).
+409: Its repository was removed (`REPOSITORY_REMOVED`). | Sein Repository wurde entfernt (`REPOSITORY_REMOVED`).
+
+## Plugins for users | Plugins für Nutzer
+en: Endpoints a client needs to run the client parts of plugins, for the list, the files, consents and settings per user.
+de: Endpunkte, die ein Client für die Client-Teile von Plugins benötigt, für Liste, Dateien, Zustimmungen und Einstellungen pro Nutzer.
+
+### GET /api/plugins
+title: Plugins of the user | Plugins des Nutzers
+en: Running plugins the user may use (right `plugin.<id>.use`). For plugins with a client part, `client` contains level, slots, theme, script, native programs with checksums, allowed network targets, the zip and its largest allowed size `maxBytes` (setting `plugin_client_max_mb`).
+de: Laufende Plugins, die der Nutzer verwenden darf (Recht `plugin.<id>.use`). Bei Plugins mit Client-Teil enthält `client` Stufe, Slots, Theme, Script, native Programme mit Prüfsummen, erlaubte Netzwerkziele, das Zip und dessen größte erlaubte Größe `maxBytes` (Einstellung `plugin_client_max_mb`).
+response: [{"id": "example", "name": "Example", "version": "1.0.0", "versionKey": "a3f9...", "requiredClient": "", "clientRequired": false, "permissions": [], "client": {"level": "ui", "title": {"en": "Example"}, "pages": [], "theme": null, "script": "ui.js", "native": {}, "nativeSha256": {}, "network": [], "zip": "/api/plugins/example/client.zip", "maxBytes": 52428800}}]
+200: Plugins. | Plugins.
+
+### GET /api/plugins/{id}/client.zip
+title: Client part as zip | Client-Teil als Zip
+en: The whole client part of a plugin. The client stores it per version and checks it before use.
+de: Der ganze Client-Teil eines Plugins. Der Client speichert ihn pro Version und prüft ihn vor der Nutzung.
+response: (zip file)
+200: The zip. | Das Zip.
+404: Unknown plugin or no client part. | Unbekanntes Plugin oder kein Client-Teil.
+
+### GET /api/plugins/{id}/client
+title: Client files (web) | Client-Dateien (Web)
+en: Serves the files of the client part one by one, for web pages of the plugin.
+de: Liefert die Dateien des Client-Teils einzeln, für Webseiten des Plugins.
+response: (file)
+200: The file. | Die Datei.
+404: Unknown plugin or file. | Unbekanntes Plugin oder unbekannte Datei.
+
+### GET /api/plugins/{id}/client/**
+title: Client file (web) | Client-Datei (Web)
+en: One file of the client part, by path.
+de: Eine Datei des Client-Teils, nach Pfad.
+response: (file)
+200: The file. | Die Datei.
+404: Unknown plugin or file. | Unbekanntes Plugin oder unbekannte Datei.
+
+### GET /api/plugins/{id}/admin
+title: Admin page of a plugin | Admin-Seite eines Plugins
+en: Serves the admin page a plugin brings for the admin panel.
+de: Liefert die Admin-Seite, die ein Plugin für das Adminpanel mitbringt.
+response: (HTML page)
+200: The page. | Die Seite.
+404: Unknown plugin or no admin page. | Unbekanntes Plugin oder keine Admin-Seite.
+
+### GET /api/plugins/{id}/admin/**
+title: Admin file of a plugin | Admin-Datei eines Plugins
+en: One file of the admin page, by path.
+de: Eine Datei der Admin-Seite, nach Pfad.
+response: (file)
+200: The file. | Die Datei.
+404: Unknown plugin or file. | Unbekanntes Plugin oder unbekannte Datei.
+
+### GET /api/user/plugin-consents
+title: Own consents | Eigene Zustimmungen
+en: The answers of the user per plugin, stating which version was accepted or declined.
+de: Die Antworten des Nutzers pro Plugin mit der jeweils angenommenen oder abgelehnten Version.
+response: {"example": {"versionKey": "a3f9...", "accepted": true}}
+200: Consents. | Zustimmungen.
+
+### PUT /api/user/plugin-consents/{id}
+title: Accept or decline a plugin | Plugin annehmen oder ablehnen
+en: Stores the answer for one version. Every new version asks again. A plugin the server marks as required cannot be declined, its native programs always can.
+de: Speichert die Antwort für eine Version. Jede neue Version fragt erneut. Ein Plugin, das der Server als Pflicht markiert, lässt sich nicht ablehnen, seine nativen Programme schon.
+body: {"versionKey": "a3f9...", "accepted": true}
+response: {"versionKey": "a3f9...", "accepted": true}
+200: Saved. | Gespeichert.
+400: Values missing (`INVALID`). | Werte fehlen (`INVALID`).
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+409: Old version (`OUTDATED_VERSION`), or the plugin is required (`PLUGIN_REQUIRED`). | Alte Version (`OUTDATED_VERSION`) oder das Plugin ist Pflicht (`PLUGIN_REQUIRED`).
+
+### GET /api/user/plugin-settings/{id}
+title: Own plugin settings | Eigene Plugin-Einstellungen
+en: The settings of the user for one client plugin, a JSON object. Empty object if none exist.
+de: Die Einstellungen des Nutzers für ein Client-Plugin, ein JSON-Objekt. Leeres Objekt, wenn es keine gibt.
+response: {"volume": 0.8}
+200: Settings. | Einstellungen.
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+
+### PUT /api/user/plugin-settings/{id}
+title: Save own plugin settings | Eigene Plugin-Einstellungen speichern
+en: Stores the settings of the user for one client plugin. The body must be a JSON object with up to 65536 characters.
+de: Speichert die Einstellungen des Nutzers für ein Client-Plugin. Der Body muss ein JSON-Objekt mit höchstens 65536 Zeichen sein.
+body: {"volume": 0.8}
+response: {"saved": true}
+200: Saved. | Gespeichert.
+400: Not a JSON object (`INVALID_JSON`). | Kein JSON-Objekt (`INVALID_JSON`).
+404: Unknown plugin (`UNKNOWN_PLUGIN`). | Unbekanntes Plugin (`UNKNOWN_PLUGIN`).
+413: Too large (`TOO_LARGE`). | Zu groß (`TOO_LARGE`).
+
+### GET /api/notifications
+title: Pending notifications | Offene Benachrichtigungen
+en: Notifications of plugins for the user that no client has shown yet (`PluginNotifier`), oldest first. Texts per language. The client shows them as notifications and confirms each one.
+de: Benachrichtigungen von Plugins für den Nutzer, die noch kein Client angezeigt hat (`PluginNotifier`), die ältesten zuerst. Texte pro Sprache. Der Client zeigt sie als Benachrichtigung und bestätigt jede einzeln.
+response: [{"id": "3f2c...", "pluginId": "example", "title": {"de": "Aufgabe erledigt", "en": "Task done"}, "text": {"de": "...", "en": "..."}, "link": null, "createdAt": "2026-11-23T10:00:00Z"}]
+200: Notifications. | Benachrichtigungen.
+
+### DELETE /api/notifications/{id}
+title: Confirm a notification | Benachrichtigung bestätigen
+en: A client has shown the notification. It is deleted, other clients of the user do not show it again.
+de: Ein Client hat die Benachrichtigung angezeigt. Sie wird gelöscht, andere Clients des Nutzers zeigen sie nicht noch einmal.
+param: id | Id of the notification | Id der Benachrichtigung
+204: Confirmed. | Bestätigt.
+404: Not a notification of this user. | Keine Benachrichtigung dieses Nutzers.

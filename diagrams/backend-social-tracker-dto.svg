@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="334" viewBox="0 0 888 334" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.social.tracker.dto</text>
+<g transform="translate(0,18)">
+<rect x="328.0" y="20" width="268" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="328.0" y="20" width="268" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="462.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="462.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">DeviceInfoDto</text>
+<text x="336.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">deviceId: String</text>
+<text x="336.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">deviceName: String</text>
+<text x="336.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">platform: String</text>
+<text x="336.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">screenWidth: int</text>
+<text x="336.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">screenHeight: int</text>
+<text x="336.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">installedGameIds: List&lt;String&gt;</text>
+<text x="336.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">runningGameId: String</text>
+<text x="336.0" y="192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">activeDownloads: Map&lt;String, Double&gt;</text>
+<text x="336.0" y="208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">remotePlayActive: boolean</text>
+<text x="336.0" y="224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 2 more</text>
+<line x1="328.0" y1="232.0" x2="596" y2="232.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="20" y="20" width="268" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="268" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="154.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="154.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">DeviceHeartbeatForm</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">deviceId: String</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">deviceName: String</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">platform: String</text>
+<text x="28" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">screenWidth: int</text>
+<text x="28" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">screenHeight: int</text>
+<text x="28" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">installedGameIds: List&lt;String&gt;</text>
+<text x="28" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">runningGameId: String</text>
+<text x="28" y="192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">activeDownloads: Map&lt;String, Double&gt;</text>
+<text x="28" y="208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">remotePlayActive: boolean</text>
+<text x="28" y="224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 1 more</text>
+<line x1="20" y1="232.0" x2="288" y2="232.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="636.0" y="20" width="192" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="636.0" y="20" width="192" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="732.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="732.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">RemoteDeviceCommandDto</text>
+<text x="644.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">commandId: String</text>
+<text x="644.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">sourceDeviceId: String</text>
+<text x="644.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">targetDeviceId: String</text>
+<text x="644.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">type: String</text>
+<text x="644.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">gameId: String</text>
+<text x="644.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">sessionId: String</text>
+<text x="644.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">clientWidth: Integer</text>
+<text x="644.0" y="192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">clientHeight: Integer</text>
+<text x="644.0" y="208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">launchMode: String</text>
+<text x="644.0" y="224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 4 more</text>
+<line x1="636.0" y1="232.0" x2="828" y2="232.0" stroke="#8aa4c1" stroke-width="1"/>
+</g></svg>

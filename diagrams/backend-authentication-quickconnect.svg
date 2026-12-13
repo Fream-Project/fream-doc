@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="334" viewBox="0 0 1300 334" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.authentication.quickconnect</text>
+<g transform="translate(0,18)">
+<line x1="440.0" y1="96.4" x2="400.0" y2="95.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="860.0" y1="129.1" x2="400.0" y2="102.9" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<rect x="20" y="20" width="380" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="380" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="210.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="210.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">QuickConnectServiceInterface</text>
+<line x1="20" y1="88.0" x2="400" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start(String): Optional&lt;Map.Entry&lt;String, CodeIn...</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+poll(String): PollResult</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+lookup(String, UUID): Lookup</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+approve(String, UUID): Lookup</text>
+<rect x="440.0" y="20" width="380" height="160" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="630.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="630.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">QuickConnectController</text>
+<text x="448.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-quickConnectService: QuickConnectServiceInterface</text>
+<text x="448.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-jwtAuthenticationFilter: JwtAuthenticationFilter</text>
+<text x="448.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissions: PermissionService</text>
+<line x1="440.0" y1="120.0" x2="820" y2="120.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+poll(PollForm): ResponseEntity&lt;?&gt;</text>
+<text x="448.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+lookup(HttpServletRequest, String): ResponseEnti...</text>
+<text x="448.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+approve(HttpServletRequest, String): ResponseEnt...</text>
+<rect x="860.0" y="20" width="380" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="860.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1050.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="1050.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">QuickConnectService</text>
+<text x="868.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+CODE_TTL: Duration</text>
+<text x="868.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_ATTEMPTS_PER_MINUTE: int</text>
+<text x="868.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-ALPHABET: String</text>
+<text x="868.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-random: SecureRandom</text>
+<text x="868.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-sessionsBySecret: Map&lt;String, Session&gt;</text>
+<text x="868.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-attemptsByUser: Map&lt;UUID, Deque&lt;Instant&gt;&gt;</text>
+<line x1="860.0" y1="168.0" x2="1240" y2="168.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="868.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start(String): Optional&lt;Map.Entry&lt;String, CodeIn...</text>
+<text x="868.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+poll(String): PollResult</text>
+<text x="868.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+lookup(String, UUID): Lookup</text>
+<text x="868.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+approve(String, UUID): Lookup</text>
+<text x="868.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+normalizeCode(String): String</text>
+</g></svg>

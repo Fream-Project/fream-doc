@@ -1,0 +1,468 @@
+{
+  "sections": [
+    {
+      "title": {
+        "en": "Introduction",
+        "de": "Einführung"
+      },
+      "pages": [
+        {
+          "id": "introduction/what-is-fream",
+          "title": {
+            "en": "What is Fream",
+            "de": "Was ist Fream"
+          }
+        },
+        {
+          "id": "introduction/features",
+          "title": {
+            "en": "Features",
+            "de": "Funktionen"
+          }
+        },
+        {
+          "id": "introduction/how-it-works",
+          "title": {
+            "en": "How Fream works",
+            "de": "Wie Fream funktioniert"
+          }
+        },
+        {
+          "id": "introduction/glossary",
+          "title": {
+            "en": "Glossary",
+            "de": "Begriffe"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Quick Start",
+        "de": "Quick Start"
+      },
+      "pages": [
+        {
+          "id": "quick-start",
+          "title": {
+            "en": "Quick Start",
+            "de": "Quick Start"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Installation",
+        "de": "Installation"
+      },
+      "pages": [
+        {
+          "id": "installation/requirements",
+          "title": {
+            "en": "Requirements",
+            "de": "Voraussetzungen"
+          }
+        },
+        {
+          "id": "installation/server-linux",
+          "title": {
+            "en": "Server on Linux",
+            "de": "Server unter Linux"
+          }
+        },
+        {
+          "id": "installation/client-linux",
+          "title": {
+            "en": "Client on Linux",
+            "de": "Client unter Linux"
+          }
+        },
+        {
+          "id": "installation/from-source",
+          "title": {
+            "en": "Build from source",
+            "de": "Aus dem Quellcode bauen"
+          }
+        },
+        {
+          "id": "installation/update-backup",
+          "title": {
+            "en": "Updates and backups",
+            "de": "Updates und Backups"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Administration",
+        "de": "Administration"
+      },
+      "pages": [
+        {
+          "id": "administration/admin-panel",
+          "title": {
+            "en": "The admin panel",
+            "de": "Das Adminpanel"
+          }
+        },
+        {
+          "id": "administration/libraries-games",
+          "title": {
+            "en": "Libraries and games",
+            "de": "Bibliotheken und Spiele"
+          }
+        },
+        {
+          "id": "administration/platforms",
+          "title": {
+            "en": "Platforms",
+            "de": "Plattformen"
+          }
+        },
+        {
+          "id": "administration/executors",
+          "title": {
+            "en": "Executors",
+            "de": "Executoren"
+          }
+        },
+        {
+          "id": "administration/runtimes",
+          "title": {
+            "en": "Runtimes",
+            "de": "Runtimes"
+          }
+        },
+        {
+          "id": "administration/execution-plans",
+          "title": {
+            "en": "Execution plans",
+            "de": "Execution Plans"
+          }
+        },
+        {
+          "id": "administration/placeholders",
+          "title": {
+            "en": "Placeholders",
+            "de": "Platzhalter"
+          }
+        },
+        {
+          "id": "administration/save-games",
+          "title": {
+            "en": "Cloud saves",
+            "de": "Cloud Saves"
+          }
+        },
+        {
+          "id": "administration/users",
+          "title": {
+            "en": "Users and registration",
+            "de": "Nutzer und Registrierung"
+          }
+        },
+        {
+          "id": "administration/roles-rights",
+          "title": {
+            "en": "Roles and rights",
+            "de": "Rollen und Rechte"
+          }
+        },
+        {
+          "id": "administration/sso",
+          "title": {
+            "en": "Single Sign On",
+            "de": "Single Sign On"
+          }
+        },
+        {
+          "id": "administration/settings",
+          "title": {
+            "en": "Settings",
+            "de": "Einstellungen"
+          }
+        },
+        {
+          "id": "administration/multiplayer",
+          "title": {
+            "en": "Multiplayer and Remote Play",
+            "de": "Multiplayer und Remote Play"
+          }
+        },
+        {
+          "id": "administration/plugins",
+          "title": {
+            "en": "Managing plugins",
+            "de": "Plugins verwalten"
+          }
+        },
+        {
+          "id": "administration/api",
+          "title": {
+            "en": "Using the API",
+            "de": "Die API nutzen"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Backend",
+        "de": "Backend"
+      },
+      "pages": [
+        {
+          "id": "backend/overview",
+          "title": {
+            "en": "Structure",
+            "de": "Aufbau"
+          }
+        },
+        {
+          "id": "backend/request-flow",
+          "title": {
+            "en": "Requests, security and errors",
+            "de": "Anfragen, Sicherheit und Fehler"
+          }
+        },
+        {
+          "id": "backend/core-packages",
+          "title": {
+            "en": "Core packages",
+            "de": "Kern-Packages"
+          }
+        },
+        {
+          "id": "backend/game-management",
+          "title": {
+            "en": "Game management",
+            "de": "Spieleverwaltung"
+          }
+        },
+        {
+          "id": "backend/social-users",
+          "title": {
+            "en": "Users and social",
+            "de": "Nutzer und Social"
+          }
+        },
+        {
+          "id": "backend/features",
+          "title": {
+            "en": "Features",
+            "de": "Features"
+          }
+        },
+        {
+          "id": "backend/plugin-system",
+          "title": {
+            "en": "Plugin system",
+            "de": "Plugin-System"
+          }
+        },
+        {
+          "id": "backend/diagrams",
+          "title": {
+            "en": "Class diagrams",
+            "de": "Klassendiagramme"
+          }
+        },
+        {
+          "id": "backend/testing",
+          "title": {
+            "en": "Tests",
+            "de": "Tests"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Client",
+        "de": "Client"
+      },
+      "pages": [
+        {
+          "id": "client/overview",
+          "title": {
+            "en": "Structure",
+            "de": "Aufbau"
+          }
+        },
+        {
+          "id": "client/frontend",
+          "title": {
+            "en": "Frontend (SvelteKit)",
+            "de": "Frontend (SvelteKit)"
+          }
+        },
+        {
+          "id": "client/rust-core",
+          "title": {
+            "en": "Core (Rust)",
+            "de": "Kern (Rust)"
+          }
+        },
+        {
+          "id": "client/library-launch",
+          "title": {
+            "en": "Library, download and launch",
+            "de": "Bibliothek, Download und Start"
+          }
+        },
+        {
+          "id": "client/multiplayer-streaming",
+          "title": {
+            "en": "Multiplayer, voice chats and Remote Play",
+            "de": "Multiplayer, Sprachchats und Remote Play"
+          }
+        },
+        {
+          "id": "client/overlay",
+          "title": {
+            "en": "In game overlay",
+            "de": "Overlay im Spiel"
+          }
+        },
+        {
+          "id": "client/plugin-host",
+          "title": {
+            "en": "Plugin host",
+            "de": "Plugin-Host"
+          }
+        },
+        {
+          "id": "client/diagrams",
+          "title": {
+            "en": "Module diagrams",
+            "de": "Moduldiagramme"
+          }
+        },
+        {
+          "id": "client/testing",
+          "title": {
+            "en": "Tests and diagnostics",
+            "de": "Tests und Diagnose"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Plugins",
+        "de": "Plugins"
+      },
+      "pages": [
+        {
+          "id": "plugins/overview",
+          "title": {
+            "en": "What plugins can do",
+            "de": "Was Plugins können"
+          }
+        },
+        {
+          "id": "plugins/getting-started",
+          "title": {
+            "en": "The first plugin",
+            "de": "Das erste Plugin"
+          }
+        },
+        {
+          "id": "plugins/server-plugins",
+          "title": {
+            "en": "Server plugins",
+            "de": "Server-Plugins"
+          }
+        },
+        {
+          "id": "plugins/client-plugins",
+          "title": {
+            "en": "Client parts",
+            "de": "Client-Teile"
+          }
+        },
+        {
+          "id": "plugins/ui-native",
+          "title": {
+            "en": "Levels ui and native",
+            "de": "Stufen ui und native"
+          }
+        },
+        {
+          "id": "plugins/signing-distribution",
+          "title": {
+            "en": "Signing and distribution",
+            "de": "Signieren und Verteilen"
+          }
+        },
+        {
+          "id": "plugins/examples",
+          "title": {
+            "en": "The example plugins",
+            "de": "Die Beispiel-Plugins"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Fream Steam Emulator",
+        "de": "Fream Steam Emulator"
+      },
+      "pages": [
+        {
+          "id": "steam-emulator/overview",
+          "title": {
+            "en": "Overview",
+            "de": "Überblick"
+          }
+        },
+        {
+          "id": "steam-emulator/changes",
+          "title": {
+            "en": "Fream changes",
+            "de": "Änderungen von Fream"
+          }
+        },
+        {
+          "id": "steam-emulator/building",
+          "title": {
+            "en": "Building and using",
+            "de": "Bauen und nutzen"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Project",
+        "de": "Projekt"
+      },
+      "pages": [
+        {
+          "id": "project/license",
+          "title": {
+            "en": "License",
+            "de": "Lizenz"
+          }
+        },
+        {
+          "id": "project/ai-usage",
+          "title": {
+            "en": "AI usage",
+            "de": "Nutzung von KI"
+          }
+        },
+        {
+          "id": "project/contributing",
+          "title": {
+            "en": "Contributing and docs",
+            "de": "Mitarbeiten und Doku"
+          }
+        }
+      ]
+    }
+  ]
+}

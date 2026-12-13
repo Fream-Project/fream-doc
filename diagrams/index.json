@@ -1,0 +1,964 @@
+{
+ "backend": [
+  {
+   "package": "org.fream",
+   "file": "backend-root.svg",
+   "classes": [
+    "FreamApplication"
+   ]
+  },
+  {
+   "package": "org.fream.api",
+   "file": "backend-api.svg",
+   "classes": [
+    "APIException",
+    "ApiDomain",
+    "ApiProviderRegistry",
+    "ApiProviderRegistryInterface",
+    "ExternalApiProvider",
+    "HttpJson",
+    "OpenValue"
+   ]
+  },
+  {
+   "package": "org.fream.api.dto",
+   "file": "backend-api-dto.svg",
+   "classes": [
+    "GameResultForm",
+    "GifResultForm",
+    "RuntimeReleaseForm"
+   ]
+  },
+  {
+   "package": "org.fream.api.game",
+   "file": "backend-api-game.svg",
+   "classes": [
+    "AbstractGameApiProvider",
+    "GameApiCapability",
+    "GameProviderIdentifier",
+    "IgdbGameApiProvider",
+    "ProviderGame",
+    "ProviderGameData",
+    "SteamGameApiProvider",
+    "TitleSimilarity"
+   ]
+  },
+  {
+   "package": "org.fream.api.gif",
+   "file": "backend-api-gif.svg",
+   "classes": [
+    "AbstractGifApiProvider",
+    "GiphyGifApiProvider"
+   ]
+  },
+  {
+   "package": "org.fream.api.runtime",
+   "file": "backend-api-runtime.svg",
+   "classes": [
+    "AbstractRuntimeApiProvider",
+    "GithubRuntimeApiProvider"
+   ]
+  },
+  {
+   "package": "org.fream.authentication",
+   "file": "backend-authentication.svg",
+   "classes": [
+    "AdminSetup",
+    "AuthController",
+    "JwtAuthenticationFilter",
+    "JwtJson",
+    "JwtUtils"
+   ]
+  },
+  {
+   "package": "org.fream.authentication.quickconnect",
+   "file": "backend-authentication-quickconnect.svg",
+   "classes": [
+    "QuickConnectController",
+    "QuickConnectService",
+    "QuickConnectServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.config",
+   "file": "backend-config.svg",
+   "classes": [
+    "CoreSeedEntity",
+    "CoreSeedRepository",
+    "EnumCheckConstraints",
+    "GlobalExceptionHandler",
+    "OpenValueConverters",
+    "SecurityConfig",
+    "SignalingWebSocketConfig",
+    "SpaErrorController",
+    "WebConfig"
+   ]
+  },
+  {
+   "package": "org.fream.events",
+   "file": "backend-events.svg",
+   "classes": [
+    "CoreEvents",
+    "FreamEvent",
+    "FreamEventDispatcher",
+    "FreamEventListener",
+    "FreamEvents",
+    "PluginEvent"
+   ]
+  },
+  {
+   "package": "org.fream.features.multiplayer",
+   "file": "backend-features-multiplayer.svg",
+   "classes": [
+    "Ipv4Subnet",
+    "LobbyMembersChangedEvent",
+    "LobbySubnetChangedEvent",
+    "MultiplayerSettings",
+    "SignalingAuthHandshakeInterceptor",
+    "SignalingMessage",
+    "SignalingSessionManager",
+    "SignalingWebSocketHandler",
+    "VirtualNetwork",
+    "VirtualNetworkController",
+    "VirtualNetworkEntity",
+    "VirtualNetworkMember",
+    "VirtualNetworkMemberEntity",
+    "VirtualNetworkMemberRepository",
+    "VirtualNetworkRepository",
+    "VirtualNetworkService",
+    "VirtualNetworkServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.features.multiplayer.dto",
+   "file": "backend-features-multiplayer-dto.svg",
+   "classes": [
+    "CreateNetworkForm",
+    "MultiplayerConfigDto",
+    "NetworkDto",
+    "NetworkMemberDto"
+   ]
+  },
+  {
+   "package": "org.fream.features.savegamesynchro",
+   "file": "backend-features-savegamesynchro.svg",
+   "classes": [
+    "CreateSaveGameDto",
+    "SaveGame",
+    "SaveGameController",
+    "SaveGameEntity",
+    "SaveGameRepository",
+    "SaveGameService",
+    "SaveGameServiceInterface",
+    "SaveGameServiceInternal",
+    "SaveSlot"
+   ]
+  },
+  {
+   "package": "org.fream.features.savegamesynchro.entry",
+   "file": "backend-features-savegamesynchro-entry.svg",
+   "classes": [
+    "SaveBinding",
+    "SaveConfigException",
+    "SaveConfigValidator",
+    "SaveEntriesMode",
+    "SaveEntry",
+    "SaveEntryKind",
+    "SavePlaceholders"
+   ]
+  },
+  {
+   "package": "org.fream.features.ytdownloader",
+   "file": "backend-features-ytdownloader.svg",
+   "classes": [
+    "YouTubeDownloadService",
+    "YouTubeDownloadServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement",
+   "file": "backend-gamemanagement.svg",
+   "classes": [
+    "DownloadController",
+    "GameAdminService",
+    "GameAdminServiceInterface",
+    "GameController",
+    "GameExecutorController",
+    "GameImportInterface",
+    "GameImportService",
+    "GamePackerInterface",
+    "GameSizeCache",
+    "GenreController",
+    "LibraryAdminService",
+    "LibraryAdminServiceInterface",
+    "LibraryController",
+    "LibraryWatchtower",
+    "PlatformController",
+    "RuntimeController",
+    "TagController",
+    "TaskProgressService",
+    "TaskProgressServiceInterface",
+    "TaskProgressServiceInternal"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.executor",
+   "file": "backend-gamemanagement-database-executor.svg",
+   "classes": [
+    "GameExecutor",
+    "GameExecutorEntity",
+    "GameExecutorRepository",
+    "GameExecutorService",
+    "GameExecutorServiceInterface",
+    "Operator"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.executor.operators",
+   "file": "backend-gamemanagement-database-executor-operators.svg",
+   "classes": [
+    "CompatibilityRuntimeOperator",
+    "NativeOperator"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.game",
+   "file": "backend-gamemanagement-database-game.svg",
+   "classes": [
+    "Game",
+    "GameEntity",
+    "GameMetadata",
+    "GameRepository",
+    "GameService",
+    "GameServiceInterface",
+    "GameSummary"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.genre",
+   "file": "backend-gamemanagement-database-genre.svg",
+   "classes": [
+    "Genre",
+    "GenreEntity",
+    "GenreRepository",
+    "GenreService",
+    "GenreServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.library",
+   "file": "backend-gamemanagement-database-library.svg",
+   "classes": [
+    "Library",
+    "LibraryEntity",
+    "LibraryLock",
+    "LibraryRepository",
+    "LibraryService",
+    "LibraryServiceInterface",
+    "ScannedFolder"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.platform",
+   "file": "backend-gamemanagement-database-platform.svg",
+   "classes": [
+    "Platform",
+    "PlatformEntity",
+    "PlatformRepository",
+    "PlatformSeed",
+    "PlatformService",
+    "PlatformServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.runtime",
+   "file": "backend-gamemanagement-database-runtime.svg",
+   "classes": [
+    "GameRuntime",
+    "GameRuntimeEntity",
+    "GameRuntimeRepository",
+    "GameRuntimeService",
+    "GameRuntimeServiceInterface",
+    "RuntimeSource",
+    "RuntimeSourceEntity",
+    "RuntimeSourceRepository",
+    "RuntimeSourceService",
+    "RuntimeSourceServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.runtime.execution",
+   "file": "backend-gamemanagement-database-runtime-execution.svg",
+   "classes": [
+    "ExecutionPlanForm",
+    "ExecutionStepForm",
+    "StepPhase"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.database.tag",
+   "file": "backend-gamemanagement-database-tag.svg",
+   "classes": [
+    "TagEntity",
+    "TagRepository"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.dto",
+   "file": "backend-gamemanagement-dto.svg",
+   "classes": [
+    "ExecutorForm",
+    "LibraryForm",
+    "OverrideGameDataForm"
+   ]
+  },
+  {
+   "package": "org.fream.gamemanagement.packer",
+   "file": "backend-gamemanagement-packer.svg",
+   "classes": [
+    "GamePacker"
+   ]
+  },
+  {
+   "package": "org.fream.mediamanagement",
+   "file": "backend-mediamanagement.svg",
+   "classes": [
+    "ByteArrayFileUpload",
+    "FileUpload",
+    "Media",
+    "MediaCategory",
+    "MediaController",
+    "MediaEntity",
+    "MediaRepository",
+    "MediaSchemaMigration",
+    "MediaService",
+    "MediaServiceInterface",
+    "MediaType",
+    "MultipartFileUpload"
+   ]
+  },
+  {
+   "package": "org.fream.permission",
+   "file": "backend-permission.svg",
+   "classes": [
+    "CorePermissions",
+    "CurrentUser",
+    "CurrentUserAccessService",
+    "Grant",
+    "PermissionException",
+    "PermissionInterceptor",
+    "PermissionService",
+    "RoleBootstrap",
+    "RoleController",
+    "RoleEntity",
+    "RoleRepository",
+    "RoleService"
+   ]
+  },
+  {
+   "package": "org.fream.plugin",
+   "file": "backend-plugin.svg",
+   "classes": [
+    "AdminPage",
+    "ClientOnlyPlugin",
+    "CurrentUserAccess",
+    "FreamPlugin",
+    "LimitDefinition",
+    "PermissionCheck",
+    "PermissionContributor",
+    "PermissionDefinition",
+    "PluginAdminPagesController",
+    "PluginApi",
+    "PluginAssetController",
+    "PluginCaller",
+    "PluginChecks",
+    "PluginCodeRules",
+    "PluginController",
+    "PluginDependency",
+    "PluginDescriptor",
+    "PluginEndpointInterceptor",
+    "PluginEvents",
+    "PluginEventsService",
+    "PluginInfo",
+    "PluginManifest",
+    "PluginMessenger",
+    "PluginMessengerService",
+    "PluginNotification",
+    "PluginNotifier",
+    "PluginRegistry",
+    "PluginRegistryInterface",
+    "PluginSignature",
+    "PluginState",
+    "RequiresPermission",
+    "SemVer",
+    "VersionRange"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.client",
+   "file": "backend-plugin-client.svg",
+   "classes": [
+    "ClientManifest",
+    "ClientPluginConsentEntity",
+    "ClientPluginConsentRepository",
+    "ClientPluginController",
+    "ClientPluginSettingsEntity",
+    "ClientPluginSettingsRepository"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.data",
+   "file": "backend-plugin-data.svg",
+   "classes": [
+    "PluginBackupService",
+    "PluginDataConfig",
+    "PluginDataDeletionService",
+    "PluginDataEntity",
+    "PluginDataRepository",
+    "PluginDataStore",
+    "PluginDataStoreService",
+    "PluginDataStores",
+    "PluginSchema",
+    "PluginSchemaInitializer"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.launch",
+   "file": "backend-plugin-launch.svg",
+   "classes": [
+    "LaunchRecord",
+    "LaunchState",
+    "PluginBeanNameGenerator",
+    "PluginBootstrap",
+    "PluginDirectory",
+    "PluginLaunchService",
+    "PluginLauncher",
+    "PluginRepositoryService",
+    "PluginUploadService",
+    "SignatureStatus"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.notification",
+   "file": "backend-plugin-notification.svg",
+   "classes": [
+    "PluginNotificationController",
+    "PluginNotificationEntity",
+    "PluginNotificationRepository",
+    "PluginNotificationService"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.repository",
+   "file": "backend-plugin-repository.svg",
+   "classes": [
+    "PluginOriginEntity",
+    "PluginOriginRepository",
+    "PluginRepositoryEntity",
+    "PluginRepositoryRepository"
+   ]
+  },
+  {
+   "package": "org.fream.plugin.tools",
+   "file": "backend-plugin-tools.svg",
+   "classes": [
+    "PluginSigner"
+   ]
+  },
+  {
+   "package": "org.fream.sandbox",
+   "file": "backend-sandbox.svg",
+   "classes": [
+    "BubblewrapSandbox",
+    "SandboxController",
+    "SandboxInterface"
+   ]
+  },
+  {
+   "package": "org.fream.settings",
+   "file": "backend-settings.svg",
+   "classes": [
+    "CoreSettingsContributor",
+    "Setting",
+    "SettingCategory",
+    "SettingDefinition",
+    "SettingEntity",
+    "SettingNotFoundException",
+    "SettingUpdatedEvent",
+    "SettingValidator",
+    "SettingsContributor",
+    "SettingsController",
+    "SettingsInitializer",
+    "SettingsRepository",
+    "SettingsService",
+    "SettingsServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.social",
+   "file": "backend-social.svg",
+   "classes": [
+    "ProfileController"
+   ]
+  },
+  {
+   "package": "org.fream.social.comment",
+   "file": "backend-social-comment.svg",
+   "classes": [
+    "Comment",
+    "CommentController",
+    "CommentEntity",
+    "CommentForm",
+    "CommentRepository",
+    "CommentResponseDto",
+    "CommentService",
+    "CommentServiceInterface",
+    "CommentableObject"
+   ]
+  },
+  {
+   "package": "org.fream.social.friend",
+   "file": "backend-social-friend.svg",
+   "classes": [
+    "FriendRelation",
+    "FriendRelationEntity",
+    "FriendRelationRepository",
+    "FriendRelationService",
+    "FriendRelationServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.social.messaging",
+   "file": "backend-social-messaging.svg",
+   "classes": [
+    "Chat",
+    "ChatEntity",
+    "ChatRepository",
+    "ChatService",
+    "ChatServiceInterface",
+    "MessageInterface",
+    "MessageInterfaceConverter",
+    "MessagingController",
+    "MessagingTracker",
+    "MessagingTrackerInterface",
+    "RawMessage",
+    "RawMessageEntity",
+    "RawMessageRepository",
+    "RawMessageService",
+    "RawMessageServiceInterface",
+    "StreamingResourceHttpRequestHandler"
+   ]
+  },
+  {
+   "package": "org.fream.social.messaging.datamessage",
+   "file": "backend-social-messaging-datamessage.svg",
+   "classes": [
+    "DataMessage"
+   ]
+  },
+  {
+   "package": "org.fream.social.messaging.systemmessage",
+   "file": "backend-social-messaging-systemmessage.svg",
+   "classes": [
+    "SystemMessage"
+   ]
+  },
+  {
+   "package": "org.fream.social.messaging.types",
+   "file": "backend-social-messaging-types.svg",
+   "classes": [
+    "MessageType",
+    "SystemMessageType"
+   ]
+  },
+  {
+   "package": "org.fream.social.tracker",
+   "file": "backend-social-tracker.svg",
+   "classes": [
+    "DevicePresenceController",
+    "GamingTracker",
+    "GamingTrackerInterface",
+    "OnlineTracker",
+    "OnlineTrackerInterface",
+    "OnlineTrackerInternal",
+    "OnlineTrackingInterceptor"
+   ]
+  },
+  {
+   "package": "org.fream.social.tracker.device",
+   "file": "backend-social-tracker-device.svg",
+   "classes": [
+    "UserDevice",
+    "UserDeviceEntity",
+    "UserDeviceRepository",
+    "UserDeviceService",
+    "UserDeviceServiceInterface"
+   ]
+  },
+  {
+   "package": "org.fream.social.tracker.dto",
+   "file": "backend-social-tracker-dto.svg",
+   "classes": [
+    "DeviceHeartbeatForm",
+    "DeviceInfoDto",
+    "RemoteDeviceCommandDto"
+   ]
+  },
+  {
+   "package": "org.fream.system",
+   "file": "backend-system.svg",
+   "classes": [
+    "BackendVersion",
+    "InfoController",
+    "RestartController"
+   ]
+  },
+  {
+   "package": "org.fream.user",
+   "file": "backend-user.svg",
+   "classes": [
+    "OwningGame",
+    "OwningGameEntity",
+    "OwningGameRepository",
+    "OwningGameService",
+    "OwningGameServiceInterface",
+    "User",
+    "UserController",
+    "UserEntity",
+    "UserRepository",
+    "UserService",
+    "UserServiceInterface",
+    "UserServiceInternal"
+   ]
+  },
+  {
+   "package": "org.fream.user.dto",
+   "file": "backend-user-dto.svg",
+   "classes": [
+    "UserAdminForm",
+    "UserForm"
+   ]
+  },
+  {
+   "package": "org.fream.user.profilemedia",
+   "file": "backend-user-profilemedia.svg",
+   "classes": [
+    "DetectedFileUpload",
+    "ProfileMediaException",
+    "ProfileMediaFormat",
+    "ProfileMediaService",
+    "ProfileMediaServiceInterface",
+    "ProfileMediaSlot"
+   ]
+  },
+  {
+   "package": "org.fream.user.sso",
+   "file": "backend-user-sso.svg",
+   "classes": [
+    "SsoAccountConverterInterface",
+    "SsoAccountConverterService",
+    "SsoAccountLink",
+    "SsoAccountLinkEntity",
+    "SsoAccountLinkRepository",
+    "SsoController",
+    "SsoProvider",
+    "SsoProviderEntity",
+    "SsoProviderRepository",
+    "SsoProviderService",
+    "SsoProviderServiceInterface",
+    "SsoProviderServiceInternal"
+   ]
+  },
+  {
+   "package": "org.fream.user.sso.dto",
+   "file": "backend-user-sso-dto.svg",
+   "classes": [
+    "SsoExternalUserInfo",
+    "SsoProviderForm",
+    "SsoProviderPublicDto"
+   ]
+  }
+ ],
+ "client": [
+  {
+   "group": "client-components",
+   "file": "client-components.svg",
+   "modules": [
+    "Chat.svelte",
+    "CommentsSection.svelte",
+    "ConfirmDialog.svelte",
+    "DeviceSettings.svelte",
+    "FriendPickerModal.svelte",
+    "GifPicker.svelte",
+    "GlobalSaves.svelte",
+    "ImageModal.svelte",
+    "Multiplayer.svelte",
+    "Navbar.svelte",
+    "Pagination.svelte",
+    "ProfileMediaView.svelte",
+    "QuickConnectApproveModal.svelte",
+    "SaveConflictDialog.svelte",
+    "SaveConflictHost.svelte",
+    "SaveManager.svelte",
+    "Titlebar.svelte",
+    "ToastCard.svelte",
+    "UserAvatar.svelte",
+    "UserCardView.svelte",
+    "UserHoverCardHost.svelte",
+    "UserSearchModal.svelte"
+   ]
+  },
+  {
+   "group": "client-components-overlay",
+   "file": "client-components-overlay.svg",
+   "modules": [
+    "OverlayBrowser.svelte",
+    "OverlayHud.svelte",
+    "OverlayHudSettings.svelte"
+   ]
+  },
+  {
+   "group": "client-components-plugins",
+   "file": "client-components-plugins.svg",
+   "modules": [
+    "PluginArea.svelte",
+    "PluginConsentDialog.svelte",
+    "PluginDownloads.svelte",
+    "PluginFrame.svelte",
+    "PluginHost.svelte",
+    "PluginPageOverride.svelte",
+    "PluginSettingsSection.svelte",
+    "PluginSlot.svelte"
+   ]
+  },
+  {
+   "group": "client-components-stream",
+   "file": "client-components-stream.svg",
+   "modules": [
+    "ControllerBindModal.svelte",
+    "LocalStreamPreview.svelte",
+    "SelfStreamView.svelte",
+    "StreamCodecSetting.svelte",
+    "StreamInputSettings.svelte",
+    "StreamViewer.svelte"
+   ]
+  },
+  {
+   "group": "client-lib-api",
+   "file": "client-lib-api.svg",
+   "modules": [
+    "devices.ts",
+    "messaging.ts",
+    "multiplayer.ts"
+   ]
+  },
+  {
+   "group": "client-lib-core",
+   "file": "client-lib-core.svg",
+   "modules": [
+    "api.ts",
+    "backendError.ts",
+    "gameInvites.ts",
+    "i18n-helper.ts",
+    "i18n.ts",
+    "media.ts",
+    "overlayHud.ts",
+    "overlaySettings.ts",
+    "padNav.ts",
+    "planError.ts",
+    "platformFilter.ts",
+    "pluginNotificationFormat.ts",
+    "pluginNotifications.ts",
+    "releaseYear.ts",
+    "saveConflicts.ts",
+    "saveTexts.ts",
+    "types.ts",
+    "uiDiagnostics.ts",
+    "userCard.ts",
+    "users.ts",
+    "videoLoop.ts"
+   ]
+  },
+  {
+   "group": "client-lib-plugins",
+   "file": "client-lib-plugins.svg",
+   "modules": [
+    "bridge.ts",
+    "clientPlugins.ts",
+    "nativePlugins.ts",
+    "uiPlugins.ts"
+   ]
+  },
+  {
+   "group": "client-lib-stores",
+   "file": "client-lib-stores.svg",
+   "modules": [
+    "catalogFilterStore.ts",
+    "downloadStore.ts",
+    "libraryFilterStore.ts",
+    "libraryStore.ts",
+    "pagination.ts",
+    "permissionStore.ts"
+   ]
+  },
+  {
+   "group": "client-lib-stream",
+   "file": "client-lib-stream.svg",
+   "modules": [
+    "blackWatchdog.ts",
+    "codecPrefs.ts",
+    "inputGate.ts",
+    "inputPrefs.ts",
+    "padConfig.ts",
+    "streamClient.ts"
+   ]
+  },
+  {
+   "group": "client-lib-tauri",
+   "file": "client-lib-tauri.svg",
+   "modules": [
+    "library.ts",
+    "scope.ts"
+   ]
+  },
+  {
+   "group": "client-lib-utils",
+   "file": "client-lib-utils.svg",
+   "modules": [
+    "format.ts",
+    "layout.ts"
+   ]
+  },
+  {
+   "group": "client-routes",
+   "file": "client-routes.svg",
+   "modules": [
+    "+layout.svelte",
+    "+layout.ts",
+    "+page.svelte",
+    "overlay/+page.svelte",
+    "screens/authentication/+page.svelte",
+    "screens/catalog/+page.svelte",
+    "screens/catalog/game/[id]/+page.svelte",
+    "screens/chat/+page.svelte",
+    "screens/downloads/+page.svelte",
+    "screens/game-invite/+page.svelte",
+    "screens/library/+page.svelte",
+    "screens/library/game/[id]/+page.svelte",
+    "screens/multiplayer/+page.svelte",
+    "screens/notification/+page.svelte",
+    "screens/plugin/[id]/+page.svelte",
+    "screens/profile/[id]/+page.svelte",
+    "screens/profile/edit/+page.svelte",
+    "screens/profile/me/+page.svelte",
+    "screens/settings/+page.svelte",
+    "screens/settings/executors/+page.svelte",
+    "screens/settings/runtime/+page.svelte"
+   ]
+  },
+  {
+   "group": "client-rust-input",
+   "file": "client-rust-input.svg",
+   "modules": [
+    "ei_injector.rs",
+    "mod.rs",
+    "native_gamepad.rs",
+    "ui_nav.rs",
+    "virtual_devices.rs"
+   ]
+  },
+  {
+   "group": "client-rust-library",
+   "file": "client-rust-library.svg",
+   "modules": [
+    "config.rs",
+    "download.rs",
+    "execution.rs",
+    "launch_options.rs",
+    "mod.rs",
+    "run.rs",
+    "save_path.rs",
+    "savegame.rs",
+    "storage.rs",
+    "sync.rs",
+    "text_placeholder.rs",
+    "user_avatar.rs"
+   ]
+  },
+  {
+   "group": "client-rust-multiplayer",
+   "file": "client-rust-multiplayer.svg",
+   "modules": [
+    "call.rs",
+    "connection.rs",
+    "game_bridge.rs",
+    "mod.rs",
+    "net_config.rs",
+    "virtual_lan.rs"
+   ]
+  },
+  {
+   "group": "client-rust-overlay",
+   "file": "client-rust-overlay.svg",
+   "modules": [
+    "app.rs",
+    "bridge.rs",
+    "browser.rs",
+    "host.rs",
+    "hotkey.rs",
+    "mod.rs",
+    "pad_hotkey.rs",
+    "x11.rs"
+   ]
+  },
+  {
+   "group": "client-rust-plugins",
+   "file": "client-rust-plugins.svg",
+   "modules": [
+    "mod.rs",
+    "native.rs"
+   ]
+  },
+  {
+   "group": "client-rust-root",
+   "file": "client-rust-root.svg",
+   "modules": [
+    "lib.rs",
+    "main.rs"
+   ]
+  },
+  {
+   "group": "client-rust-streaming",
+   "file": "client-rust-streaming.svg",
+   "modules": [
+    "assembler.rs",
+    "capture.rs",
+    "game_audio.rs",
+    "input_diag.rs",
+    "log.rs",
+    "mod.rs",
+    "protocol.rs",
+    "remote_play.rs",
+    "repaint.rs"
+   ]
+  },
+  {
+   "group": "client-rust-system",
+   "file": "client-rust-system.svg",
+   "modules": [
+    "client_dir.rs",
+    "device.rs",
+    "host_env.rs",
+    "idle_inhibit.rs",
+    "keyboard.rs",
+    "mod.rs",
+    "open.rs",
+    "perf.rs",
+    "screen.rs",
+    "ui_log.rs",
+    "vkfps.rs",
+    "wifi_tuning.rs"
+   ]
+  }
+ ]
+}

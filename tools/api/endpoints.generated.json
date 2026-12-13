@@ -1,0 +1,4437 @@
+[
+ {
+  "method": "PUT",
+  "path": "/api/admin/games/{gameId}/tags",
+  "handler": "TagController.setGameTags",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/TagController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "gameId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "tagIds",
+    "type": "Set<UUID>",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Replaces the tags of a game"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/permissions",
+  "handler": "RoleController.definitions",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "Map<String, Object>",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Every right and limit, core, plugins, libraries, tags for the admin UI"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugin-pages",
+  "handler": "PluginAdminPagesController.pages",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginAdminPagesController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Pages of running plugins whose right the admin has, in the order of the plugins and their declaration url is the page, badge the endpoint of its counter or null"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugins",
+  "handler": "PluginController.allPlugins",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All plugins incl, rejected ones, with state, problems, requirements and rights"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugins/launch",
+  "handler": "PluginController.launchState",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "Map<String, Object>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "What the last start decided about the plugin jars, also those not loaded, and why, plus the folder"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/launch/check",
+  "handler": "PluginController.checkLaunch",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Check before a restart: what the next start would decide, signatures of new jars in staging etc.."
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/launch/{id}/accept",
+  "handler": "PluginController.acceptUntrusted",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "boolean",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin confirms loading a plugin without trusted signature, for its jar as it is now, or withdraws it"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/admin/plugins/repositories",
+  "handler": "PluginController.removeRepository",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "url",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a repository, refused while plugins from it update automatically"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugins/repositories",
+  "handler": "PluginController.repositoryOverview",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "org.fream.plugin.launch.PluginRepositoryService.Overview",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "The added repositories with their plugins, installed version / update / kind / rights"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/repositories",
+  "handler": "PluginController.addRepository",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Adds a repository and pins the key the admin confirmed, its catalog is read again"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/repositories/install",
+  "handler": "PluginController.installFromRepository",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "repository",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "version",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Downloads a plugin, and missing dependencies from a repository into staging/."
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/repositories/key",
+  "handler": "PluginController.confirmRepositoryKey",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Confirms the key a catalog names after it changed, the old key is no longer trusted"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugins/repositories/preview",
+  "handler": "PluginController.previewRepository",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "url",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Reads a catalog before adding it: its name and the fingerprint of its key, for the admin to confirm"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/plugins/staging",
+  "handler": "PluginController.staged",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Uploaded jars waiting for the restart @return ResponseEntity list of staged jars"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/admin/plugins/staging/{fileName}",
+  "handler": "PluginController.removeStaged",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "fileName",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes an uploaded jar before the restart @param fileName: String jar name @return ResponseEntity ok or 400"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/upload",
+  "handler": "PluginController.upload",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "file",
+    "type": "org.springframework.web.multipart.MultipartFile",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "signature",
+    "type": "org.springframework.web.multipart.MultipartFile",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Uploads a plugin jar, and optionally its .sig into staging/, taken over by the next start"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/{id}/auto-update",
+  "handler": "PluginController.setAutoUpdate",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "boolean",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Auto update of a plugin installed from a repository"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/{id}/delete-data",
+  "handler": "PluginController.deleteData",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes the plugin's data, schema, key-value entries, settings, only while it is switched off"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/{id}/enabled",
+  "handler": "PluginController.setEnabled",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "boolean",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Switches a plugin on or off @param id: String plugin @param value: boolean on @return ResponseEntity plugin or 409"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/plugins/{id}/uninstall",
+  "handler": "PluginController.uninstall",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "boolean",
+    "required": false,
+    "default": "true"
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Uninstalls a plugin at the next start, value=false withdraws it, its data stays"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/roles",
+  "handler": "RoleController.roles",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All roles, editable marked for the actor @param request: HttpServletRequest of the admin @return List of roles"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/roles",
+  "handler": "RoleController.create",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "Map<String, Object>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "RoleService.RoleForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a role @param form: RoleForm @param request: HttpServletRequest of the admin @return Map role"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/admin/roles/{id}",
+  "handler": "RoleController.delete",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes a role @param id: UUID of the role @param request: HttpServletRequest of the admin @return ResponseEntity deleted id"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/admin/roles/{id}",
+  "handler": "RoleController.update",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "Map<String, Object>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "RoleService.RoleForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Changes a role @param id: UUID of the role @param form: RoleForm @param request: HttpServletRequest of the admin @return Map role"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/roles/{id}/move",
+  "handler": "RoleController.move",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "up",
+    "type": "boolean",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Moves a role one step up or down in priority @param id: UUID of the role @param up: boolean direction @param request: HttpServletRequest of the admin @return List of roles in new order"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/sandbox",
+  "handler": "SandboxController.status",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/sandbox/SandboxController.java",
+  "returns": "SandboxInterface.Status",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.settings.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Sandbox state, checked again @return Status"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/system/restart",
+  "handler": "RestartController.restart",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/system/RestartController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.system.restart"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Restarts the server @return ResponseEntity ok, 409 if not possible"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/tags",
+  "handler": "TagController.create",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/TagController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "TagForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a tag @param form: TagForm @return ResponseEntity tag, 400 for invalid name"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/admin/tags/{id}",
+  "handler": "TagController.delete",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/TagController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.games.manage",
+   "content.tag."
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes the tag: off every game, and out of every role and user"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/admin/tags/{id}",
+  "handler": "TagController.update",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/TagController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "TagForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Changes a tag @param id: UUID of the tag @param form: TagForm @return ResponseEntity tag, 400 or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/admin/users/{id}/lock",
+  "handler": "RoleController.lock",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "boolean",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Lock / unlock, moderators with moderation.users.lock, or role managers"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/admin/users/{id}/personal",
+  "handler": "RoleController.setPersonal",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "PersonalForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Sets personal adjustments of a user @param id: UUID of the user @param form: PersonalForm @param request: HttpServletRequest of the admin @return ResponseEntity rights of the user"
+ },
+ {
+  "method": "GET",
+  "path": "/api/admin/users/{id}/rights",
+  "handler": "RoleController.userRights",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.users.view"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Roles, personal adjustments and effective rights of a user @param id: UUID of the user @param request: HttpServletRequest of the admin @return ResponseEntity rights, 404 unknown user"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/admin/users/{id}/roles",
+  "handler": "RoleController.setRoles",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "RolesForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [
+   "admin.roles.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Sets the manual roles of a user @param id: UUID of the user @param form: RolesForm @param request: HttpServletRequest of the admin @return ResponseEntity rights of the user"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/currentID",
+  "handler": "AuthController.getCurrentID",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for User to get unique User ID @param request: HttpServletRequest Object @return ResponseEntity with current UUID"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/exists",
+  "handler": "AuthController.usernameExists",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "username",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for the login form of the client, whether a username is taken, the form then offers log in instead of register @param username: String typed in the form @return ResponseEntity 200 with exists true or false"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/login",
+  "handler": "AuthController.login",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "userForm",
+    "type": "UserForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to log in to an existing User @param userForm: contains Username and Password @return ResponseEntity with log in state"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/quick/approve",
+  "handler": "QuickConnectController.approve",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/quickconnect/QuickConnectController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "code",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "account.quickconnect.approve"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Logs the device behind a code in as the current user @param request: HttpServletRequest of the logged in user @param code: String code the user entered @return ResponseEntity with deviceName, 404 invalid, 429 rate limited"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/quick/lookup",
+  "handler": "QuickConnectController.lookup",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/quickconnect/QuickConnectController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "code",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "account.quickconnect.approve"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Device waiting behind a code @param request: HttpServletRequest of the logged in user @param code: String code the user entered @return ResponseEntity with deviceName, 404 invalid, 429 rate limited"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/quick/poll",
+  "handler": "QuickConnectController.poll",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/quickconnect/QuickConnectController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "PollForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "State of a waiting session for the waiting client @param form: PollForm with the secret @return ResponseEntity pending with code, expired, or the login token"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/quick/start",
+  "handler": "QuickConnectController.start",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/quickconnect/QuickConnectController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "StartForm",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Starts a waiting session @param form: StartForm with the device name, may be null @return ResponseEntity with session, code and expiresInMs, 503 when too many wait"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/register",
+  "handler": "AuthController.register",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "userForm",
+    "type": "UserForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to register a new User @param userForm: contains Username and Password @return ResponseEntity with Registration Status"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/validate",
+  "handler": "AuthController.validate",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for checking if a User Login is Valid @return Response Entity 200 with status: valid if isAuthenticated is passed"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/comment/delete",
+  "handler": "CommentController.deleteComment",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/comment/CommentController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "commentUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "moderation.comments.delete"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Delete a Comment @param request HttpServletRequest Object @param commentUUID UUID of the Comment to be deleted @return ResponseEntity with the status of the deletion"
+ },
+ {
+  "method": "GET",
+  "path": "/api/comment/get",
+  "handler": "CommentController.getCommentsForObject",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/comment/CommentController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "commentableObjectUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "comment.read",
+   "moderation.comments.delete"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get all Comments for a Commentable Object @param request HttpServletRequest Object @param commentableObjectUUID UUID of the Commentable Object @return ResponseEntity with a List of CommentResponseDto Objects"
+ },
+ {
+  "method": "POST",
+  "path": "/api/comment/write",
+  "handler": "CommentController.writeTextComment",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/comment/CommentController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "commentForm",
+    "type": "CommentForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "comment.write"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Post a Text Comment to a Commentable Object @param request HttpServletRequest Object @param commentForm CommentForm containing the commentableObjectUUID and commentText @return ResponseEntity with the status of the comment creation"
+ },
+ {
+  "method": "POST",
+  "path": "/api/comment/write-media",
+  "handler": "CommentController.writeMediaComment",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/comment/CommentController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "commentableObjectUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "commentText",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "comment.write",
+   "comment.media",
+   "comment.attachment_mb"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": "MediaType.MULTIPART_FORM_DATA_VALUE",
+  "javadoc": "Post a Media Comment to a Commentable Object @param request HttpServletRequest Object @param targetUuid UUID of the Commentable Object @param commentText Text of the Comment @param file File to be uploaded @return ResponseEntity with the status of the comment creation"
+ },
+ {
+  "method": "POST",
+  "path": "/api/devices/command",
+  "handler": "DevicePresenceController.sendDeviceCommand",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/tracker/DevicePresenceController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "command",
+    "type": "RemoteDeviceCommandDto",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Send a command, e.g. DOWNLOAD_GAME, START_REMOTE_PLAY, STOP_REMOTE_PLAY to another device of the same user"
+ },
+ {
+  "method": "POST",
+  "path": "/api/devices/heartbeat",
+  "handler": "DevicePresenceController.heartbeat",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/tracker/DevicePresenceController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "DeviceHeartbeatForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Periodic heartbeat from a client device reporting its installed games, running game, active downloads, and screen resolution, returns all online devices of the user and pending commands"
+ },
+ {
+  "method": "GET",
+  "path": "/api/devices/known",
+  "handler": "DevicePresenceController.listKnownDevices",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/tracker/DevicePresenceController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All devices the user has used Fream on, also offline ones, most recently seen first"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/devices/known/{deviceId}",
+  "handler": "DevicePresenceController.deleteKnownDevice",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/tracker/DevicePresenceController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "deviceId",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "deleteSaves",
+    "type": "boolean",
+    "required": false,
+    "default": "false"
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "devices.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a stored device, deleteSaves also deletes its per device save archives, e.g. emulator settings Its versions of shared archives stay, shown without device name A device still in use is stored again with its next heartbeat"
+ },
+ {
+  "method": "GET",
+  "path": "/api/devices/list",
+  "handler": "DevicePresenceController.listOnlineDevices",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/tracker/DevicePresenceController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get all currently online devices for the authenticated user account"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/emitters",
+  "handler": "LibraryController.getRunningTasks",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/executor",
+  "handler": "GameExecutorController.getAllGameExecutors",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.executors.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/executor/add",
+  "handler": "GameExecutorController.createExecutor",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "executorForm",
+    "type": "ExecutorForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.executors.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates an executor with operator and plan @param executorForm: ExecutorForm from the admin UI @return ResponseEntity executor data, 400 on invalid plan"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/executor/remove",
+  "handler": "GameExecutorController.removeExecutor",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "executerUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.executors.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes an executor and unlinks it from its games @param executerUUID: String id of the executor @return ResponseEntity ok, 400 for an invalid id"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/executor/{id}",
+  "handler": "GameExecutorController.getExecutorById",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "One executor @param id: UUID of the executor @return ResponseEntity executor data or 404"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/gm/executor/{id}",
+  "handler": "GameExecutorController.updateExecutor",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "executorForm",
+    "type": "ExecutorForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.executors.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Updates an executor @param id: UUID of the executor @param executorForm: ExecutorForm from the admin UI @return ResponseEntity executor data, 400 on invalid plan"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/gm/executor/{id}/execution-plan",
+  "handler": "GameExecutorController.updateExecutionPlan",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameExecutorController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "plan",
+    "type": "ExecutionPlanForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.executors.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Updates only the plan of an executor @param id: UUID of the executor @param plan: ExecutionPlanForm new plan @return ResponseEntity executor data, 400 on invalid plan"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/executors",
+  "handler": "GameController.getAllExecutors",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game",
+  "handler": "GameController.getGameInformation",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Data of one visible game @param gameUUID: UUID of the game @param request: HttpServletRequest of the user @return ResponseEntity game data, 404 if not visible"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/buy",
+  "handler": "GameController.buyGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "game.acquire"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Adds a visible game to the user library @param request: HttpServletRequest of the user @param gameUUID: UUID of the game @return ResponseEntity owning game, 409 if owned already"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game/download/{gameUUID}/chunk/{chunkName}",
+  "handler": "DownloadController.getChunk",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/DownloadController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "gameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "path",
+    "name": "chunkName",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "game.download"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Download Chunk File of a Game @param gameUUID Game UUID of targeted Chunk to be downloaded @param chunkName Chunk Name of the Game @return Response Entity with Chunk File"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game/download/{gameUUID}/manifest",
+  "handler": "DownloadController.getManifest",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/DownloadController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "gameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "game.download"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get Manifest of to manage Game Download Contains Checksums and Chunk File Names of a Game @param gameUUID UUID of the targeted Game @return Response Entity with Manifest"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/edit",
+  "handler": "GameController.editGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "overrideGameData",
+    "type": "OverrideGameDataForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Overrides game data by hand @param overrideGameData: OverrideGameDataForm new values @return ResponseEntity ok, 400 on invalid save config"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/executor/add",
+  "handler": "GameController.addExecutorToGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameExecutorUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Links an executor to a game @param gameExecutorUUID: String id of the executor @param gameUUID: String id of the game @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/executor/remove",
+  "handler": "GameController.removeExecutorToGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameExecutorUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Unlinks an executor from a game @param gameExecutorUUID: String id of the executor @param gameUUID: String id of the game @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/identify",
+  "handler": "GameController.updateGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerGameId",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "igdbID",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerName",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Identifies a game with a provider game and loads its metadata @param gameUUID: String id of the game @param providerGameId: String id at the provider @param igdbID: String old name of providerGameId @param providerName: String provider, null for the main one @return ResponseEntity ok, 400 without id"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/ignore",
+  "handler": "GameController.ignoreGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Marks a game as ignored @param gameUUID: String id of the game @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/media/add",
+  "handler": "GameController.addMediaToGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "mediaIdentifier",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "category",
+    "type": "MediaCategory",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerName",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Downloads a provider media into a game @param gameUUID: String id of the game @param mediaIdentifier: String id at the provider @param category: MediaCategory kind @param providerName: String provider, null for the main one @return ResponseEntity ok or 400"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game/media/available",
+  "handler": "GameController.getAvailableMedia",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "providerGameId",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerName",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Media a provider offers for a game @param providerGameId: String id at the provider @param providerName: String provider, null for the main one @return ResponseEntity AvailableMediaForm"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/game/media/remove",
+  "handler": "GameController.removeMediaFromGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "mediaUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "category",
+    "type": "MediaCategory",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a media from a game @param gameUUID: String id of the game @param mediaUUID: String id of the media @param category: MediaCategory kind @return ResponseEntity ok or 400"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game/media/url",
+  "handler": "GameController.getMediaUrl",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "mediaIdentifier",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "category",
+    "type": "MediaCategory",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerName",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Full URL of a provider media @param mediaIdentifier: String id at the provider @param category: MediaCategory kind @param providerName: String provider, null for the main one @return ResponseEntity URL"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/game/metadata/search",
+  "handler": "GameController.searchMetadata",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "searchTerm",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "providerName",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Searches games at a metadata provider @param searchTerm: String query @param providerName: String provider, null for the main one @return ResponseEntity list of SearchResultGame"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/games",
+  "handler": "GameController.getAllGames",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "store.view"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Games the user may see, without catalog right only the own ones @param request: HttpServletRequest of the user @return ResponseEntity map of game data"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/games/owned",
+  "handler": "GameController.getOwnedGames",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Games the user owns @param request: HttpServletRequest of the user @return ResponseEntity list of owned games"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/genres",
+  "handler": "GenreController.getGenres",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GenreController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/libraries",
+  "handler": "LibraryController.getAllLibraries",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/add",
+  "handler": "LibraryController.addLibrary",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "libraryForm",
+    "type": "LibraryForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a library @param libraryForm: LibraryForm name, path and default platform @return ResponseEntity library, 400 for unknown platform"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/library/details",
+  "handler": "LibraryController.getLibraryInformation",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "libraryUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Library with folders and games @param libraryUUID: String id of the library @return ResponseEntity details or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/remove",
+  "handler": "LibraryController.removeLibrary",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "libraryUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage",
+   "content.library."
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a library and its content right @param libraryUUID: String id of the library @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/removeScannedFolder",
+  "handler": "LibraryController.removeScannedFolder",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "libraryUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "scannedFolder",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "gameUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a scanned folder and its game @param libraryUUID: String id of the library @param scannedFolder: String folder name @param gameUUID: String id of the game @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/scan",
+  "handler": "LibraryController.scanLibrary",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "libraryUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Starts a scan of one library @param libraryUUID: String id of the library @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/scan/all",
+  "handler": "LibraryController.scanAllLibraries",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Starts a scan of all libraries @return ResponseEntity ok"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/library/update",
+  "handler": "LibraryController.updateLibrary",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "libraryUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "newName",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "newLibraryPath",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "defaultPlatformId",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.libraries.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Changes name, path or default platform @param libraryUUID: String id of the library @param newName: String new name, optional @param newLibraryPath: String new path, optional @param defaultPlatformId: String platform, empty for none @return ResponseEntity ok, 400 or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/platforms",
+  "handler": "PlatformController.list",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/PlatformController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Every platform, sorted by name: `[{\"id\", \"name\"`]}."
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/platforms",
+  "handler": "PlatformController.create",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/PlatformController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "body",
+    "type": "Map<String, String>",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "`{\"name\": \"\"`}"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/platforms/usage",
+  "handler": "PlatformController.usage",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/PlatformController.java",
+  "returns": "Map<String, PlatformUsage>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Where each platform is used, by id: `{\"<id>\": {\"games\", \"libraries\", \"executors\"`}}."
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/gm/platforms/{id}",
+  "handler": "PlatformController.delete",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/PlatformController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Refused with 409 PLATFORM_IN_USE and the counts while games, libraries or executors use it"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/gm/platforms/{id}",
+  "handler": "PlatformController.rename",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/PlatformController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "body",
+    "type": "Map<String, String>",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "`{\"name\": \"\"`}"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/providers",
+  "handler": "GameController.getProviders",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/GameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.games.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/runtime-sources",
+  "handler": "RuntimeController.getAllSources",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/runtime-sources/add",
+  "handler": "RuntimeController.addSource",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "AddRuntimeSourceForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.runtimes.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a release source @param form: AddRuntimeSourceForm @return ResponseEntity source"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/runtime-sources/remove",
+  "handler": "RuntimeController.removeSource",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.runtimes.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes a release source @param id: UUID of the source @return ResponseEntity ok"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/runtime-sources/{sourceId}/releases",
+  "handler": "RuntimeController.getReleasesForSource",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "sourceId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "limit",
+    "type": "int",
+    "required": false,
+    "default": "10"
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Releases of a source @param sourceId: UUID of the source @param limit: int maximum number @return ResponseEntity list of releases, 502 when the provider fails"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/runtimes/download",
+  "handler": "RuntimeController.downloadRuntime",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "DownloadRuntimeForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.runtimes.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Downloads a release as runtime @param form: DownloadRuntimeForm source and release @return ResponseEntity runtime, 404 unknown source, 409 installed already"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/runtimes/installed",
+  "handler": "RuntimeController.getInstalledRuntimes",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": ""
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/runtimes/remove",
+  "handler": "RuntimeController.removeRuntime",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.runtimes.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes a runtime no executor uses @param id: UUID of the runtime @return ResponseEntity ok, 409 when used"
+ },
+ {
+  "method": "POST",
+  "path": "/api/gm/runtimes/upload",
+  "handler": "RuntimeController.uploadRuntime",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "versionTag",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "category",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.runtimes.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Adds a runtime from a file the admin uploads, e.g. firmware or emulator builds not on GitHub File stored as is, ON_RUNTIME_INSTALL steps of the executor decide what happens with it {DOWNLOADED_ENTITY_n} keeps the file extension"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/runtimes/{id}",
+  "handler": "RuntimeController.getRuntimeById",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/RuntimeController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "One runtime @param id: UUID of the runtime @return ResponseEntity runtime or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/tags",
+  "handler": "TagController.all",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/TagController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All tags @return List sorted by name"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/tasks/links",
+  "handler": "LibraryController.getTaskLinks",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "The pages of the admin panel that running tasks open, task name to path"
+ },
+ {
+  "method": "GET",
+  "path": "/api/gm/tasks/status",
+  "handler": "LibraryController.taskStatus",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/gamemanagement/LibraryController.java",
+  "returns": "SseEmitter",
+  "params": [
+   {
+    "in": "query",
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.panel"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Generic endpoint for listening to any background task progress stream"
+ },
+ {
+  "method": "GET",
+  "path": "/api/info",
+  "handler": "InfoController.info",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/system/InfoController.java",
+  "returns": "Map<String, String>",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Name and versions of the server @return Map name, version and plugin API version"
+ },
+ {
+  "method": "POST",
+  "path": "/api/media/upload",
+  "handler": "MediaController.uploadMedia",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/mediamanagement/MediaController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "category",
+    "type": "MediaCategory",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Upload a Media File @param file MultipartFile Object containing the file @param category Category of the Media File @param request HttpServletRequest Object @return ResponseEntity with the upload state"
+ },
+ {
+  "method": "GET",
+  "path": "/api/media/{mediaId}",
+  "handler": "MediaController.streamMedia",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/mediamanagement/MediaController.java",
+  "returns": "void",
+  "params": [
+   {
+    "in": "path",
+    "name": "mediaId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "runtime.download"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Streams a media file to the client, Content-Disposition with the original file name @param mediaId: UUID of the media to be streamed @param request: HttpServletRequest Object @param response: HttpServletResponse Object @throws IOException if something went wrong"
+ },
+ {
+  "method": "GET",
+  "path": "/api/media/{mediaId}/info",
+  "handler": "MediaController.getMediaInfo",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/mediamanagement/MediaController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "mediaId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get Info of a Media File @param mediaId UUID of the Media File @param request HttpServletRequest Object @return ResponseEntity with the media info: ID, Filename, MIME Type, Size Bytes, Category, Media Type, Upload Date"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/chat",
+  "handler": "MessagingController.getUserChats",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<List<Chat>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "chat.use"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for getting all chats of the current user @param request HttpServletRequest object @return ResponseEntity with a list of Chats"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/chat/create",
+  "handler": "MessagingController.createChat",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "targetUserId",
+    "type": "Set<UUID>",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "chat.use",
+   "chat.group.create"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Create or find a chat between two users @param targetUserId Set of UUIDs of the users to chat with @param request HttpServletRequest object @return ResponseEntity with the UUID of the chat"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/messaging/chat/{chatId}/leave",
+  "handler": "MessagingController.leaveChat",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "chatId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for leaving a chat @param chatId UUID of the chat @param request HttpServletRequest object @return ResponseEntity with the status of the operation"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/chat/{chatId}/messages",
+  "handler": "MessagingController.getChatMessages",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "chatId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "chat.use"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for getting all messages of a chat @param chatId UUID of the chat @param request HttpServletRequest object @return ResponseEntity with a list of RawMessages"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/gifs/search",
+  "handler": "MessagingController.searchGifs",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "q",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "chat.gifs"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Search GIFs from all active GIF providers @param query Search Query @return ResponseEntity with a list of `GifResultForm` objects"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/pull",
+  "handler": "MessagingController.pullMessages",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<List<RawMessage>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for pulling unread messages @param request HttpServletRequest object @return ResponseEntity with a list of RawMessages"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/send",
+  "handler": "MessagingController.sendMessage",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/messaging/MessagingController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "chatId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "content",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "chat.use",
+   "chat.attachments",
+   "chat.attachment_mb"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": "MediaType.MULTIPART_FORM_DATA_VALUE",
+  "javadoc": "Endpoint for sending a message @param chatId UUID of the chat @param content String content of the message, optional @param file MultipartFile containing the attachment, optional @param request HttpServletRequest object @return ResponseEntity with the status of the message sending"
+ },
+ {
+  "method": "GET",
+  "path": "/api/multiplayer/config",
+  "handler": "VirtualNetworkController.getConfig",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<MultiplayerConfigDto>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Network settings the client needs for P2P, lobby subnet, subnets never used as P2P candidates"
+ },
+ {
+  "method": "POST",
+  "path": "/api/multiplayer/network/create",
+  "handler": "VirtualNetworkController.createNetwork",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "CreateNetworkForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "multiplayer.create"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a lobby with the user as host and invites users @param request: HttpServletRequest of the user @param form: CreateNetworkForm name and invited users @return ResponseEntity NetworkDto, 400 without name"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/multiplayer/network/delete",
+  "handler": "VirtualNetworkController.deleteNetwork",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "networkId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "moderation.lobbies.delete"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes a lobby @param networkId: UUID lobby @return ResponseEntity ok"
+ },
+ {
+  "method": "POST",
+  "path": "/api/multiplayer/network/invite",
+  "handler": "VirtualNetworkController.inviteUserToNetwork",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "networkId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "targetUserId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "multiplayer.invite"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Invites a user into the lobby, only members can @param networkId: UUID lobby @param targetUserId: UUID invited user @param request: HttpServletRequest of the inviting member @return ResponseEntity ok, 404 for non members"
+ },
+ {
+  "method": "POST",
+  "path": "/api/multiplayer/network/join",
+  "handler": "VirtualNetworkController.joinNetwork",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "networkId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "multiplayer.join"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Joins a lobby @param request: HttpServletRequest of the user @param networkId: UUID lobby @return ResponseEntity member with virtual IP and MAC"
+ },
+ {
+  "method": "POST",
+  "path": "/api/multiplayer/network/leave",
+  "handler": "VirtualNetworkController.leaveNetwork",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "networkId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Leaves a lobby @param request: HttpServletRequest of the user @param networkId: UUID lobby @return ResponseEntity ok"
+ },
+ {
+  "method": "GET",
+  "path": "/api/multiplayer/network/members",
+  "handler": "VirtualNetworkController.getNetworkMembers",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "networkId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "moderation.lobbies.delete"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Members of a lobby, only for members and moderators @param networkId: UUID lobby @param request: HttpServletRequest of the user @return ResponseEntity list of NetworkMemberDto, 404 for others"
+ },
+ {
+  "method": "GET",
+  "path": "/api/multiplayer/networks",
+  "handler": "VirtualNetworkController.getMyNetworks",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/multiplayer/VirtualNetworkController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Lobbies of the user @param request: HttpServletRequest of the user @return ResponseEntity list of NetworkDto"
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications",
+  "handler": "PluginNotificationController.pending",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/notification/PluginNotificationController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Open notifications of the own user @return ResponseEntity list, 401 without login"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/notifications/{id}",
+  "handler": "PluginNotificationController.confirm",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/notification/PluginNotificationController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Confirms that a client has shown it, it is deleted. 404 if it is not one of the user's"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins",
+  "handler": "ClientPluginController.runningPlugins",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "List<Map<String, Object>>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Running plugins the user may use, with their client part, if any"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins/{id}/admin",
+  "handler": "PluginAssetController.admin",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginAssetController.java",
+  "returns": "ResponseEntity<byte[]>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "File of the admin pages @param id: String plugin @param request: HttpServletRequest for the rest of the path @return ResponseEntity file or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins/{id}/admin/**",
+  "handler": "PluginAssetController.admin",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginAssetController.java",
+  "returns": "ResponseEntity<byte[]>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "File of the admin pages @param id: String plugin @param request: HttpServletRequest for the rest of the path @return ResponseEntity file or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins/{id}/client",
+  "handler": "PluginAssetController.client",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginAssetController.java",
+  "returns": "ResponseEntity<byte[]>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "\"}) public ResponseEntity<byte[]> admin(@PathVariable String id, HttpServletRequest request) { return serve(id, ADMIN_FOLDER, rest(request, \"/api/plugins/\" + id + \"/admin\")); } /** File of the client part @param id: String plugin @param request: HttpServletRequest for the rest of the path @return ResponseEntity file or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins/{id}/client.zip",
+  "handler": "ClientPluginController.clientZip",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "ResponseEntity<byte[]>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "The whole client part as a zip, the client caches it per version"
+ },
+ {
+  "method": "GET",
+  "path": "/api/plugins/{id}/client/**",
+  "handler": "PluginAssetController.client",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/PluginAssetController.java",
+  "returns": "ResponseEntity<byte[]>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "\"}) public ResponseEntity<byte[]> admin(@PathVariable String id, HttpServletRequest request) { return serve(id, ADMIN_FOLDER, rest(request, \"/api/plugins/\" + id + \"/admin\")); } /** File of the client part @param id: String plugin @param request: HttpServletRequest for the rest of the path @return ResponseEntity file or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/FriendRequest/send",
+  "handler": "ProfileController.sendFriendRequest",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "friendUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "friends.use"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to send a friend request from the current user to another user @param request: HttpServletRequest Object @param friendUUID:: UUID of the friend to send the request to @return ResponseEntity with status of the request"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/FriendRequest/{status}",
+  "handler": "ProfileController.changeFriendRequest",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "friendUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "path",
+    "name": "status",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "friends.use"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to accept or decline a friend request from another user @param request: HttpServletRequest Object @param friendUUID: Friend UUID to accept or decline the request for @param status: \"accept\" or \"decline\" the request @return ResponseEntity with status of the request"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/friend/remove",
+  "handler": "ProfileController.removeFriend",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "friendsUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "friends.use"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to remove a friend relation between the current user and the specified friend UUID @param request: HttpServletRequest Object @param friendsUUID: UUID of the friend to remove @return ResponseEntity with status of the deletion"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/gaming/start/{owningGameUUID}",
+  "handler": "ProfileController.startGaming",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "owningGameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to start a gaming session with a specific game @param owningGameUUID: UUID of the game to start session @return ResponseEntity with status of the operation"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/gaming/stop/{owningGameUUID}",
+  "handler": "ProfileController.stopGaming",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "owningGameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to stop a gaming session with a specific game @param owningGameUUID: UUID of the game to stop session @return ResponseEntity with status of the operation"
+ },
+ {
+  "method": "GET",
+  "path": "/api/profile/me",
+  "handler": "ProfileController.getMyUserData",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get Data of the current logged-in user @param request HttpServletRequest Object @return ResponseEntity with the current user data"
+ },
+ {
+  "method": "POST",
+  "path": "/api/profile/me/edit/{field}",
+  "handler": "ProfileController.editUser",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "field",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "profile.edit"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint to edit a user field for the current user @param request: HttpServletRequest Object @param field: The field to edit, \"username\", \"password\", \"description\" @param value: The new value for the field @return ResponseEntity with the result of the edit operation"
+ },
+ {
+  "method": "GET",
+  "path": "/api/profile/search/{searchTerm}",
+  "handler": "ProfileController.searchProfile",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "searchTerm",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "users.search"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Search for a user by username @param searchTerm: The term to search for in usernames @return ResponseEntity with a list of UUIDs of the found users"
+ },
+ {
+  "method": "GET",
+  "path": "/api/profile/{userUUID}",
+  "handler": "ProfileController.getUserData",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/social/ProfileController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "userUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "profile.view.others"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get Data of a specific user @param request: HttpServletRequest Object @param userUUID: UUID of the user to get data for @return ResponseEntity with the user data"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/get",
+  "handler": "SettingsController.getAllSettings",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/settings/SettingsController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.settings.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Returns all settings in a Map @return ResponseEntity: Map of all settings"
+ },
+ {
+  "method": "POST",
+  "path": "/api/settings/set",
+  "handler": "SettingsController.setSetting",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/settings/SettingsController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "key",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.settings.manage",
+   "admin.plugins.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Sets a setting to a new value @param key Setting Key @param value Setting Value @return ResponseEntity: Status of the setting update"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/authorize/{providerId}",
+  "handler": "SsoController.getAuthorizationUrl",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "redirectUri",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "state",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Generate the OpenID authorization URL for redirecting the user"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/banner/{mediaId}",
+  "handler": "SsoController.streamPublicBanner",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "void",
+  "params": [
+   {
+    "in": "path",
+    "name": "mediaId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Stream SSO banner image on the login screen, unauthenticated"
+ },
+ {
+  "method": "POST",
+  "path": "/api/sso/callback/{providerId}",
+  "handler": "SsoController.handleCallback",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "code",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "redirectUri",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Handle OIDC callback code exchange and convert/authenticate internal User"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/client-callback",
+  "handler": "SsoController.handleClientBrowserCallback",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<String>",
+  "params": [
+   {
+    "in": "query",
+    "name": "code",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "state",
+    "type": "String",
+    "required": false,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "error",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": "MediaType.TEXT_HTML_VALUE",
+  "consumes": null,
+  "javadoc": "Public OIDC callback endpoint for desktop/Tauri clients Exchanges the code, stores the JWT under the state key, and renders a closeable HTML page"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/client-poll",
+  "handler": "SsoController.pollClientLogin",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "state",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Public polling endpoint for the Tauri client to retrieve its JWT token after browser login"
+ },
+ {
+  "method": "POST",
+  "path": "/api/sso/provider/create",
+  "handler": "SsoController.createProvider",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "SsoProviderForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: Create a new SSO Provider"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/sso/provider/{providerId}/banner",
+  "handler": "SsoController.removeBanner",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: Remove the banner from an SSO Provider"
+ },
+ {
+  "method": "POST",
+  "path": "/api/sso/provider/{providerId}/banner",
+  "handler": "SsoController.uploadBanner",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: Upload and set a banner image, MediaCategory.OTHER for an SSO Provider"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/sso/provider/{providerId}/delete",
+  "handler": "SsoController.deleteProvider",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: Delete an SSO Provider"
+ },
+ {
+  "method": "POST",
+  "path": "/api/sso/provider/{providerId}/edit",
+  "handler": "SsoController.updateProvider",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "providerId",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "SsoProviderForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: Update an existing SSO Provider"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/providers",
+  "handler": "SsoController.getAllProviders",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.sso.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Admin: List all SSO Providers including full configuration"
+ },
+ {
+  "method": "GET",
+  "path": "/api/sso/providers/public",
+  "handler": "SsoController.getPublicProviders",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/sso/SsoController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Get all enabled SSO Providers for the login screen"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/add",
+  "handler": "UserController.addUser",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "userAdminForm",
+    "type": "UserAdminForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.users.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Creates a user as admin @param userAdminForm: UserAdminForm @return ResponseEntity ok"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/card",
+  "handler": "UserController.getCard",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Data of the small user card shown when hovering a name: picture, frame, card background, online state and, for friends, and oneself, the game being played"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/delete",
+  "handler": "UserController.deleteUser",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.users.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes a user, last admin protected @param userUUID: String id of the user @param request: HttpServletRequest of the admin @return ResponseEntity ok, 404 or 409"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/edit",
+  "handler": "UserController.editUser",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "userAdminForm",
+    "type": "UserAdminForm",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.users.manage"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Changes a user as admin @param userAdminForm: UserAdminForm @param userUUID: UUID user @param request: HttpServletRequest of the admin @return ResponseEntity ok or 404"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/edit/pb",
+  "handler": "UserController.updateProfilePicture",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "profilePictureId",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "profile.media.picture"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Sets the profile picture of the own user by media id @param request: HttpServletRequest of the user @param profilePictureId: String media id @return ResponseEntity ok"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/information",
+  "handler": "UserController.getUserInformation",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.users.view"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "User with friends, comments and games for the admin @param userUUID: String id of the user @return ResponseEntity details or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/list",
+  "handler": "UserController.listUsers",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "admin.users.view"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All users for the admin @return ResponseEntity map of users"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/name",
+  "handler": "UserController.getName",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Username of a user @param userUUID: UUID user @return ResponseEntity name or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/permissions",
+  "handler": "RoleController.mine",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/permission/RoleController.java",
+  "returns": "Map<String, Object>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "What the logged-in user may do, clients hide what he may not"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/plugin-consents",
+  "handler": "ClientPluginController.myConsents",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "Map<String, Object>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "The user's answers: plugin id -> {versionKey, accepted}."
+ },
+ {
+  "method": "PUT",
+  "path": "/api/user/plugin-consents/{id}",
+  "handler": "ClientPluginController.setConsent",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "form",
+    "type": "ConsentForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Accepts or declines a version, a required plugin cannot be declined"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/plugin-settings/{id}",
+  "handler": "ClientPluginController.mySettings",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "ResponseEntity<String>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": "MediaType.APPLICATION_JSON_VALUE",
+  "consumes": null,
+  "javadoc": "The user's settings of a client plugin, JSON object, {} if none"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/user/plugin-settings/{id}",
+  "handler": "ClientPluginController.setMySettings",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/plugin/client/ClientPluginController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "body",
+    "name": "json",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": "MediaType.APPLICATION_JSON_VALUE",
+  "javadoc": "Stores the own settings of a client plugin @param id: String plugin @param json: String settings JSON @param request: HttpServletRequest of the user @return ResponseEntity ok, 400 or 404"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/profile-media/limits",
+  "handler": "UserController.getProfileMediaLimits",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Size limit and accepted formats per profile media slot, for the edit page"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/user/profile-media/{slot}",
+  "handler": "UserController.deleteProfileMedia",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "slot",
+    "type": "String",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Removes a profile media of the own user @param slot: String slot path name @param request: HttpServletRequest of the user @return ResponseEntity ok, 404 unknown slot"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/profile-media/{slot}",
+  "handler": "UserController.uploadProfileMedia",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "slot",
+    "type": "String",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Upload profile picture / frame / background / card background, slot: picture, frame"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/user/profile-picture",
+  "handler": "UserController.deleteProfilePicture",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "profile.media.picture"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Older clients: same as DELETE /profile-media/picture"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/profile-picture",
+  "handler": "UserController.uploadProfilePicture",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "file",
+    "type": "MultipartFile",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "profile.media.picture"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Older clients: same as POST /profile-media/picture"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/save-game/create",
+  "handler": "SaveGameController.createSaveGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Upload of a new version, returns the version"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/save-game/delete",
+  "handler": "SaveGameController.deleteSaveGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "saveGameUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": true,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes one version, own ones, admins any"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/save-game/{id}",
+  "handler": "SaveGameController.getSaveGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Download of one version, zip"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/save-game/{id}/restore",
+  "handler": "SaveGameController.restoreSaveGame",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "path",
+    "name": "id",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   },
+   {
+    "in": "query",
+    "name": "deviceId",
+    "type": "String",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Makes a version the newest one again, see `SaveGameServiceInterface#restore`."
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/save-games",
+  "handler": "SaveGameController.listSaveGames",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "owningGameUUID",
+    "type": "UUID",
+    "required": false,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "All versions of the user's archives, with owningGameUUID: those of that game, GAME, GROUP and all GLOBAL ones, a game uses GLOBAL archives too, versions of games the user no longer owns are deleted"
+ },
+ {
+  "method": "POST",
+  "path": "/api/user/save-games/delete-slot",
+  "handler": "SaveGameController.deleteSlot",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/features/savegamesynchro/SaveGameController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "body",
+    "name": "form",
+    "type": "SlotForm",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [
+   "savegame.sync"
+  ],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Deletes all versions of one of the user's archives, e.g. an entry no longer used"
+ },
+ {
+  "method": "GET",
+  "path": "/api/user/summary",
+  "handler": "UserController.getSummary",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/user/UserController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [
+   {
+    "in": "query",
+    "name": "userUUID",
+    "type": "UUID",
+    "required": true,
+    "default": null
+   }
+  ],
+  "auth": "isAuthenticated()",
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Name and profile picture of a user, all a client needs for a list, chat or comment Much lighter than the full profile"
+ },
+ {
+  "method": "GET",
+  "path": "/api/valid",
+  "handler": "AuthController.validFream",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/authentication/AuthController.java",
+  "returns": "ResponseEntity<?>",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Endpoint for checking if a Server a Fream Instance @return ResponseEntity 200 with static String: \"Valid Fream Backend Server\""
+ },
+ {
+  "method": "GET",
+  "path": "/error",
+  "handler": "SpaErrorController.handleError",
+  "file": "fream-backend/fream-server/src/main/java/org/fream/config/SpaErrorController.java",
+  "returns": "Object",
+  "params": [],
+  "auth": null,
+  "permission": null,
+  "rights": [],
+  "adminCheck": false,
+  "produces": null,
+  "consumes": null,
+  "javadoc": "Answers an error by path @param request: HttpServletRequest with the error attributes @return Object JSON body for the API, else index.html or a redirect"
+ }
+]

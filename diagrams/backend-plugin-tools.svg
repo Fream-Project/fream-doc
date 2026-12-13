@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="190" viewBox="0 0 216 190" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.plugin.tools</text>
+<g transform="translate(0,18)">
+<rect x="20" y="20" width="136" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="88.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="88.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginSigner</text>
+<line x1="20" y1="88.0" x2="156" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+main(String[])</text>
+</g></svg>

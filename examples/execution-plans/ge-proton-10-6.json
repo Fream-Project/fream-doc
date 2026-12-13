@@ -1,0 +1,59 @@
+{
+  "_comment": [
+    "Runtime 0 = GE-Proton10-6 (GE-Proton10-6.tar.gz)"
+  ],
+  "usesPrefix": true,
+  "environmentVariables": {
+    "STEAM_COMPAT_DATA_PATH": "{PREFIX_PATH}",
+    "STEAM_COMPAT_CLIENT_INSTALL_PATH": "{RUNTIME_PATH_0}",
+    "WINEPREFIX": "{PREFIX_PATH}/pfx"
+  },
+  "pathVariables": {
+    "DRIVE_C": "{PREFIX_PATH}/pfx/drive_c",
+    "USER_HOME": "{DRIVE_C}/users/steamuser",
+    "DOCUMENTS": "{USER_HOME}/Documents",
+    "SAVED_GAMES": "{USER_HOME}/Saved Games",
+    "APPDATA": "{USER_HOME}/AppData/Roaming",
+    "LOCALAPPDATA": "{USER_HOME}/AppData/Local",
+    "LOCALLOW": "{USER_HOME}/AppData/LocalLow"
+  },
+  "saveEntriesMode": "MERGE",
+  "saveEntries": [],
+  "steps": [
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_0}",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/GE-Proton10-6/proton\" run cmd /c exit",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/GE-Proton10-6/proton\" run \"{GAME_EXE}\" {LAUNCH_OPTIONS}",
+      "workingDirectory": "{EXE_DIR}",
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_UNINSTALL",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null
+    }
+  ]
+}

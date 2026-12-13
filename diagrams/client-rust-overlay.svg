@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="858" viewBox="0 0 1064 858" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: rust/overlay</text>
+<g transform="translate(0,18)">
+<line x1="239.0" y1="79.2" x2="279.0" y2="80.3" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="239.0" y1="81.7" x2="573.0" y2="99.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="143.8" y1="132.0" x2="171.8" y2="242.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="216.9" y1="132.0" x2="433.0" y2="270.4" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="131.1" y1="132.0" x2="143.7" y2="560.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="171.8" y1="242.0" x2="143.8" y2="132.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="298.8" y1="242.0" x2="362.6" y2="148.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="393.0" y1="337.5" x2="433.0" y2="328.8" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="393.0" y1="360.7" x2="785.0" y2="324.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="785.0" y1="324.2" x2="393.0" y2="360.7" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="257.7" y1="560.0" x2="433.0" y2="382.8" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="219" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="219" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="129.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="129.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">app.rs</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">OverlayProcess &lt;struct&gt;</text>
+<line x1="20" y1="88.0" x2="239" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+socket_from_env()</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+run_overlay(socket, context)</text>
+<rect x="279.0" y="20" width="254" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="279.0" y="20" width="254" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="406.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="406.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">bridge.rs</text>
+<text x="287.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">BridgeMessage &lt;enum&gt;</text>
+<line x1="279.0" y1="88.0" x2="533" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="287.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+write_message(writer, message)</text>
+<text x="287.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+read_messages(reader, on_message)</text>
+<text x="287.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+payload_value(raw)</text>
+<rect x="573.0" y="20" width="338" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="573.0" y="20" width="338" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="742.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="742.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">browser.rs</text>
+<line x1="573.0" y1="88.0" x2="911" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="581.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+install(window, vbox)</text>
+<text x="581.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+open(app, tab, url, x, y, width, height)</text>
+<text x="581.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+set_bounds(tab, x, y, width, height, visible)</text>
+<text x="581.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+navigate(tab, url)</text>
+<text x="581.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+action(tab, action)</text>
+<text x="581.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+close(tab)</text>
+<rect x="20" y="242" width="373" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="242" width="373" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="206.5" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="206.5" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">host.rs</text>
+<text x="28" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">OverlayLaunch &lt;enum&gt;</text>
+<text x="28" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">OverlayHost &lt;struct&gt;</text>
+<text x="28" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GamescopeDisplays &lt;struct&gt;</text>
+<line x1="20" y1="342.0" x2="393" y2="342.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+running_inside_gamescope()</text>
+<text x="28" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_display_file(text)</text>
+<text x="28" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+has_session(game_id)</text>
+<text x="28" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+enabled()</text>
+<text x="28" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+plan_launch(app, game_id)</text>
+<text x="28" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start_session(app, game_id, display, game_display)</text>
+<text x="28" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+stop_session(app, game_id)</text>
+<text x="28" y="472.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+has_sessions()</text>
+<text x="28" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pad_hotkey()</text>
+<text x="28" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 12 more</text>
+<rect x="433.0" y="242" width="136" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="433.0" y="242" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="501.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="501.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">hotkey.rs</text>
+<text x="441.0" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Hotkey &lt;struct&gt;</text>
+<line x1="433.0" y1="310.0" x2="569" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="441.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(spec)</text>
+<text x="441.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+x_keycode()</text>
+<text x="441.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+x_modifiers()</text>
+<text x="441.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+from_env()</text>
+<rect x="609.0" y="242" width="136" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="609.0" y="242" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="677.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="677.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">mod.rs</text>
+<line x1="609.0" y1="310.0" x2="745" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="785.0" y="242" width="219" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="785.0" y="242" width="219" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="894.5" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="894.5" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">pad_hotkey.rs</text>
+<text x="793.0" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ComboState &lt;struct&gt;</text>
+<line x1="785.0" y1="310.0" x2="1004" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="793.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(text)</text>
+<text x="793.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+step(combo, controls)</text>
+<text x="793.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+without_combo(events, combo)</text>
+<text x="793.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+spawn_watcher(app)</text>
+<rect x="20" y="560" width="254" height="224" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="560" width="254" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="147.0" y="574" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="147.0" y="592" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">x11.rs</text>
+<text x="28" y="620" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">OverlayWindowX11 &lt;struct&gt;</text>
+<text x="28" y="636" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">HotkeyGrab &lt;struct&gt;</text>
+<line x1="20" y1="644.0" x2="274" y2="644.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="662.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(window, game_display)</text>
+<text x="28" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+apply(visible, input)</text>
+<text x="28" y="694.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+restore_minimized_games()</text>
+<text x="28" y="710.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+spawn(display, hotkey, on_toggle)</text>
+<text x="28" y="726.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+display()</text>
+<text x="28" y="742.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+set(hotkey)</text>
+<text x="28" y="758.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+gamescope_root_display(own)</text>
+<text x="28" y="774.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_xwayland_display(cmdline)</text>
+</g></svg>

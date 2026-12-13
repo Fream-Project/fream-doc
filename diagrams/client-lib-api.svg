@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="978" height="334" viewBox="0 0 978 334" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: lib/api</text>
+<g transform="translate(0,18)">
+<rect x="20" y="20" width="240" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="240" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="140.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="140.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">devices.ts</text>
+<line x1="20" y1="88.0" x2="260" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+generateUuidV4()</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+ensureLocalDevice()</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLocalDeviceId()</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLocalDeviceName()</text>
+<text x="28" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setLocalDeviceName(name)</text>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateLocalDeviceState(partial)</text>
+<text x="28" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onRemoteDeviceCommand(handler)</text>
+<text x="28" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sendDeviceHeartbeatNow()</text>
+<text x="28" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sendRemoteDeviceCommand(cmd)</text>
+<text x="28" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 13 more</text>
+<rect x="300.0" y="20" width="261" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="300.0" y="20" width="261" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="430.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="430.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">messaging.ts</text>
+<line x1="300.0" y1="88.0" x2="561" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="308.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sortChatsByActivity(chats)</text>
+<text x="308.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetchUserChats()</text>
+<text x="308.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createChat(targetUserIds)</text>
+<text x="308.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetchChatMessages(chatId)</text>
+<text x="308.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sendMessage(chatId, content, file)</text>
+<text x="308.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+leaveChat(chatId)</text>
+<text x="308.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+searchGifs(query)</text>
+<text x="308.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetchTextMediaContent(mediaId)</text>
+<text x="308.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+Chat &lt;interface&gt;</text>
+<text x="308.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 5 more</text>
+<rect x="601.0" y="20" width="317" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="601.0" y="20" width="317" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="759.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="759.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">multiplayer.ts</text>
+<line x1="601.0" y1="88.0" x2="918" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="609.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+buildLobbyInviteText(networkId, lobbyName)</text>
+<text x="609.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parseLobbyInviteText(text)</text>
+<text x="609.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pingMultiplayerPeer(targetUserId)</text>
+<text x="609.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetchUserNetworks()</text>
+<text x="609.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createNetwork(name)</text>
+<text x="609.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+joinNetwork(networkId)</text>
+<text x="609.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+leaveNetwork(networkId)</text>
+<text x="609.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetchNetworkMembers(networkId)</text>
+<text x="609.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+ensureTapInterface()</text>
+<text x="609.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 49 more</text>
+</g></svg>

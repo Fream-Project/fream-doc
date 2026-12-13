@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1496" viewBox="0 0 1300 1496" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: rust/library</text>
+<g transform="translate(0,18)">
+<line x1="288.0" y1="189.3" x2="328.0" y2="184.9" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="288.0" y1="205.4" x2="748.0" y2="210.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="288.0" y1="269.6" x2="826.0" y2="533.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="166.3" y1="388.0" x2="197.1" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="266.3" y1="388.0" x2="547.0" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="328.0" y1="184.9" x2="288.0" y2="189.3" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="708.0" y1="185.7" x2="748.0" y2="190.3" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="542.7" y1="308.0" x2="567.1" y2="450.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="537.7" y1="308.0" x2="611.4" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="748.0" y1="280.9" x2="190.0" y2="483.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="974.2" y1="404.0" x2="982.8" y2="450.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="809.9" y1="404.0" x2="226.6" y2="1278.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="190.0" y1="483.2" x2="748.0" y2="280.9" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="416.6" y1="450.0" x2="288.0" y2="329.5" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="737.5" y1="450.0" x2="776.3" y2="404.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="406.0" y1="577.8" x2="190.0" y2="532.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="442.3" y1="786.0" x2="385.6" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="611.6" y1="786.0" x2="617.4" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="570.9" y1="786.0" x2="497.3" y2="1278.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="982.8" y1="450.0" x2="974.2" y2="404.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="197.1" y1="848.0" x2="166.3" y2="388.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="378.8" y1="848.0" x2="769.2" y2="404.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="400.0" y1="942.4" x2="826.0" y2="723.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="547.0" y1="848.0" x2="266.3" y2="388.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="917.3" y1="848.0" x2="288.0" y2="317.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="901.3" y1="848.0" x2="786.0" y2="761.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="465.6" y1="1278.0" x2="207.4" y2="388.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="514.7" y1="1278.0" x2="576.7" y2="1120.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="268" height="368" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="268" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="154.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="154.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">config.rs</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GameConfig &lt;struct&gt;</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">RuntimeConfig &lt;struct&gt;</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ExecutorConfig &lt;struct&gt;</text>
+<text x="28" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LibraryConfig &lt;struct&gt;</text>
+<text x="28" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">BackendGameEntity &lt;struct&gt;</text>
+<text x="28" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Scope &lt;struct&gt;</text>
+<text x="28" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ConfigStore &lt;struct&gt;</text>
+<text x="28" y="192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">UninstallGuard &lt;struct&gt;</text>
+<text x="28" y="208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">VerifyReport &lt;struct&gt;</text>
+<line x1="20" y1="216.0" x2="288" y2="216.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+now_secs()</text>
+<text x="28" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(base_path, server_url, user_id)</text>
+<text x="28" y="266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+game_dir(game_id)</text>
+<text x="28" y="282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefixes_dir()</text>
+<text x="28" y="298.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefix_dir(game_id, executor_id)</text>
+<text x="28" y="314.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+runtime_dir(runtime_id)</text>
+<text x="28" y="330.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new()</text>
+<text x="28" y="346.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+read(scope, reader)</text>
+<text x="28" y="362.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+mutate(scope, mutator)</text>
+<text x="28" y="378.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 19 more</text>
+<rect x="328.0" y="20" width="380" height="288" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="328.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="518.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="518.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">download.rs</text>
+<text x="336.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LiveSettings &lt;struct&gt;</text>
+<text x="336.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">DownloadManager &lt;struct&gt;</text>
+<text x="336.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ImportCheck &lt;struct&gt;</text>
+<text x="336.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ChunkSource &lt;enum&gt;</text>
+<line x1="328.0" y1="136.0" x2="708" y2="136.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="336.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(workers, speed_limit)</text>
+<text x="336.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new()</text>
+<text x="336.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+is_running(task_id)</text>
+<text x="336.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd active_downloads(state)</text>
+<text x="336.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd set_download_settings(concurrent_workers, max...</text>
+<text x="336.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd pause_download(task_id, state)</text>
+<text x="336.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd cancel_download(task_id, kind, storage_path, ...</text>
+<text x="336.0" y="266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd start_download(app, game_id, title, total_mb,...</text>
+<text x="336.0" y="282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd start_import(app, game_id, title, total_mb, s...</text>
+<text x="336.0" y="298.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 4 more</text>
+<rect x="748.0" y="20" width="380" height="384" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="748.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="938.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="938.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">execution.rs</text>
+<text x="756.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">StepPhase &lt;enum&gt;</text>
+<text x="756.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">StepType &lt;enum&gt;</text>
+<text x="756.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">RunOn &lt;enum&gt;</text>
+<text x="756.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LobbyRole &lt;enum&gt;</text>
+<text x="756.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ExecutionStep &lt;struct&gt;</text>
+<text x="756.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ExecutionPlan &lt;struct&gt;</text>
+<text x="756.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LobbyPeerContext &lt;struct&gt;</text>
+<text x="756.0" y="192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ExecutionContext &lt;struct&gt;</text>
+<text x="756.0" y="208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PlanErrorDetail &lt;enum&gt;</text>
+<text x="756.0" y="224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 5 more</text>
+<line x1="748.0" y1="232.0" x2="1128" y2="232.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="756.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+applies(role)</text>
+<text x="756.0" y="266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefix_path(prefix)</text>
+<text x="756.0" y="282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fream_uuid_to_numid(user_uuid)</text>
+<text x="756.0" y="298.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+to_variable_map()</text>
+<text x="756.0" y="314.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+stop()</text>
+<text x="756.0" y="330.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+run_phase(phase, plan, ctx)</text>
+<text x="756.0" y="346.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+check_unresolved(resolved, vars, content_only)</text>
+<text x="756.0" y="362.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+missing_program_detail(program, runtime_paths)</text>
+<text x="756.0" y="378.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+step_matches_active_runtime_install(step, active...</text>
+<text x="756.0" y="394.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 10 more</text>
+<rect x="20" y="450" width="170" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="450" width="170" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="105.0" y="464" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="105.0" y="482" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">launch_options.rs</text>
+<text x="28" y="510" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LaunchOptions &lt;struct&gt;</text>
+<line x1="20" y1="518.0" x2="190" y2="518.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="536.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(raw)</text>
+<text x="28" y="552.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+wrap(program, args)</text>
+<text x="28" y="568.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+apply_env(env)</text>
+<rect x="230.0" y="450" width="136" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="230.0" y="450" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="298.0" y="464" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="298.0" y="482" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">mod.rs</text>
+<line x1="230.0" y1="518.0" x2="366" y2="518.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="406.0" y="450" width="380" height="336" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="406.0" y="450" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="596.0" y="464" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="596.0" y="482" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">run.rs</text>
+<text x="414.0" y="510" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">MissingRuntimeInfo &lt;struct&gt;</text>
+<text x="414.0" y="526" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LaunchError &lt;enum&gt;</text>
+<text x="414.0" y="542" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LaunchInfo &lt;struct&gt;</text>
+<text x="414.0" y="558" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Readiness &lt;struct&gt;</text>
+<text x="414.0" y="574" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">HeadlessGame &lt;struct&gt;</text>
+<text x="414.0" y="590" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">RunManager &lt;struct&gt;</text>
+<text x="414.0" y="606" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">WineRole &lt;enum&gt;</text>
+<line x1="406.0" y1="614.0" x2="786" y2="614.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="414.0" y="632.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new()</text>
+<text x="414.0" y="648.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+headless_game(game_id)</text>
+<text x="414.0" y="664.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+active_executions()</text>
+<text x="414.0" y="680.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefix_is_set_up(dir)</text>
+<text x="414.0" y="696.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+notify_multiplayer_lobby_changed(app)</text>
+<text x="414.0" y="712.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+detect_archive_type(archive_filename)</text>
+<text x="414.0" y="728.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd executor_missing_runtimes(app, base_path, ser...</text>
+<text x="414.0" y="744.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetch_executor_from_server(server_url, jwt, exec...</text>
+<text x="414.0" y="760.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd check_game_readiness(base_path, server_url, u...</text>
+<text x="414.0" y="776.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 7 more</text>
+<rect x="826.0" y="450" width="380" height="352" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="826.0" y="450" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1016.0" y="464" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="1016.0" y="482" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">save_path.rs</text>
+<text x="834.0" y="510" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveBinding &lt;enum&gt;</text>
+<text x="834.0" y="526" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveEntryKind &lt;enum&gt;</text>
+<text x="834.0" y="542" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveEntriesMode &lt;enum&gt;</text>
+<text x="834.0" y="558" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveEntry &lt;struct&gt;</text>
+<text x="834.0" y="574" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">EntrySource &lt;enum&gt;</text>
+<text x="834.0" y="590" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">EffectiveEntry &lt;struct&gt;</text>
+<text x="834.0" y="606" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveSlot &lt;struct&gt;</text>
+<text x="834.0" y="622" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveEntryError &lt;enum&gt;</text>
+<text x="834.0" y="638" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ResolvedEntry &lt;struct&gt;</text>
+<line x1="826.0" y1="646.0" x2="1206" y2="646.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="834.0" y="664.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+as_str()</text>
+<text x="834.0" y="680.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+as_str()</text>
+<text x="834.0" y="696.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+effective_entries(game, plan)</text>
+<text x="834.0" y="712.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+key()</text>
+<text x="834.0" y="728.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+usable()</text>
+<text x="834.0" y="744.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+save_variables(plan, ctx)</text>
+<text x="834.0" y="760.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+allowed_roots(ctx)</text>
+<text x="834.0" y="776.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+normalize(path)</text>
+<text x="834.0" y="792.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+resolve_entries(entries, vars, roots, executor_i...</text>
+<rect x="20" y="848" width="380" height="384" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="848" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="862" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="210.0" y="880" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">savegame.rs</text>
+<text x="28" y="908" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">EntrySyncState &lt;struct&gt;</text>
+<text x="28" y="924" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveResolution &lt;enum&gt;</text>
+<text x="28" y="940" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SyncPhase &lt;enum&gt;</text>
+<text x="28" y="956" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">EntrySyncStatus &lt;enum&gt;</text>
+<text x="28" y="972" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">EntrySyncResult &lt;struct&gt;</text>
+<text x="28" y="988" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SyncReport &lt;struct&gt;</text>
+<text x="28" y="1004" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">RemoteVersion &lt;struct&gt;</text>
+<text x="28" y="1020" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Upload &lt;struct&gt;</text>
+<text x="28" y="1036" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SaveCloud &lt;trait&gt;</text>
+<text x="28" y="1052" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 4 more</text>
+<line x1="20" y1="1060.0" x2="400" y2="1060.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1078.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+open_conflicts()</text>
+<text x="28" y="1094.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+belongs_to(slot)</text>
+<text x="28" y="1110.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+content_hash(path, kind)</text>
+<text x="28" y="1126.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pack(path, kind)</text>
+<text x="28" y="1142.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+unpack(zip_bytes, target, kind)</text>
+<text x="28" y="1158.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+decide(local, last_sync, remote, resolution)</text>
+<text x="28" y="1174.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sync_entries(cloud, entries, state, phase, resol...</text>
+<text x="28" y="1190.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(server_url, jwt, owning_game_id)</text>
+<text x="28" y="1206.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+restore(version_id)</text>
+<text x="28" y="1222.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 8 more</text>
+<rect x="440.0" y="848" width="380" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="848" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="630.0" y="862" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="630.0" y="880" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">storage.rs</text>
+<text x="448.0" y="908" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">TaskKind &lt;enum&gt;</text>
+<text x="448.0" y="924" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">DownloadState &lt;struct&gt;</text>
+<text x="448.0" y="940" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ResumableDownload &lt;struct&gt;</text>
+<line x1="440.0" y1="948.0" x2="820" y2="948.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="966.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+server_folder_name(server_url)</text>
+<text x="448.0" y="982.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+server_dir(base_path, server_url)</text>
+<text x="448.0" y="998.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+user_dir(base_path, server_url, user_id)</text>
+<text x="448.0" y="1014.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+metadata_dir(base_path, server_url, user_id)</text>
+<text x="448.0" y="1030.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+games_dir(base_path, server_url, user_id)</text>
+<text x="448.0" y="1046.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+game_dir(base_path, server_url, user_id, game_id)</text>
+<text x="448.0" y="1062.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+runtimes_dir(base_path, server_url, user_id)</text>
+<text x="448.0" y="1078.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+runtime_dir(base_path, server_url, user_id, runt...</text>
+<text x="448.0" y="1094.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefixes_dir(base_path, server_url, user_id)</text>
+<text x="448.0" y="1110.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 15 more</text>
+<rect x="860.0" y="848" width="380" height="224" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="860.0" y="848" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1050.0" y="862" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="1050.0" y="880" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">sync.rs</text>
+<text x="868.0" y="908" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Chat &lt;struct&gt;</text>
+<text x="868.0" y="924" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">RawMessage &lt;struct&gt;</text>
+<text x="868.0" y="940" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">AuthCredentials &lt;struct&gt;</text>
+<text x="868.0" y="956" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SyncManagerState &lt;struct&gt;</text>
+<line x1="860.0" y1="964.0" x2="1240" y2="964.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="868.0" y="982.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new()</text>
+<text x="868.0" y="998.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+set_auth_credentials(server_url, jwtToken, state)</text>
+<text x="868.0" y="1014.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd clear_auth_credentials(state)</text>
+<text x="868.0" y="1030.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd sync_executor_plan(base_path, server_url, use...</text>
+<text x="868.0" y="1046.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd sync_all_executors(base_path, server_url, use...</text>
+<text x="868.0" y="1062.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start_sync_loop(app, state)</text>
+<rect x="20" y="1278" width="317" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1278" width="317" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="178.5" y="1292" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="178.5" y="1310" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">text_placeholder.rs</text>
+<text x="28" y="1338" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">CharSet &lt;struct&gt;</text>
+<line x1="20" y1="1346.0" x2="337" y2="1346.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1364.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(spec)</text>
+<text x="28" y="1380.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+forbids(c)</text>
+<text x="28" y="1396.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fit_text(value, min, max, forbidden, fill)</text>
+<text x="28" y="1412.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+replace_text_options(input, vars)</text>
+<rect x="377.0" y="1278" width="219" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="377.0" y="1278" width="219" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="486.5" y="1292" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="486.5" y="1310" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">user_avatar.rs</text>
+<text x="385.0" y="1338" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PictureFormat &lt;enum&gt;</text>
+<line x1="377.0" y1="1346.0" x2="596" y2="1346.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="385.0" y="1364.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+picture_format(bytes)</text>
+<text x="385.0" y="1380.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+avatar_path(scope)</text>
+<text x="385.0" y="1396.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+store_picture(target, bytes)</text>
+<text x="385.0" y="1412.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prepare(scope, jwt)</text>
+</g></svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1083" height="698" viewBox="0 0 1083 698" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.plugin.data</text>
+<g transform="translate(0,18)">
+<line x1="526.0" y1="383.7" x2="281.0" y2="472.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="268.7" y1="448.0" x2="813.7" y2="116.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="160.3" y1="448.0" x2="201.3" y2="148.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="615.0" y1="474.9" x2="302.0" y2="364.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="440.0" y="20" width="282" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="440.0" y="20" width="282" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="581.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="581.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginDataStore</text>
+<text x="448.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_VALUE_CHARS: int</text>
+<line x1="440.0" y1="88.0" x2="722" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="448.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginId(): String</text>
+<text x="448.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+get(String, String): Optional&lt;String&gt;</text>
+<text x="448.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+put(String, String, String)</text>
+<text x="448.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+delete(String, String): boolean</text>
+<text x="448.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+keys(String): List&lt;String&gt;</text>
+<text x="448.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+all(String): Map&lt;String, String&gt;</text>
+<text x="448.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteCollection(String): int</text>
+<rect x="762.0" y="20" width="261" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="762.0" y="20" width="261" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="892.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="892.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginDataStores</text>
+<line x1="762.0" y1="88.0" x2="1023" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="770.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+forPlugin(String): PluginDataStore</text>
+<rect x="321.0" y="448" width="254" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="321.0" y="448" width="254" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="448.0" y="462" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="448.0" y="480" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginSchema</text>
+<text x="329.0" y="508" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+PREFIX: String</text>
+<line x1="321.0" y1="516.0" x2="575" y2="516.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="329.0" y="534.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(String): String</text>
+<text x="329.0" y="550.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+migrationLocation(String): String</text>
+<rect x="20" y="258" width="282" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="258" width="282" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="161.0" y="272" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="161.0" y="290" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginBackupService</text>
+<text x="28" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~KEEP: int</text>
+<text x="28" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-dataSource: DataSource</text>
+<line x1="20" y1="342.0" x2="302" y2="342.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+backup(PluginDirectory, String): Path</text>
+<rect x="342.0" y="258" width="144" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="342.0" y="258" width="144" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="414.0" y="272" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Configuration&gt;&gt;</text>
+<text x="414.0" y="290" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDataConfig</text>
+<line x1="342.0" y1="326.0" x2="486" y2="326.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="526.0" y="258" width="296" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="526.0" y="258" width="296" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="674.0" y="272" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="674.0" y="290" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDataDeletionService</text>
+<text x="534.0" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-dataSource: DataSource</text>
+<text x="534.0" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-dataStores: PluginDataStoreService</text>
+<text x="534.0" y="350" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-transaction: TransactionTemplate</text>
+<text x="534.0" y="366" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-jdbc: JdbcTemplate</text>
+<line x1="526.0" y1="374.0" x2="822" y2="374.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="534.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteData(String): Map&lt;String, Object&gt;</text>
+<rect x="862.0" y="258" width="149" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="862.0" y="258" width="149" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="936.5" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDataEntity</text>
+<text x="870.0" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="870.0" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-collection: String</text>
+<text x="870.0" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-value: String</text>
+<line x1="862.0" y1="342.0" x2="1011" y2="342.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="20" y="20" width="380" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="210.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginDataRepository</text>
+<line x1="20" y1="88.0" x2="400" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByPluginIdAndCollectionAndKey(String, String...</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByPluginIdAndCollectionOrderByKeyAsc(String,...</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+countByPluginId(String): long</text>
+<rect x="20" y="448" width="261" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="448" width="261" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="150.5" y="462" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="150.5" y="480" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDataStoreService</text>
+<text x="28" y="508" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-repository: PluginDataRepository</text>
+<text x="28" y="524" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-writeLocks: Object[]</text>
+<line x1="20" y1="532.0" x2="281" y2="532.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="550.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+forPlugin(String): PluginDataStore</text>
+<text x="28" y="566.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+count(String): long</text>
+<text x="28" y="582.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteAll(String): int</text>
+<rect x="615.0" y="448" width="345" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="615.0" y="448" width="345" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="787.5" y="462" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="787.5" y="480" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginSchemaInitializer</text>
+<text x="623.0" y="508" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+BEAN_NAME: String</text>
+<text x="623.0" y="524" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-launch: ObjectProvider&lt;PluginBootstrap.Launch&gt;</text>
+<text x="623.0" y="540" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-backupService: PluginBackupService</text>
+<text x="623.0" y="556" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-warnings: List&lt;String&gt;</text>
+<line x1="615.0" y1="564.0" x2="960" y2="564.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="623.0" y="582.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+problems(): Map&lt;String, String&gt;</text>
+<text x="623.0" y="598.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+warnings(): List&lt;String&gt;</text>
+<text x="623.0" y="614.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+afterPropertiesSet()</text>
+</g></svg>

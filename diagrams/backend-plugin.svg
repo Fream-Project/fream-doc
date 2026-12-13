@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1321" height="2286" viewBox="0 0 1321 2286" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.plugin</text>
+<g transform="translate(0,18)">
+<line x1="543.4" y1="574.0" x2="549.1" y2="528.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="677.3" y1="574.0" x2="769.0" y2="500.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="680.0" y1="616.1" x2="958.0" y2="473.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="377.0" y1="673.2" x2="337.0" y2="667.7" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="720.0" y1="663.1" x2="680.0" y2="669.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="848.9" y1="718.0" x2="894.1" y2="860.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="188.7" y1="860.0" x2="181.9" y2="718.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="146.1" y1="1210.0" x2="401.1" y2="148.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="164.7" y1="1210.0" x2="443.9" y2="814.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="392.6" y1="1210.0" x2="150.6" y2="116.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="418.6" y1="1210.0" x2="677.4" y2="148.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="390.8" y1="1322.0" x2="254.6" y2="1860.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="776.6" y1="1338.0" x2="352.9" y2="1860.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="860.0" y1="1636.7" x2="400.0" y2="1919.3" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="209.0" y1="1702.0" x2="186.8" y2="496.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="544.5" y1="1702.0" x2="153.3" y2="290.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="851.8" y1="1702.0" x2="444.4" y2="290.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="839.3" y1="1702.0" x2="222.3" y2="496.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="207.3" y1="1860.0" x2="186.6" y2="496.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="228.6" y1="1860.0" x2="409.7" y2="148.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="282.6" y1="1860.0" x2="995.4" y2="132.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="391.0" y="352" width="338" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="391.0" y="352" width="338" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="560.0" y="366" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="560.0" y="384" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">AdminPage</text>
+<text x="399.0" y="412" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">key: String</text>
+<text x="399.0" y="428" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">title: String</text>
+<text x="399.0" y="444" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">path: String</text>
+<text x="399.0" y="460" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">permission: String</text>
+<text x="399.0" y="476" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">badge: String</text>
+<line x1="391.0" y1="484.0" x2="729" y2="484.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="399.0" y="502.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(String, String, String, String): AdminPage</text>
+<text x="399.0" y="518.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+withBadge(String): AdminPage</text>
+<rect x="20" y="20" width="240" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="240" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="140.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="140.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">CurrentUserAccess</text>
+<line x1="20" y1="88.0" x2="260" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+currentUserId(): Optional&lt;UUID&gt;</text>
+<rect x="300.0" y="20" width="233" height="128" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="300.0" y="20" width="233" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="416.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="416.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">FreamPlugin</text>
+<line x1="300.0" y1="88.0" x2="533" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="308.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+descriptor(): PluginDescriptor</text>
+<text x="308.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onEnable()</text>
+<text x="308.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onDisable()</text>
+<rect x="769.0" y="352" width="149" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="769.0" y="352" width="149" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="843.5" y="366" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="843.5" y="384" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">LimitDefinition</text>
+<text x="777.0" y="412" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">key: String</text>
+<text x="777.0" y="428" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="777.0" y="444" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">description: String</text>
+<text x="777.0" y="460" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">defaultValue: long</text>
+<text x="777.0" y="476" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">unit: String</text>
+<text x="777.0" y="492" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+UNLIMITED: long</text>
+<line x1="769.0" y1="500.0" x2="918" y2="500.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="573.0" y="20" width="240" height="128" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="573.0" y="20" width="240" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="693.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="693.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PermissionCheck</text>
+<line x1="573.0" y1="88.0" x2="813" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="581.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+has(UUID, String): boolean</text>
+<text x="581.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+limit(UUID, String): long</text>
+<text x="581.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+canSeeGame(UUID, UUID): boolean</text>
+<rect x="853.0" y="20" width="331" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="853.0" y="20" width="331" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="1018.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="1018.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PermissionContributor</text>
+<line x1="853.0" y1="88.0" x2="1184" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="861.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getPermissions(): List&lt;PermissionDefinition&gt;</text>
+<text x="861.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLimits(): List&lt;LimitDefinition&gt;</text>
+<rect x="958.0" y="352" width="191" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="958.0" y="352" width="191" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="1053.5" y="366" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="1053.5" y="384" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PermissionDefinition</text>
+<text x="966.0" y="412" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">key: String</text>
+<text x="966.0" y="428" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="966.0" y="444" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">description: String</text>
+<text x="966.0" y="460" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">grantedByDefault: boolean</text>
+<line x1="958.0" y1="468.0" x2="1149" y2="468.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="557.0" y="1210" width="136" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="557.0" y="1210" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="625.0" y="1224" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="625.0" y="1242" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginApi</text>
+<text x="565.0" y="1270" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+VERSION: String</text>
+<line x1="557.0" y1="1278.0" x2="693" y2="1278.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="20" y="574" width="317" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="574" width="317" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="178.5" y="588" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="178.5" y="606" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDependency</text>
+<text x="28" y="634" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">pluginId: String</text>
+<text x="28" y="650" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">versions: String</text>
+<text x="28" y="666" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">optional: boolean</text>
+<line x1="20" y1="674.0" x2="337" y2="674.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="692.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+required(String, String): PluginDependency</text>
+<text x="28" y="708.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+optional(String, String): PluginDependency</text>
+<rect x="377.0" y="574" width="303" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="377.0" y="574" width="303" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="528.5" y="588" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="528.5" y="606" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginDescriptor</text>
+<text x="385.0" y="634" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">id: String</text>
+<text x="385.0" y="650" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="385.0" y="666" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">version: String</text>
+<text x="385.0" y="682" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">author: String</text>
+<text x="385.0" y="698" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">description: String</text>
+<text x="385.0" y="714" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredApi: String</text>
+<text x="385.0" y="730" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredBackend: String</text>
+<text x="385.0" y="746" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredClient: String</text>
+<text x="385.0" y="762" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">dependencies: List&lt;PluginDependency&gt;</text>
+<text x="385.0" y="778" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 6 more</text>
+<line x1="377.0" y1="786.0" x2="680" y2="786.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="385.0" y="804.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+builder(String, String, String): Builder</text>
+<rect x="20" y="194" width="240" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="194" width="240" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="140.0" y="208" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="140.0" y="226" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginEvents</text>
+<text x="28" y="254" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_TYPE: int</text>
+<line x1="20" y1="262.0" x2="260" y2="262.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="280.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+publish(String, Map&lt;String, ?&gt;)</text>
+<rect x="720.0" y="574" width="212" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="720.0" y="574" width="212" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="826.0" y="588" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="826.0" y="606" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginInfo</text>
+<text x="728.0" y="634" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">descriptor: PluginDescriptor</text>
+<text x="728.0" y="650" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">state: PluginState</text>
+<text x="728.0" y="666" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">problems: List&lt;String&gt;</text>
+<line x1="720.0" y1="674.0" x2="932" y2="674.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="728.0" y="692.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+id(): String</text>
+<text x="728.0" y="708.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+enabled(): boolean</text>
+<rect x="20" y="860" width="352" height="304" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="860" width="352" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="196.0" y="874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="196.0" y="892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginManifest</text>
+<text x="28" y="920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">id: String</text>
+<text x="28" y="936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="28" y="952" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">version: String</text>
+<text x="28" y="968" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredApi: String</text>
+<text x="28" y="984" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredBackend: String</text>
+<text x="28" y="1000" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">requiredClient: String</text>
+<text x="28" y="1016" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">dependencies: List&lt;PluginDependency&gt;</text>
+<text x="28" y="1032" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">type: String</text>
+<text x="28" y="1048" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">clientRequired: boolean</text>
+<text x="28" y="1064" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 2 more</text>
+<line x1="20" y1="1072.0" x2="372" y2="1072.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="1090.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+clientOnly(): boolean</text>
+<text x="28" y="1106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+read(InputStream): PluginManifest</text>
+<text x="28" y="1122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+ofJarOf(Class&lt;?&gt;): PluginManifest</text>
+<text x="28" y="1138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+toDescriptorBuilder(): PluginDescriptor.Builder</text>
+<text x="28" y="1154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+toDescriptor(): PluginDescriptor</text>
+<rect x="300.0" y="194" width="261" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="300.0" y="194" width="261" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="430.5" y="208" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="430.5" y="226" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginMessenger</text>
+<text x="308.0" y="254" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_PAYLOAD_CHARS: int</text>
+<line x1="300.0" y1="262.0" x2="561" y2="262.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="308.0" y="280.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+send(String, UUID, String, String)</text>
+<rect x="412.0" y="860" width="380" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="412.0" y="860" width="380" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="602.0" y="874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="602.0" y="892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginNotification</text>
+<text x="420.0" y="920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">title: Map&lt;String, String&gt;</text>
+<text x="420.0" y="936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">text: Map&lt;String, String&gt;</text>
+<text x="420.0" y="952" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">link: String</text>
+<line x1="412.0" y1="960.0" x2="792" y2="960.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="420.0" y="978.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(Map&lt;String, String&gt;, Map&lt;String, String&gt;): Pl...</text>
+<text x="420.0" y="994.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+withLink(String): PluginNotification</text>
+<rect x="601.0" y="194" width="303" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="601.0" y="194" width="303" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="752.5" y="208" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="752.5" y="226" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginNotifier</text>
+<text x="609.0" y="254" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_TITLE_CHARS: int</text>
+<text x="609.0" y="270" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~MAX_PENDING_PER_USER: int</text>
+<line x1="601.0" y1="278.0" x2="904" y2="278.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="609.0" y="296.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+notify(String, UUID, PluginNotification)</text>
+<rect x="20" y="352" width="331" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="352" width="331" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="185.5" y="366" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="185.5" y="384" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">PluginRegistryInterface</text>
+<line x1="20" y1="420.0" x2="351" y2="420.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="438.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAll(): List&lt;PluginInfo&gt;</text>
+<text x="28" y="454.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+find(String): Optional&lt;PluginInfo&gt;</text>
+<text x="28" y="470.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isEnabled(String): boolean</text>
+<text x="28" y="486.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+allPermissions(): List&lt;PermissionDefinition&gt;</text>
+<rect x="440.0" y="1860" width="296" height="256" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="440.0" y="1860" width="296" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="588.0" y="1874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="588.0" y="1892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginSignature</text>
+<text x="448.0" y="1920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+FORMAT: String</text>
+<text x="448.0" y="1936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-ALGORITHM: String</text>
+<line x1="440.0" y1="1944.0" x2="736" y2="1944.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="448.0" y="1962.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+generateKeyPair(): KeyPair</text>
+<text x="448.0" y="1978.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+encode(PublicKey): String</text>
+<text x="448.0" y="1994.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+encode(PrivateKey): String</text>
+<text x="448.0" y="2010.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+decodePublicKey(String): PublicKey</text>
+<text x="448.0" y="2026.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+decodePrivateKey(String): PrivateKey</text>
+<text x="448.0" y="2042.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fingerprint(PublicKey): String</text>
+<text x="448.0" y="2058.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sha256Hex(byte[]): String</text>
+<text x="448.0" y="2074.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sha256Hex(Path): String</text>
+<text x="448.0" y="2090.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sign(Path, PrivateKey, PublicKey): Path</text>
+<text x="448.0" y="2106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 2 more</text>
+<rect x="832.0" y="860" width="170" height="144" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="832.0" y="860" width="170" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="917.0" y="874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;enum, API&gt;&gt;</text>
+<text x="917.0" y="892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginState</text>
+<text x="840.0" y="920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ENABLED</text>
+<text x="840.0" y="936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">DISABLED</text>
+<text x="840.0" y="952" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">WAITING_FOR_DEPENDENCY</text>
+<text x="840.0" y="968" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">REJECTED</text>
+<line x1="832.0" y1="976.0" x2="1002" y2="976.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="1042.0" y="860" width="160" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="1042.0" y="860" width="160" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="1122.0" y="874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;annotation, API&gt;&gt;</text>
+<text x="1122.0" y="892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">RequiresPermission</text>
+<line x1="1042.0" y1="928.0" x2="1202" y2="928.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="776.0" y="1860" width="219" height="272" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="776.0" y="1860" width="219" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="885.5" y="1874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="885.5" y="1892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SemVer</text>
+<text x="784.0" y="1920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-FORMAT: Pattern</text>
+<text x="784.0" y="1936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-minor: long</text>
+<text x="784.0" y="1952" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-preRelease: List&lt;String&gt;</text>
+<line x1="776.0" y1="1960.0" x2="995" y2="1960.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="784.0" y="1978.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(String): SemVer</text>
+<text x="784.0" y="1994.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(long, long, long): SemVer</text>
+<text x="784.0" y="2010.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+major(): long</text>
+<text x="784.0" y="2026.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+minor(): long</text>
+<text x="784.0" y="2042.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+patch(): long</text>
+<text x="784.0" y="2058.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isPreRelease(): boolean</text>
+<text x="784.0" y="2074.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+compareTo(SemVer): int</text>
+<text x="784.0" y="2090.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+equals(Object): boolean</text>
+<text x="784.0" y="2106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+hashCode(): int</text>
+<text x="784.0" y="2122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 1 more</text>
+<rect x="1035.0" y="1860" width="226" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="1035.0" y="1860" width="226" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="1148.0" y="1874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="1148.0" y="1892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VersionRange</text>
+<text x="1043.0" y="1920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-PART: Pattern</text>
+<text x="1043.0" y="1936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-comparisons: List&lt;Comparison&gt;</text>
+<line x1="1035.0" y1="1944.0" x2="1261" y2="1944.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="1043.0" y="1962.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+any(): VersionRange</text>
+<text x="1043.0" y="1978.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(String): VersionRange</text>
+<text x="1043.0" y="1994.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+matches(SemVer): boolean</text>
+<text x="1043.0" y="2010.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+matches(String): boolean</text>
+<text x="1043.0" y="2026.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isAny(): boolean</text>
+<text x="1043.0" y="2042.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+toString(): String</text>
+<rect x="20" y="1210" width="233" height="80" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1210" width="233" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="136.5" y="1226" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ClientOnlyPlugin</text>
+<text x="28" y="1254" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-descriptor: PluginDescriptor</text>
+<line x1="20" y1="1262.0" x2="253" y2="1262.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1280.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+descriptor(): PluginDescriptor</text>
+<rect x="293.0" y="1210" width="224" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="293.0" y="1210" width="224" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="405.0" y="1224" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="405.0" y="1242" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginAdminPagesController</text>
+<text x="301.0" y="1270" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-registry: PluginRegistry</text>
+<text x="301.0" y="1286" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissions: PermissionCheck</text>
+<line x1="293.0" y1="1294.0" x2="517" y2="1294.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="301.0" y="1312.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pages(): ResponseEntity&lt;?&gt;</text>
+<rect x="733.0" y="1210" width="191" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="733.0" y="1210" width="191" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="828.5" y="1224" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="828.5" y="1242" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginAssetController</text>
+<text x="741.0" y="1270" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~ADMIN_FOLDER: String</text>
+<text x="741.0" y="1286" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-MAX_FILE_BYTES: long</text>
+<text x="741.0" y="1302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-registry: PluginRegistry</text>
+<line x1="733.0" y1="1310.0" x2="924" y2="1310.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="964.0" y="1210" width="275" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="964.0" y="1210" width="275" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1101.5" y="1226" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginCaller</text>
+<text x="972.0" y="1254" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-WALKER: StackWalker</text>
+<line x1="964.0" y1="1262.0" x2="1239" y2="1262.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="972.0" y="1280.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(Set&lt;Class&lt;?&gt;&gt;): Optional&lt;String&gt;</text>
+<text x="972.0" y="1296.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginOf(Class&lt;?&gt;): Optional&lt;String&gt;</text>
+<rect x="20" y="1384" width="380" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1384" width="380" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="1400" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginChecks</text>
+<text x="28" y="1428" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+ID: Pattern</text>
+<text x="28" y="1444" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~ADMIN_PAGE_KEY: Pattern</text>
+<line x1="20" y1="1452.0" x2="400" y2="1452.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1470.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+packageOf(String): String</text>
+<text x="28" y="1486.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+endpointPrefix(String): String</text>
+<text x="28" y="1502.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+check(List&lt;Candidate&gt;, SemVer, Optional&lt;SemVer&gt;)...</text>
+<rect x="440.0" y="1384" width="380" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="1384" width="380" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="630.0" y="1400" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginCodeRules</text>
+<text x="448.0" y="1428" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-CORE_ROOT: String</text>
+<line x1="440.0" y1="1436.0" x2="820" y2="1436.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="1454.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+checkClassNames(List&lt;String&gt;, String): List&lt;String&gt;</text>
+<text x="448.0" y="1470.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+checkEntity(Class&lt;?&gt;, String): List&lt;String&gt;</text>
+<text x="448.0" y="1486.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+checkEntity(Class&lt;?&gt;, String, String): List&lt;String&gt;</text>
+<text x="448.0" y="1502.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+databaseName(String, boolean): String</text>
+<rect x="860.0" y="1384" width="380" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="860.0" y="1384" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1050.0" y="1398" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="1050.0" y="1416" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginController</text>
+<text x="868.0" y="1444" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-registry: PluginRegistry</text>
+<text x="868.0" y="1460" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-dataDeletion: PluginDataDeletionService</text>
+<text x="868.0" y="1476" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-repositories: PluginRepositoryService</text>
+<line x1="860.0" y1="1484.0" x2="1240" y2="1484.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="868.0" y="1502.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+staged(): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1518.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeStaged(String): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1534.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+repositoryOverview(): PluginRepositoryService.Ov...</text>
+<text x="868.0" y="1550.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+previewRepository(String): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1566.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+addRepository(.RequestBody RepositoryForm): Resp...</text>
+<text x="868.0" y="1582.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+confirmRepositoryKey(.RequestBody RepositoryForm...</text>
+<text x="868.0" y="1598.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeRepository(String): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1614.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setAutoUpdate(String, boolean): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1630.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteData(String): ResponseEntity&lt;?&gt;</text>
+<text x="868.0" y="1646.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 5 more</text>
+<rect x="20" y="1702" width="380" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1702" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="1716" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="210.0" y="1734" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginEndpointInterceptor</text>
+<text x="28" y="1762" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~PREFIX: String</text>
+<line x1="20" y1="1770.0" x2="400" y2="1770.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1788.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+preHandle(HttpServletRequest, HttpServletRespons...</text>
+<text x="28" y="1804.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginOfHandler(Object): Optional&lt;String&gt;</text>
+<rect x="440.0" y="1702" width="240" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="1702" width="240" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="560.0" y="1716" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="560.0" y="1734" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginEventsService</text>
+<text x="448.0" y="1762" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-TYPE: Pattern</text>
+<text x="448.0" y="1778" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-JSON: JsonMapper</text>
+<line x1="440.0" y1="1786.0" x2="680" y2="1786.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="1804.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+publish(String, Map&lt;String, ?&gt;)</text>
+<rect x="720.0" y="1702" width="296" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="720.0" y="1702" width="296" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="868.0" y="1716" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="868.0" y="1734" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginMessengerService</text>
+<text x="728.0" y="1762" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~TYPE: Pattern</text>
+<text x="728.0" y="1778" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-rawMessages: RawMessageServiceInterface</text>
+<line x1="720.0" y1="1786.0" x2="1016" y2="1786.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="728.0" y="1804.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+send(String, UUID, String, String)</text>
+<rect x="20" y="1860" width="380" height="352" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1860" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="1874" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="210.0" y="1892" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">PluginRegistry</text>
+<text x="28" y="1920" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~EXTENSION_POINTS: Set&lt;Class&lt;?&gt;&gt;</text>
+<text x="28" y="1936" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissionContributors: ObjectProvider&lt;Permissio...</text>
+<text x="28" y="1952" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-backendVersion: BackendVersion</text>
+<text x="28" y="1968" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-launch: ObjectProvider&lt;PluginBootstrap.Launch&gt;</text>
+<text x="28" y="1984" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-byId: Map&lt;String, FreamPlugin&gt;</text>
+<text x="28" y="2000" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-order: List&lt;String&gt;</text>
+<text x="28" y="2016" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-started: boolean</text>
+<text x="28" y="2032" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-clientOnly: List&lt;FreamPlugin&gt;</text>
+<line x1="20" y1="2040.0" x2="400" y2="2040.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="2058.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginLocation(String): Optional&lt;Path&gt;</text>
+<text x="28" y="2074.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isClientOnly(String): boolean</text>
+<text x="28" y="2090.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+clientManifest(String): Optional&lt;ClientManifest&gt;</text>
+<text x="28" y="2106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+enabledSettingKey(String): String</text>
+<text x="28" y="2122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getInitialSettings(): List&lt;SettingDefinition&gt;</text>
+<text x="28" y="2138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start()</text>
+<text x="28" y="2154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+stopAll()</text>
+<text x="28" y="2170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setEnabled(String, boolean): PluginInfo</text>
+<text x="28" y="2186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginClass(String): Optional&lt;Class&lt;?&gt;&gt;</text>
+<text x="28" y="2202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 6 more</text>
+</g></svg>

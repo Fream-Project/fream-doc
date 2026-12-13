@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="286" viewBox="0 0 636 286" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.api.dto</text>
+<g transform="translate(0,18)">
+<rect x="20" y="20" width="136" height="160" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="88.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="88.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">GameResultForm</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">id: long</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">coverID: String</text>
+<text x="28" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">releaseYear: int</text>
+<text x="28" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">confidence: int</text>
+<line x1="20" y1="152.0" x2="156" y2="152.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="196" y="20" width="142" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="196" y="20" width="142" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="267.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="267.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">GifResultForm</text>
+<text x="204" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">id: String</text>
+<text x="204" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">title: String</text>
+<text x="204" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">url: String</text>
+<text x="204" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">previewUrl: String</text>
+<text x="204" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">width: int</text>
+<text x="204" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">height: int</text>
+<line x1="196" y1="168.0" x2="338" y2="168.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="378.0" y="20" width="198" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="378.0" y="20" width="198" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="477.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="477.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">RuntimeReleaseForm</text>
+<text x="386.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">repository: String</text>
+<text x="386.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">versionTag: String</text>
+<text x="386.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">releaseName: String</text>
+<text x="386.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">downloadUrl: String</text>
+<text x="386.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">archiveFilename: String</text>
+<text x="386.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">sizeBytes: long</text>
+<text x="386.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">publishedAt: LocalDateTime</text>
+<line x1="378.0" y1="184.0" x2="576" y2="184.0" stroke="#7aa37a" stroke-width="1"/>
+</g></svg>

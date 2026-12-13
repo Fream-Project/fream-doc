@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1153" height="1096" viewBox="0 0 1153 1096" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.user.sso</text>
+<g transform="translate(0,18)">
+<line x1="546.2" y1="512.0" x2="267.6" y2="164.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="675.1" y1="512.0" x2="863.9" y2="164.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="574.4" y1="512.0" x2="494.4" y2="354.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="898.5" y1="512.0" x2="622.9" y2="180.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="210.0" y1="750.0" x2="210.0" y2="164.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="208.5" y1="750.0" x2="207.1" y2="624.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="460.6" y1="750.0" x2="225.4" y2="466.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="720.0" y1="783.7" x2="339.8" y2="624.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="906.0" y1="750.0" x2="903.3" y2="164.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="819.5" y1="750.0" x2="511.7" y2="354.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="354.7" y1="512.0" x2="692.0" y2="384.5" stroke="#4a6a8a" stroke-width="1.3" marker-end="url(#tri)"/>
+<rect x="440.0" y="20" width="233" height="160" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="440.0" y="20" width="233" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="556.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="556.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoAccountLink</text>
+<line x1="440.0" y1="88.0" x2="673" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="448.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="448.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProviderId(): UUID</text>
+<text x="448.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getInternalUserId(): UUID</text>
+<text x="448.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getExternalSubjectId(): String</text>
+<text x="448.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLinkedAt(): LocalDateTime</text>
+<rect x="20" y="226" width="212" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="226" width="212" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="126.0" y="240" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="126.0" y="258" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoProvider</text>
+<line x1="20" y1="294.0" x2="232" y2="294.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="312.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="28" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getName(): String</text>
+<text x="28" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setName(String)</text>
+<text x="28" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isEnabled(): boolean</text>
+<text x="28" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setEnabled(boolean)</text>
+<text x="28" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getBannerMediaId(): UUID</text>
+<text x="28" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setBannerMediaId(UUID)</text>
+<text x="28" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getOpenIdEndpoint(): String</text>
+<text x="28" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setOpenIdEndpoint(String)</text>
+<text x="28" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 28 more</text>
+<rect x="692.0" y="226" width="373" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="692.0" y="226" width="373" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="878.5" y="240" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="878.5" y="258" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoProviderServiceInterface</text>
+<line x1="692.0" y1="294.0" x2="1065" y2="294.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="700.0" y="312.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteProvider(UUID)</text>
+<text x="700.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;? extends SsoProvider&gt;</text>
+<text x="700.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAll(): List&lt;? extends SsoProvider&gt;</text>
+<text x="700.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAllEnabled(): List&lt;? extends SsoProvider&gt;</text>
+<text x="700.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProviderBanner(UUID, FileUpload, UUID): UUID</text>
+<text x="700.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeProviderBanner(UUID)</text>
+<rect x="20" y="20" width="380" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="210.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoAccountConverterInterface</text>
+<line x1="20" y1="88.0" x2="400" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+buildAuthorizationUrl(UUID, String, String): String</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+authenticateWithCode(UUID, String, String): User</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+convertAndSyncUser(SsoProvider, SsoExternalUserI...</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLinksForUser(UUID): List&lt;? extends SsoAccount...</text>
+<rect x="433.0" y="512" width="380" height="192" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="433.0" y="512" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="623.0" y="526" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="623.0" y="544" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SsoAccountConverterService</text>
+<text x="441.0" y="572" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-providerRepository: SsoProviderRepository</text>
+<text x="441.0" y="588" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-userService: UserServiceInterface</text>
+<text x="441.0" y="604" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-objectMapper: ObjectMapper</text>
+<text x="441.0" y="620" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-roleService: RoleService</text>
+<line x1="433.0" y1="628.0" x2="813" y2="628.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="441.0" y="646.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+buildAuthorizationUrl(UUID, String, String): String</text>
+<text x="441.0" y="662.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+authenticateWithCode(UUID, String, String): User</text>
+<text x="441.0" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+convertAndSyncUser(SsoProvider, SsoExternalUserI...</text>
+<text x="441.0" y="694.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLinksForUser(UUID): List&lt;? extends SsoAccount...</text>
+<rect x="853.0" y="512" width="184" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="853.0" y="512" width="184" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="945.0" y="528" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SsoAccountLinkEntity</text>
+<text x="861.0" y="556" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="861.0" y="572" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-internalUserId: UUID</text>
+<text x="861.0" y="588" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-linkedAt: LocalDateTime</text>
+<line x1="853.0" y1="596.0" x2="1037" y2="596.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="713.0" y="20" width="380" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="713.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="903.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="903.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoAccountLinkRepository</text>
+<line x1="713.0" y1="88.0" x2="1093" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="721.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByProviderIdAndExternalSubjectId(UUID, Strin...</text>
+<text x="721.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByInternalUserId(UUID): List&lt;SsoAccountLinkE...</text>
+<text x="721.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteByProviderId(UUID)</text>
+<text x="721.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteByInternalUserId(UUID)</text>
+<rect x="20" y="750" width="380" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="750" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="764" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="210.0" y="782" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SsoController</text>
+<text x="28" y="810" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-ssoProviderService: SsoProviderServiceInternal</text>
+<text x="28" y="826" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-mediaService: MediaServiceInterface</text>
+<text x="28" y="842" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-jwtUtils: JwtUtils</text>
+<text x="28" y="858" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-roleService: RoleService</text>
+<line x1="20" y1="866.0" x2="400" y2="866.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="884.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getPublicProviders(): ResponseEntity&lt;?&gt;</text>
+<text x="28" y="900.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+streamPublicBanner(UUID, HttpServletResponse)</text>
+<text x="28" y="916.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+handleCallback(UUID, String, String): ResponseEn...</text>
+<text x="28" y="932.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getAllProviders(): ResponseEntity&lt;?&gt;</text>
+<text x="28" y="948.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createProvider(SsoProviderForm, HttpServletReque...</text>
+<text x="28" y="964.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProvider(UUID, SsoProviderForm, HttpServle...</text>
+<text x="28" y="980.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteProvider(UUID): ResponseEntity&lt;?&gt;</text>
+<text x="28" y="996.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeBanner(UUID): ResponseEntity&lt;?&gt;</text>
+<text x="28" y="1012.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pollClientLogin(String): ResponseEntity&lt;?&gt;</text>
+<rect x="440.0" y="750" width="240" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="750" width="240" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="560.0" y="764" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Entity&gt;&gt;</text>
+<text x="560.0" y="782" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SsoProviderEntity</text>
+<text x="448.0" y="810" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="448.0" y="826" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-enabled: boolean</text>
+<text x="448.0" y="842" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-openIdEndpoint: String</text>
+<text x="448.0" y="858" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-clientSecret: String</text>
+<text x="448.0" y="874" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-allowNewUsers: boolean</text>
+<text x="448.0" y="890" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-requireMappedGroup: boolean</text>
+<text x="448.0" y="906" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-roleClaim: String</text>
+<text x="448.0" y="922" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-disableHttpsDiscovery: boolean</text>
+<text x="448.0" y="938" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-doNotValidateEndpoints: boolean</text>
+<text x="448.0" y="954" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 2 more</text>
+<line x1="440.0" y1="962.0" x2="680" y2="962.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="980.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isClientSecretSet(): boolean</text>
+<rect x="272.0" y="226" width="380" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="272.0" y="226" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="462.0" y="240" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="462.0" y="258" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoProviderRepository</text>
+<line x1="272.0" y1="294.0" x2="652" y2="294.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="280.0" y="312.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByEnabledTrue(): List&lt;SsoProviderEntity&gt;</text>
+<text x="280.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByNameIgnoreCase(String): Optional&lt;SsoProvid...</text>
+<text x="280.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsByNameIgnoreCase(String): boolean</text>
+<rect x="720.0" y="750" width="373" height="224" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="720.0" y="750" width="373" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="906.5" y="764" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="906.5" y="782" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SsoProviderService</text>
+<text x="728.0" y="810" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-providerRepository: SsoProviderRepository</text>
+<text x="728.0" y="826" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-mediaService: MediaServiceInterface</text>
+<line x1="720.0" y1="834.0" x2="1093" y2="834.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="728.0" y="852.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createProvider(SsoProviderForm): SsoProvider</text>
+<text x="728.0" y="868.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProvider(UUID, SsoProviderForm): SsoProvider</text>
+<text x="728.0" y="884.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteProvider(UUID)</text>
+<text x="728.0" y="900.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;? extends SsoProvider&gt;</text>
+<text x="728.0" y="916.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAll(): List&lt;? extends SsoProvider&gt;</text>
+<text x="728.0" y="932.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAllEnabled(): List&lt;? extends SsoProvider&gt;</text>
+<text x="728.0" y="948.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProviderBanner(UUID, FileUpload, UUID): UUID</text>
+<text x="728.0" y="964.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeProviderBanner(UUID)</text>
+<rect x="20" y="512" width="373" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="512" width="373" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="206.5" y="526" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="206.5" y="544" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">SsoProviderServiceInternal</text>
+<line x1="20" y1="580.0" x2="393" y2="580.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="598.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createProvider(SsoProviderForm): SsoProvider</text>
+<text x="28" y="614.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProvider(UUID, SsoProviderForm): SsoProvider</text>
+</g></svg>

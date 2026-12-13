@@ -1,0 +1,122 @@
+{
+  "_comment": [
+    "Runtime 0 = Azahar (azahar.AppImage)"
+  ],
+  "usesPrefix": true,
+  "environmentVariables": {
+    "XDG_CONFIG_HOME": "{PREFIX_PATH}/config",
+    "XDG_DATA_HOME": "{PREFIX_PATH}/data",
+    "XDG_CACHE_HOME": "{PREFIX_PATH}/cache"
+  },
+  "pathVariables": {},
+  "saveEntriesMode": "REPLACE",
+  "saveEntries": [
+    {
+      "name": "saves",
+      "path": "{PREFIX_PATH}/saves",
+      "kind": "DIRECTORY",
+      "binding": "GROUP",
+      "shareKey": "azahar",
+      "perDevice": false
+    },
+    {
+      "name": "extdata",
+      "path": "{PREFIX_PATH}/extdata",
+      "kind": "DIRECTORY",
+      "binding": "GROUP",
+      "shareKey": "azahar",
+      "perDevice": false
+    },
+    {
+      "name": "config",
+      "path": "{PREFIX_PATH}/config/azahar-emu/qt-config.ini",
+      "kind": "FILE",
+      "binding": "GLOBAL",
+      "shareKey": "azahar",
+      "perDevice": true
+    }
+  ],
+  "steps": [
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{DOWNLOADED_ENTITY_0}\" --appimage-extract",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}/data/azahar-emu/log",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-azahar-install.sh",
+      "workingDirectory": null,
+      "content": "#!/bin/sh\n# Fream: installs every CIA of the game (base game, updates, DLC) into the NAND/SD of this prefix\n# (written by the execution plan). $1 = Azahar AppRun, $2 = game folder, $3 = prefix.\n# Azahar refuses encrypted CIAs; such games need the AES keys of your own device (sysdata/aes_keys.txt).\napp=\"$1\"; dir=\"$2\"; log=\"$3/data/azahar-emu/log/azahar_log.txt\"\nfind \"$dir\" -type f -iname '*.cia' | sort | while IFS= read -r cia; do\n  echo \"[fream-azahar] installing $cia\"\n  \"$app\" -i \"$cia\" &\n  pid=$!\n  # Azahar -i keeps its window open after the install: wait for the result in its log\n  n=0\n  while kill -0 $pid 2>/dev/null && [ $n -lt 1800 ]; do\n    if grep -q -e \"Installed .*successfully\" -e \"aborted\" -e \"Blocked\" \"$log\" 2>/dev/null; then break; fi\n    sleep 1; n=$((n+1))\n  done\n  grep -h -e \"Installed .*successfully\" -e \"aborted\" -e \"Blocked\" \"$log\" 2>/dev/null | tail -1\n  kill $pid 2>/dev/null; wait $pid 2>/dev/null\n  rm -f \"$log\"\ndone\nexit 0\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-azahar-install.sh\" \"{RUNTIME_PATH_0}/squashfs-root/AppRun\" \"{GAME_DIR}\" \"{PREFIX_PATH}\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-azahar-start.sh",
+      "workingDirectory": null,
+      "content": "#!/bin/sh\n# Fream: starts the game with Azahar (written by the execution plan).\n# $1 = Azahar AppRun, $2 = game file, $3 = prefix, $4 = nickname, $5 = room address (empty outside a lobby).\n# A .3ds/.cci/.cxi/.3dsx starts directly, a CIA through the title it installed (the largest program of the installed\n# application titles). The save folder of the title (sdmc/.../title/<high>/<low>/data) becomes a link to\n# $3/saves, which Fream synchronises (the title folder itself also holds the game, too big to synchronise).\napp=\"$1\"; game=\"$2\"; p=\"$3\"; nick=\"$4\"; room=\"$5\"\n# the user folder of the emulated SD card, created by Azahar on its first start\nsd=\"\"\nfor d in \"$p/data/azahar-emu/sdmc\"/*/00000000000000000000000000000000/00000000000000000000000000000000; do [ -d \"$d\" ] && sd=\"$d\"; done\ncfg=\"$p/config/azahar-emu/qt-config.ini\"\nmkdir -p \"$(dirname \"$cfg\")\" \"$p/saves\"\nif [ ! -f \"$cfg\" ]; then\n  printf '[UI]\\nfirstStart=false\\nfirstStart\\\\default=false\\nconfirmClose=false\\nconfirmClose\\\\default=false\\nfullscreen=true\\nfullscreen\\\\default=false\\ncheck_for_update_on_start=false\\ncheck_for_update_on_start\\\\default=false\\n' > \"$cfg\"\nfi\n# Multiplayer > Direct Connect is filled with the room of the lobby host and the Fream name ([UI] Multiplayer\\*),\n# its shortcut becomes Ctrl+Shift+C (Azahar's default is the unusable \"Ctrl+Shift\"): Ctrl+Shift+C, Enter.\ngrep -q '^\\[UI\\]' \"$cfg\" || printf '[UI]\\n' >> \"$cfg\"\nFREAM_IP=\"$room\" FREAM_NICK=\"$nick\" awk '\n  /^\\[/ { sec = $0; print\n          if (sec == \"[UI]\") {\n            print \"Multiplayer\\\\ip=\" ENVIRON[\"FREAM_IP\"]; print \"Multiplayer\\\\ip\\\\default=false\"\n            print \"Multiplayer\\\\port=24872\"; print \"Multiplayer\\\\port\\\\default=false\"\n            print \"Multiplayer\\\\nickname=\" ENVIRON[\"FREAM_NICK\"]; print \"Multiplayer\\\\nickname\\\\default=false\"\n            print \"Shortcuts\\\\Main%20Window\\\\Multiplayer%20Direct%20Connect%20to%20Room\\\\KeySeq=Ctrl+Shift+C\"\n            print \"Shortcuts\\\\Main%20Window\\\\Multiplayer%20Direct%20Connect%20to%20Room\\\\KeySeq\\\\default=false\"\n          }\n          next }\n  sec == \"[Multiplayer]\" { next }\n  sec == \"[UI]\" && /^Multiplayer\\\\(ip|port|nickname)(\\\\default)?=/ { next }\n  sec == \"[UI]\" && /^Shortcuts\\\\Main%20Window\\\\Multiplayer%20Direct%20Connect%20to%20Room\\\\KeySeq(\\\\default)?=/ { next }\n  { print }' \"$cfg\" | grep -v '^\\[Multiplayer\\]$' > \"$cfg.tmp\" && mv \"$cfg.tmp\" \"$cfg\"\n# the user name of the emulated device (Direct Connect uses it as nickname; a room refuses two equal names)\nsys=\"$p/data/azahar-emu/nand/data/00000000000000000000000000000000/sysdata/00010017/00000000/config\"\nif [ -n \"$nick\" ] && [ -f \"$sys\" ] && command -v python3 >/dev/null; then\npython3 -I - \"$sys\" \"$nick\" <<'PY'\nimport struct, sys\npath, name = sys.argv[1], sys.argv[2][:10]\ndata = bytearray(open(path, \"rb\").read())\ncount = struct.unpack_from(\"<H\", data, 0)[0]\nfor i in range(count):\n    block, offset, size, flags = struct.unpack_from(\"<IIHH\", data, 4 + i * 12)\n    if block == 0x000A0000 and size >= 22:\n        data[offset:offset + size] = name.encode(\"utf-16-le\").ljust(size, b\"\\0\")\n        open(path, \"wb\").write(data)\n        print(\"[fream-azahar] user name:\", name)\nPY\nfi\ntid=\"\"\ncase \"$game\" in\n  *.cia|*.CIA)\n    boot=$(find \"$sd\" -path '*/title/00040000/*/content/*.app' -type f -printf '%s %p\\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)\n    if [ -z \"$boot\" ]; then echo \"[fream-azahar] the CIA is not installed (encrypted?), starting it directly\"; boot=\"$game\"\n    else tid=\"$(basename \"$(dirname \"$(dirname \"$boot\")\")\")\"; fi\n    high=00040000 ;;\n  *.3ds|*.3DS|*.cci|*.CCI) boot=\"$game\"; id=$(od -An -tx8 -j 264 -N8 \"$game\" 2>/dev/null | tr -d ' ') ;;\n  *.cxi|*.CXI) boot=\"$game\"; id=$(od -An -tx8 -j 280 -N8 \"$game\" 2>/dev/null | tr -d ' ') ;;\n  *) boot=\"$game\" ;;\nesac\nif [ -n \"$id\" ] && [ ${#id} -eq 16 ]; then high=$(echo \"$id\" | cut -c1-8); tid=$(echo \"$id\" | cut -c9-16); fi\nif [ -n \"$tid\" ] && [ -n \"$sd\" ]; then\n  data=\"$sd/title/$high/$tid/data\"\n  mkdir -p \"$(dirname \"$data\")\"\n  if [ -d \"$data\" ] && [ ! -L \"$data\" ]; then\n    # saves made before the link existed: into the synchronised folder unless it already has some\n    [ -z \"$(ls -A \"$p/saves\")\" ] && cp -a \"$data/.\" \"$p/saves/\"\n    rm -rf \"$data\"\n  fi\n  [ -L \"$data\" ] || ln -s \"$p/saves\" \"$data\"\n  echo \"[fream-azahar] saves of title $high/$tid in $p/saves\"\nfi\n# extra data of the games (extdata) becomes a link to $3/extdata, which Fream synchronises as well\nif [ -n \"$sd\" ]; then\n  mkdir -p \"$p/extdata\"\n  if [ -d \"$sd/extdata\" ] && [ ! -L \"$sd/extdata\" ]; then\n    [ -z \"$(ls -A \"$p/extdata\")\" ] && cp -a \"$sd/extdata/.\" \"$p/extdata/\"\n    rm -rf \"$sd/extdata\"\n  fi\n  [ -L \"$sd/extdata\" ] || ln -s \"$p/extdata\" \"$sd/extdata\"\nfi\nexec \"$app\" -f \"$boot\"\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/squashfs-root/AppRun\" -- --room --room-name \"{LOBBY_NAME_4_20_\"^a-zA-Z0-9 ._-\"}\" --room-description \"Fream lobby\" --port 24872 --max_members 16 --preferred-app \"Fream\" --preferred-app-id 0 --log-file \"{PREFIX_PATH}/azahar-room.log\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "LOBBY_HOST",
+      "background": true
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-azahar-start.sh\" \"{RUNTIME_PATH_0}/squashfs-root/AppRun\" \"{GAME_EXE}\" \"{PREFIX_PATH}\" \"{USERNAME_4_10_\"^a-zA-Z0-9._-\"}\" \"\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "NO_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-azahar-start.sh\" \"{RUNTIME_PATH_0}/squashfs-root/AppRun\" \"{GAME_EXE}\" \"{PREFIX_PATH}\" \"{USERNAME_4_10_\"^a-zA-Z0-9._-\"}\" \"{LOBBY_HOST_IP}\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "IN_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_UNINSTALL",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    }
+  ]
+}

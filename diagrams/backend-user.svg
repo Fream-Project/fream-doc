@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1293" height="1304" viewBox="0 0 1293 1304" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.user</text>
+<g transform="translate(0,18)">
+<line x1="354.2" y1="592.0" x2="194.3" y2="260.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="684.2" y1="592.0" x2="792.8" y2="148.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="645.6" y1="592.0" x2="475.6" y2="116.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="986.8" y1="592.0" x2="831.0" y2="148.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="853.0" y1="732.0" x2="246.0" y2="667.9" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="134.0" y1="958.0" x2="154.9" y2="546.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="362.3" y1="958.0" x2="181.6" y2="720.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="473.6" y1="958.0" x2="502.8" y2="466.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="246.0" y1="621.8" x2="713.0" y2="480.4" stroke="#4a6a8a" stroke-width="1.3" marker-end="url(#tri)"/>
+<rect x="20" y="20" width="233" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="233" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="136.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="136.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">OwningGame</text>
+<line x1="20" y1="88.0" x2="253" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getUserUUID(): UUID</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setUserUUID(UUID)</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getGameUUID(): UUID</text>
+<text x="28" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setGameUUID(UUID)</text>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getPlaytimeMinutes(): double</text>
+<text x="28" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setPlaytimeMinutes(double)</text>
+<text x="28" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getLastPlayed(): LocalDateTime</text>
+<text x="28" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setLastPlayed(LocalDateTime)</text>
+<text x="28" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 1 more</text>
+<rect x="664.0" y="20" width="289" height="128" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="664.0" y="20" width="289" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="808.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="808.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">OwningGameServiceInterface</text>
+<line x1="664.0" y1="88.0" x2="953" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="672.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUserUUID(UUID): List&lt;OwningGame&gt;</text>
+<text x="672.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;OwningGame&gt;</text>
+<text x="672.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+save(OwningGame)</text>
+<rect x="20" y="306" width="282" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="306" width="282" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="161.0" y="320" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="161.0" y="338" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">User</text>
+<line x1="20" y1="374.0" x2="302" y2="374.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="28" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getUsername(): String</text>
+<text x="28" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setUsername(String)</text>
+<text x="28" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getDescription(): String</text>
+<text x="28" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setDescription(String)</text>
+<text x="28" y="472.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getEncPassword(): String</text>
+<text x="28" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+setEncPassword(String)</text>
+<text x="28" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isSsoAccount(): boolean</text>
+<text x="28" y="520.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getIncomingFriendRequest(): Set&lt;UUID&gt;</text>
+<text x="28" y="536.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 11 more</text>
+<rect x="713.0" y="306" width="359" height="240" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="713.0" y="306" width="359" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="892.5" y="320" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="892.5" y="338" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">UserServiceInterface</text>
+<line x1="713.0" y1="374.0" x2="1072" y2="374.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="721.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAll(): List&lt;? extends User&gt;</text>
+<text x="721.0" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUsername(String): Optional&lt;? extends User&gt;</text>
+<text x="721.0" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;? extends User&gt;</text>
+<text x="721.0" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+searchIdsByUsername(String): List&lt;UUID&gt;</text>
+<text x="721.0" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsByUsername(String): boolean</text>
+<text x="721.0" y="472.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsById(UUID): boolean</text>
+<text x="721.0" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProfilePicture(UUID, String)</text>
+<text x="721.0" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+save(User)</text>
+<text x="721.0" y="520.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteUser(User)</text>
+<text x="721.0" y="536.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 2 more</text>
+<rect x="286.0" y="592" width="198" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="286.0" y="592" width="198" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="385.0" y="606" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Entity&gt;&gt;</text>
+<text x="385.0" y="624" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">OwningGameEntity</text>
+<text x="294.0" y="652" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="294.0" y="668" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-gameUUID: UUID</text>
+<text x="294.0" y="684" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-lastPlayed: LocalDateTime</text>
+<line x1="286.0" y1="692.0" x2="484" y2="692.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="293.0" y="20" width="331" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="293.0" y="20" width="331" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="458.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="458.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">OwningGameRepository</text>
+<line x1="293.0" y1="88.0" x2="624" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="301.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUserUUID(UUID): List&lt;OwningGameEntity&gt;</text>
+<rect x="524.0" y="592" width="289" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="524.0" y="592" width="289" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="668.5" y="606" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="668.5" y="624" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">OwningGameService</text>
+<text x="532.0" y="652" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-events: FreamEvents</text>
+<line x1="524.0" y1="660.0" x2="813" y2="660.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="532.0" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUserUUID(UUID): List&lt;OwningGame&gt;</text>
+<text x="532.0" y="694.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;OwningGame&gt;</text>
+<text x="532.0" y="710.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+save(OwningGame)</text>
+<rect x="853.0" y="592" width="380" height="320" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="853.0" y="592" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1043.0" y="606" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="1043.0" y="624" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">UserController</text>
+<text x="861.0" y="652" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-userService: UserServiceInternal</text>
+<text x="861.0" y="668" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-commentService: CommentServiceInterface</text>
+<text x="861.0" y="684" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-gameService: GameServiceInterface</text>
+<text x="861.0" y="700" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-profileMediaService: ProfileMediaServiceInterface</text>
+<text x="861.0" y="716" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-gamingTracker: GamingTrackerInterface</text>
+<text x="861.0" y="732" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissions: PermissionService</text>
+<line x1="853.0" y1="740.0" x2="1233" y2="740.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="861.0" y="758.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getName(UUID): ResponseEntity&lt;?&gt;</text>
+<text x="861.0" y="774.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getSummary(UUID): ResponseEntity&lt;?&gt;</text>
+<text x="861.0" y="790.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getCard(HttpServletRequest, UUID): ResponseEntit...</text>
+<text x="861.0" y="806.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProfileMediaLimits(HttpServletRequest): Respo...</text>
+<text x="861.0" y="822.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteProfileMedia(String, HttpServletRequest): ...</text>
+<text x="861.0" y="838.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+listUsers(): ResponseEntity&lt;?&gt;</text>
+<text x="861.0" y="854.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+addUser(UserAdminForm): ResponseEntity&lt;?&gt;</text>
+<text x="861.0" y="870.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getUserInformation(String): ResponseEntity&lt;?&gt;</text>
+<text x="861.0" y="886.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+editUser(UserAdminForm, UUID, HttpServletRequest...</text>
+<text x="861.0" y="902.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 3 more</text>
+<rect x="20" y="958" width="219" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="958" width="219" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="129.5" y="972" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Entity&gt;&gt;</text>
+<text x="129.5" y="990" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">UserEntity</text>
+<text x="28" y="1018" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="28" y="1034" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-description: String</text>
+<text x="28" y="1050" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-profilePictureId: String</text>
+<text x="28" y="1066" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-profileBackgroundId: String</text>
+<text x="28" y="1082" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-ssoAccount: boolean</text>
+<text x="28" y="1098" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-lastOnline: LocalDateTime</text>
+<line x1="20" y1="1106.0" x2="239" y2="1106.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1124.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getCommentableType(): String</text>
+<rect x="342.0" y="306" width="331" height="160" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="342.0" y="306" width="331" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="507.5" y="320" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="507.5" y="338" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">UserRepository</text>
+<line x1="342.0" y1="374.0" x2="673" y2="374.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="350.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUsername(String): Optional&lt;UserEntity&gt;</text>
+<text x="350.0" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findById(UUID): Optional&lt;UserEntity&gt;</text>
+<text x="350.0" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findAll(): List&lt;UserEntity&gt;</text>
+<text x="350.0" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsById(UUID): boolean</text>
+<text x="350.0" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsByUsername(String): boolean</text>
+<rect x="279.0" y="958" width="373" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="279.0" y="958" width="373" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="465.5" y="972" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="465.5" y="990" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">UserService</text>
+<text x="287.0" y="1018" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-events: FreamEvents</text>
+<text x="287.0" y="1034" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-passwordEncoder: PasswordEncoder</text>
+<text x="287.0" y="1050" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-ssoAccountLinkRepository: SsoAccountLinkRepository</text>
+<line x1="279.0" y1="1058.0" x2="652" y2="1058.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="287.0" y="1076.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+registerUser(UserForm)</text>
+<text x="287.0" y="1092.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteUser(User)</text>
+<text x="287.0" y="1108.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+save(User)</text>
+<text x="287.0" y="1124.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+searchIdsByUsername(String): List&lt;UUID&gt;</text>
+<text x="287.0" y="1140.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createUser(UserAdminForm)</text>
+<text x="287.0" y="1156.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+editUser(User, UserAdminForm)</text>
+<text x="287.0" y="1172.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProfilePicture(UUID, String)</text>
+<text x="287.0" y="1188.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+updateProfilePictureFile(UUID, FileUpload): String</text>
+<text x="287.0" y="1204.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeProfilePicture(UUID)</text>
+<text x="287.0" y="1220.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 6 more</text>
+<rect x="20" y="592" width="226" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="592" width="226" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="133.0" y="606" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="133.0" y="624" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">UserServiceInternal</text>
+<line x1="20" y1="660.0" x2="246" y2="660.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+registerUser(UserForm)</text>
+<text x="28" y="694.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createUser(UserAdminForm)</text>
+<text x="28" y="710.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+editUser(User, UserAdminForm)</text>
+</g></svg>

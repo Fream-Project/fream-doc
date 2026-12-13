@@ -1,0 +1,114 @@
+{
+  "_comment": [
+    "Runtime 0 = melonDS 1.1 (melonDS-1.1-appimage-x86_64.zip)"
+  ],
+  "usesPrefix": true,
+  "environmentVariables": {
+    "XDG_CONFIG_HOME": "{PREFIX_PATH}/config",
+    "XDG_DATA_HOME": "{PREFIX_PATH}/data",
+    "XDG_CACHE_HOME": "{PREFIX_PATH}/cache"
+  },
+  "pathVariables": {},
+  "saveEntriesMode": "REPLACE",
+  "saveEntries": [
+    {
+      "name": "saves",
+      "path": "{PREFIX_PATH}/saves",
+      "kind": "DIRECTORY",
+      "binding": "GROUP",
+      "shareKey": "melonds",
+      "perDevice": false
+    },
+    {
+      "name": "config",
+      "path": "{PREFIX_PATH}/config/melonDS/melonDS.toml",
+      "kind": "FILE",
+      "binding": "GLOBAL",
+      "shareKey": "melonds",
+      "perDevice": true
+    }
+  ],
+  "steps": [
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_0}",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh -c 'chmod +x melonDS-x86_64.AppImage && ./melonDS-x86_64.AppImage --appimage-extract >/dev/null'",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}/config",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}/data",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-melonds-setup.sh",
+      "workingDirectory": null,
+      "content": "#!/bin/sh\n# Fream: melonDS keeps saves in the prefix, not next to the game; the LAN player name is the Fream name\n# (written by the execution plan). $1 = prefix, $2 = game, $3 = game folder, $4 = player name.\np=\"$1\"; name=\"$4\"; c=\"$p/config/melonDS/melonDS.toml\"\nmkdir -p \"$p/config/melonDS\" \"$p/saves\"\nif [ ! -f \"$c\" ]; then\n  printf '[Instance0]\\nSaveFilePath = \"%s\"\\n' \"$p/saves\" > \"$c\"\nfi\nif [ -n \"$name\" ]; then\n  FREAM_V=\"$name\" awk '\n    BEGIN { line = \"PlayerName = \\\"\" ENVIRON[\"FREAM_V\"] \"\\\"\" }\n    /^\\[/ { if (in_s && !done) { print line; done = 1 } in_s = ($0 == \"[LAN]\") }\n    in_s && /^PlayerName *=/ { if (!done) print line; done = 1; next }\n    { print }\n    END { if (!done) { if (!in_s) print \"\\n[LAN]\"; print line } }' \"$c\" > \"$c.tmp\" && mv \"$c.tmp\" \"$c\"\nfi\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-melonds-setup.sh\" \"{PREFIX_PATH}\" \"{GAME_EXE}\" \"{GAME_DIR}\" \"{USERNAME_1_10_\"^a-zA-Z0-9 ._-\"}\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/squashfs-root/AppRun\" -f \"{GAME_EXE}\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "NO_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/squashfs-root/AppRun\" \"{GAME_EXE}\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "IN_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_UNINSTALL",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    }
+  ]
+}

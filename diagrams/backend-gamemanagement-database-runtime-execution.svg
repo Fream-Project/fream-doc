@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="286" viewBox="0 0 852 286" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.gamemanagement.database.runtime.execution</text>
+<g transform="translate(0,18)">
+<line x1="323.0" y1="112.3" x2="363.0" y2="113.4" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="547.0" y1="116.0" x2="587.0" y2="116.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="303" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="303" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="171.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="171.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ExecutionPlanForm</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">environmentVariables: Map&lt;String, String&gt;</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">steps: List&lt;ExecutionStepForm&gt;</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">usesPrefix: Boolean</text>
+<text x="28" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">pathVariables: Map&lt;String, String&gt;</text>
+<text x="28" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">saveEntries: List&lt;SaveEntry&gt;</text>
+<text x="28" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">saveEntriesMode: SaveEntriesMode</text>
+<line x1="20" y1="168.0" x2="323" y2="168.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="363.0" y="20" width="184" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="363.0" y="20" width="184" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="455.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="455.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ExecutionStepForm</text>
+<text x="371.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">phase: StepPhase</text>
+<text x="371.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">type: StepType</text>
+<text x="371.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">commandOrPath: String</text>
+<text x="371.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">workingDirectory: String</text>
+<text x="371.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">content: String</text>
+<text x="371.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">runOn: RunOn</text>
+<text x="371.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">background: Boolean</text>
+<line x1="363.0" y1="184.0" x2="547" y2="184.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="587.0" y="20" width="205" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="587.0" y="20" width="205" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="689.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;enum, API&gt;&gt;</text>
+<text x="689.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">StepPhase</text>
+<text x="595.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_RUNTIME_INSTALL</text>
+<text x="595.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_GAME_INSTALL</text>
+<text x="595.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_GAME_START</text>
+<text x="595.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_MULTIPLAYER_LOBBY_CHANGE</text>
+<text x="595.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_GAME_CLOSE</text>
+<text x="595.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_GAME_UNINSTALL</text>
+<text x="595.0" y="176" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">ON_RUNTIME_UNINSTALL</text>
+<line x1="587.0" y1="184.0" x2="792" y2="184.0" stroke="#7aa37a" stroke-width="1"/>
+</g></svg>

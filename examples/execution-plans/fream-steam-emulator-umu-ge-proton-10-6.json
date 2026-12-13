@@ -1,0 +1,121 @@
+{
+  "_comment": [
+    "Runtime 0 = GE-Proton10-6 (GE-Proton10-6.tar.gz)",
+    "Runtime 1 = umu-launcher (zipapp .tar)"
+  ],
+  "usesPrefix": true,
+  "environmentVariables": {
+    "WINEPREFIX": "{PREFIX_PATH}",
+    "PROTONPATH": "{RUNTIME_PATH_0}/GE-Proton10-6",
+    "GAMEID": "umu-0",
+    "STORE": "none",
+    "UMU_FOLDERS_PATH": "{RUNTIME_PATH_1}/data",
+    "FREAM_BRIDGE": "{FREAM_BRIDGE}"
+  },
+  "pathVariables": {
+    "DRIVE_C": "{PREFIX_PATH}/pfx/drive_c",
+    "USER_HOME": "{DRIVE_C}/users/steamuser",
+    "DOCUMENTS": "{USER_HOME}/Documents",
+    "SAVED_GAMES": "{USER_HOME}/Saved Games",
+    "APPDATA": "{USER_HOME}/AppData/Roaming",
+    "LOCALAPPDATA": "{USER_HOME}/AppData/Local",
+    "LOCALLOW": "{USER_HOME}/AppData/LocalLow"
+  },
+  "saveEntriesMode": "MERGE",
+  "saveEntries": [
+    {
+      "name": "steam-emu",
+      "path": "{APPDATA}/GSE Saves",
+      "kind": "DIRECTORY",
+      "binding": "GAME",
+      "shareKey": null,
+      "perDevice": false
+    }
+  ],
+  "steps": [
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_0}",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null
+    },
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_1}",
+      "workingDirectory": "{RUNTIME_PATH_1}",
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_1}/umu/umu-run\" cmd /c exit",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{APPDATA}/GSE Saves/settings/",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{APPDATA}/GSE Saves/settings/configs.user.ini",
+      "workingDirectory": null,
+      "content": "[user::general]\naccount_name={USERNAME}\naccount_steamid={USER_NUMID}\n"
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{APPDATA}/GSE Saves/settings/configs.main.ini",
+      "workingDirectory": null,
+      "content": "[main::general]\n# The player's Fream profile picture (account_avatar.png), sent to the other players' emulators\nenable_account_avatar=1\n"
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh -c 'if [ -s \"{USER_AVATAR}\" ]; then cp \"{USER_AVATAR}\" \"{APPDATA}/GSE Saves/settings/account_avatar.png\"; else rm -f \"{APPDATA}/GSE Saves/settings/account_avatar.png\"; fi'",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{APPDATA}/GSE Saves/settings/custom_broadcasts.txt",
+      "workingDirectory": null,
+      "content": "127.0.0.1\n{VIRTUAL_BROADCAST}\n{LOBBY_LIST_IP_\"\\n\"}"
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_1}/umu/umu-run\" \"{GAME_EXE}\" {LAUNCH_OPTIONS}",
+      "workingDirectory": "{EXE_DIR}",
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_CLOSE",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{APPDATA}/GSE Saves/settings/",
+      "workingDirectory": null,
+      "content": null
+    },
+    {
+      "phase": "ON_GAME_UNINSTALL",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null
+    }
+  ]
+}

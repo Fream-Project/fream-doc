@@ -1,0 +1,13 @@
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Keys and secrets
+.fream-keys
+*.key
+*.pub
+*.secret
+
+__pycache__/

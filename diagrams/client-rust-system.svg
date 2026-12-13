@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1317" height="826" viewBox="0 0 1317 826" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: rust/system</text>
+<g transform="translate(0,18)">
+<line x1="332.0" y1="266.7" x2="573.0" y2="127.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="570.3" y1="242.0" x2="630.7" y2="132.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="619.0" y1="365.0" x2="1101.0" y2="314.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="229.2" y1="560.0" x2="611.5" y2="132.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="282" height="144" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="282" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="161.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="161.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">client_dir.rs</text>
+<line x1="20" y1="88.0" x2="302" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+client_dir()</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+logs_dir(kind)</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+set_storage_root(base_path)</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd set_client_storage_root(base_path)</text>
+<rect x="342.0" y="20" width="191" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="342.0" y="20" width="191" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="437.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="437.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">device.rs</text>
+<text x="350.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">DeviceIdentity &lt;struct&gt;</text>
+<line x1="342.0" y1="88.0" x2="533" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="350.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+init(config_dir)</text>
+<text x="350.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+hostname()</text>
+<text x="350.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+identity()</text>
+<text x="350.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+set_name(name)</text>
+<text x="350.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd get_device_identity()</text>
+<text x="350.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd set_device_name(name)</text>
+<rect x="573.0" y="20" width="177" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="573.0" y="20" width="177" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="661.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="661.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">host_env.rs</text>
+<line x1="573.0" y1="88.0" x2="750" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="581.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+command(program)</text>
+<text x="581.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+async_command(program)</text>
+<rect x="790.0" y="20" width="156" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="790.0" y="20" width="156" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="868.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="868.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">idle_inhibit.rs</text>
+<text x="798.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">IdleInhibit &lt;struct&gt;</text>
+<line x1="790.0" y1="88.0" x2="946" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="798.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+inhibit(reason)</text>
+<rect x="986.0" y="20" width="212" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="986.0" y="20" width="212" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1092.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="1092.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">keyboard.rs</text>
+<text x="994.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">KeyboardLayout &lt;struct&gt;</text>
+<line x1="986.0" y1="88.0" x2="1198" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="994.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+gamescope_env()</text>
+<text x="994.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_symbols_name(name)</text>
+<text x="994.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+keymap_symbols_name(keymap)</text>
+<text x="994.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_rules_names(value)</text>
+<text x="994.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+host_keyboard_layout()</text>
+<text x="994.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+wayland_keymap()</text>
+<rect x="20" y="242" width="136" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="242" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="88.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="88.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">mod.rs</text>
+<line x1="20" y1="310.0" x2="156" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="196" y="242" width="136" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="196" y="242" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="264.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="264.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">open.rs</text>
+<line x1="196" y1="310.0" x2="332" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="204" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+file_uri(path)</text>
+<text x="204" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+open_folder(dir)</text>
+<text x="204" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+open_url(url)</text>
+<rect x="372" y="242" width="247" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="372" y="242" width="247" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="495.5" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="495.5" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">perf.rs</text>
+<text x="380" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PerfSnapshot &lt;struct&gt;</text>
+<text x="380" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">NvidiaValues &lt;struct&gt;</text>
+<text x="380" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PerfSampler &lt;struct&gt;</text>
+<text x="380" y="350" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PerfState &lt;struct&gt;</text>
+<line x1="372" y1="358.0" x2="619" y2="358.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="380" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_cpu_line(line)</text>
+<text x="380" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+usage_between(prev, u64)</text>
+<text x="380" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_meminfo(text)</text>
+<text x="380" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_frame_msg(body)</text>
+<text x="380" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+busiest_pid(frames, u64)</text>
+<text x="380" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse_nvidia_smi(line)</text>
+<text x="380" y="472.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+frame_stats(last_second, window)</text>
+<text x="380" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+sample()</text>
+<text x="380" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd overlay_perf_snapshot(state)</text>
+<rect x="659.0" y="242" width="226" height="160" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="659.0" y="242" width="226" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="772.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="772.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">screen.rs</text>
+<text x="667.0" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">WaylandOutput &lt;struct&gt;</text>
+<text x="667.0" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GdkScreen &lt;struct&gt;</text>
+<line x1="659.0" y1="326.0" x2="885" y2="326.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="667.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pixel_size()</text>
+<text x="667.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+match_output(outputs, screen)</text>
+<text x="667.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+game_screen_size(app)</text>
+<text x="667.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+wayland_outputs()</text>
+<rect x="925.0" y="242" width="136" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="925.0" y="242" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="993.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="993.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ui_log.rs</text>
+<line x1="925.0" y1="310.0" x2="1061" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="933.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd ui_log(line)</text>
+<rect x="1101.0" y="242" width="156" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="1101.0" y="242" width="156" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1179.0" y="256" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="1179.0" y="274" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">vkfps.rs</text>
+<line x1="1101.0" y1="310.0" x2="1257" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="1109.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+install()</text>
+<text x="1109.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+game_env(dir)</text>
+<text x="1109.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+manifest(lib, arch)</text>
+<rect x="20" y="560" width="247" height="192" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="560" width="247" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="143.5" y="574" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="143.5" y="592" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">wifi_tuning.rs</text>
+<text x="28" y="620" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Iface &lt;struct&gt;</text>
+<text x="28" y="636" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">WifiStatus &lt;struct&gt;</text>
+<text x="28" y="652" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">WifiLowLatencyGuard &lt;struct&gt;</text>
+<line x1="20" y1="660.0" x2="267" y2="660.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+interface(dev)</text>
+<text x="28" y="694.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd get_remote_play_wifi_status()</text>
+<text x="28" y="710.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd allow_wifi_tuning()</text>
+<text x="28" y="726.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+engage()</text>
+<text x="28" y="742.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+restore_pending_wifi_tuning()</text>
+</g></svg>

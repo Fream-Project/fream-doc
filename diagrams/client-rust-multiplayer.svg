@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1244" height="748" viewBox="0 0 1244 748" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: rust/multiplayer</text>
+<g transform="translate(0,18)">
+<line x1="344.0" y1="293.9" x2="490.0" y2="396.5" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="384.0" y1="167.6" x2="344.0" y2="170.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="471.8" y1="292.0" x2="401.2" y2="386.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="612.5" y1="292.0" x2="639.2" y2="386.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="490.0" y1="396.5" x2="344.0" y2="293.9" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="639.2" y1="386.0" x2="612.5" y2="292.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="490.0" y1="508.7" x2="450.0" y2="504.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="324" height="320" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="324" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="182.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="182.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">call.rs</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">VoiceConfig &lt;struct&gt;</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PeerLocalVoiceSetting &lt;struct&gt;</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">AudioDeviceOption &lt;struct&gt;</text>
+<text x="28" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">AudioDevices &lt;struct&gt;</text>
+<text x="28" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">CallTransport &lt;struct&gt;</text>
+<text x="28" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">CallManager &lt;struct&gt;</text>
+<line x1="20" y1="168.0" x2="344" y2="168.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+base64_encode(input)</text>
+<text x="28" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+build_voice_state_packet(user_id, cfg)</text>
+<text x="28" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new()</text>
+<text x="28" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+stream_manager()</text>
+<text x="28" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+audio_jitter_buffers()</text>
+<text x="28" y="266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+retain_stream_jitter_buffers(watching_peer)</text>
+<text x="28" y="282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+is_call_packet(data)</text>
+<text x="28" y="298.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+attach_session(app, transport)</text>
+<text x="28" y="314.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+detach_session()</text>
+<text x="28" y="330.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 14 more</text>
+<rect x="384.0" y="20" width="380" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="384.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="574.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="574.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">connection.rs</text>
+<text x="392.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">SignalingMessage &lt;struct&gt;</text>
+<text x="392.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PeerInfo &lt;struct&gt;</text>
+<text x="392.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PingResultEvent &lt;struct&gt;</text>
+<line x1="384.0" y1="120.0" x2="764" y2="120.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="392.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(user_id, virtual_ip, virtual_mac, mac_bytes,...</text>
+<text x="392.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+reset_link()</text>
+<text x="392.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+now_millis()</text>
+<text x="392.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+now_micros()</text>
+<text x="392.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+base64_encode(input)</text>
+<text x="392.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+base64_decode(input)</text>
+<text x="392.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+build_relay_message(sender_id, target_id, networ...</text>
+<text x="392.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+detect_all_local_ipv4s(p2p_config)</text>
+<text x="392.0" y="266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+discover_stun_endpoint(udp_socket, stun_servers)</text>
+<text x="392.0" y="282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 5 more</text>
+<rect x="804.0" y="20" width="380" height="224" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="804.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="994.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="994.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">game_bridge.rs</text>
+<text x="812.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GameEvent &lt;struct&gt;</text>
+<text x="812.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GameBridgeState &lt;struct&gt;</text>
+<text x="812.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GameBridge &lt;struct&gt;</text>
+<line x1="804.0" y1="120.0" x2="1184" y2="120.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="812.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start(on_event)</text>
+<text x="812.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+address(game_id)</text>
+<text x="812.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+state(game_id)</text>
+<text x="812.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+send_or_queue(game_id, command)</text>
+<text x="812.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+start(app)</text>
+<text x="812.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd game_bridge_join(game_id, join_token, from, b...</text>
+<text x="812.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd game_bridge_state(game_id, bridge)</text>
+<rect x="20" y="386" width="136" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="386" width="136" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="88.0" y="400" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="88.0" y="418" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">mod.rs</text>
+<line x1="20" y1="454.0" x2="156" y2="454.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="196" y="386" width="254" height="208" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="196" y="386" width="254" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="323.0" y="400" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="323.0" y="418" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">net_config.rs</text>
+<text x="204" y="446" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">Ipv4Net &lt;struct&gt;</text>
+<text x="204" y="462" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">P2pNetConfig &lt;struct&gt;</text>
+<line x1="196" y1="470.0" x2="450" y2="470.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="204" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(cidr)</text>
+<text x="204" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+from_base_and_mask(base, netmask)</text>
+<text x="204" y="520.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+prefix()</text>
+<text x="204" y="536.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+contains(ip)</text>
+<text x="204" y="552.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+broadcast()</text>
+<text x="204" y="568.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+allows(ip)</text>
+<text x="204" y="584.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+fetch_p2p_config(server_url, jwt)</text>
+<rect x="490.0" y="386" width="380" height="288" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="490.0" y="386" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="680.0" y="400" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;rust&gt;&gt;</text>
+<text x="680.0" y="418" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">virtual_lan.rs</text>
+<text x="498.0" y="446" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">MultiplayerStatus &lt;struct&gt;</text>
+<text x="498.0" y="462" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">PeerMemberInput &lt;struct&gt;</text>
+<text x="498.0" y="478" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">LobbyContext &lt;struct&gt;</text>
+<text x="498.0" y="494" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">MultiplayerManager &lt;struct&gt;</text>
+<line x1="490.0" y1="502.0" x2="870" y2="502.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="498.0" y="520.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+new(call_manager)</text>
+<text x="498.0" y="536.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+get_active_lobby_context()</text>
+<text x="498.0" y="552.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+active_lan_subnet()</text>
+<text x="498.0" y="568.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+tap_interface_exists()</text>
+<text x="498.0" y="584.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+ensure_tap_interface_internal()</text>
+<text x="498.0" y="600.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd ensure_multiplayer_tap()</text>
+<text x="498.0" y="616.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd get_multiplayer_status(state)</text>
+<text x="498.0" y="632.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd ping_multiplayer_peer(app, target_user_id, st...</text>
+<text x="498.0" y="648.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">cmd update_multiplayer_peers(app, members, user_i...</text>
+<text x="498.0" y="664.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 6 more</text>
+</g></svg>

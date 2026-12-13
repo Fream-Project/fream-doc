@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1273" height="524" viewBox="0 0 1273 524" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.api</text>
+<g transform="translate(0,18)">
+<line x1="246.0" y1="305.3" x2="818.0" y2="139.7" stroke="#4a6a8a" stroke-width="1.3" marker-end="url(#tri)"/>
+<line x1="377.6" y1="274.0" x2="326.2" y2="228.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="523.6" y1="274.0" x2="557.1" y2="212.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="1077.0" y="20" width="136" height="96" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="1077.0" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="1145.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="1145.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">APIException</text>
+<line x1="1077.0" y1="88.0" x2="1213" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="20" y="274" width="226" height="128" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="274" width="226" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="133.0" y="288" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;API&gt;&gt;</text>
+<text x="133.0" y="306" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ApiDomain</text>
+<text x="28" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-REGISTRY: Registry&lt;ApiDomain&gt;</text>
+<text x="28" y="350" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+GIF: ApiDomain</text>
+<line x1="20" y1="358.0" x2="246" y2="358.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+of(String): ApiDomain</text>
+<text x="28" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+values(): List&lt;ApiDomain&gt;</text>
+<rect x="20" y="20" width="380" height="208" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="380" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="210.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="210.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">ApiProviderRegistryInterface</text>
+<line x1="20" y1="88.0" x2="400" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProvider(String, Class&lt;T&gt;): Optional&lt;T&gt;</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProvider(String): Optional&lt;AbstractGameApiPro...</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProviders(): List&lt;AbstractGameApiProvider&gt;</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getActiveGifProviders(): List&lt;AbstractGifApiProv...</text>
+<text x="28" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getActiveGameProvider(): AbstractGameApiProvider</text>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+buildMediaUrl(String, String, MediaCategory): St...</text>
+<text x="28" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+reinitializeAll()</text>
+<text x="28" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getMainGameApiProvider(): Optional&lt;AbstractGameA...</text>
+<rect x="440.0" y="20" width="338" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="440.0" y="20" width="338" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="609.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="609.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">ExternalApiProvider</text>
+<line x1="440.0" y1="88.0" x2="778" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="448.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProviderName(): String</text>
+<text x="448.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getDomain(): ApiDomain</text>
+<text x="448.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+initialize()</text>
+<text x="448.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isInitialized(): boolean</text>
+<text x="448.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isEnabled(): boolean</text>
+<text x="448.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getEnabledSettingKey(): String</text>
+<text x="448.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getInitialSettings(): List&lt;SettingDefinition&gt;</text>
+<rect x="818.0" y="20" width="219" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="818.0" y="20" width="219" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="927.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;abstract, API&gt;&gt;</text>
+<text x="927.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">OpenValue</text>
+<text x="826.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+CORE: Pattern</text>
+<text x="826.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-name: String</text>
+<line x1="818.0" y1="104.0" x2="1037" y2="104.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="826.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+name(): String</text>
+<text x="826.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isCore(): boolean</text>
+<text x="826.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginId(): Optional&lt;String&gt;</text>
+<text x="826.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+toString(): String</text>
+<text x="826.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+compareTo(OpenValue): int</text>
+<rect x="286.0" y="274" width="380" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="286.0" y="274" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="476.0" y="288" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="476.0" y="306" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">ApiProviderRegistry</text>
+<text x="294.0" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-providers: Map&lt;String, ExternalApiProvider&gt;</text>
+<line x1="286.0" y1="342.0" x2="666" y2="342.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="294.0" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProvider(String, Class&lt;T&gt;): Optional&lt;T&gt;</text>
+<text x="294.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProvider(String): Optional&lt;AbstractGameApiPro...</text>
+<text x="294.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getProviders(): List&lt;AbstractGameApiProvider&gt;</text>
+<text x="294.0" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getActiveGifProviders(): List&lt;AbstractGifApiProv...</text>
+<text x="294.0" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getActiveGameProvider(): AbstractGameApiProvider</text>
+<text x="294.0" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+buildMediaUrl(String, String, MediaCategory): St...</text>
+<rect x="706.0" y="274" width="380" height="80" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="706.0" y="274" width="380" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="896.0" y="290" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">HttpJson</text>
+<text x="714.0" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">~REQUEST_TIMEOUT: Duration</text>
+<line x1="706.0" y1="326.0" x2="1086" y2="326.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="714.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+get(String, String, ObjectMapper, HttpClient): J...</text>
+</g></svg>

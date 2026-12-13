@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1006" height="270" viewBox="0 0 1006 270" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.features.multiplayer.dto</text>
+<g transform="translate(0,18)">
+<rect x="20" y="20" width="198" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="198" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="119.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="119.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">CreateNetworkForm</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">invitedUserIds: List&lt;UUID&gt;</text>
+<line x1="20" y1="104.0" x2="218" y2="104.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="258.0" y="20" width="233" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="258.0" y="20" width="233" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="374.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="374.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">MultiplayerConfigDto</text>
+<text x="266.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">lobbySubnet: String</text>
+<text x="266.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">p2pIgnoredSubnets: List&lt;String&gt;</text>
+<text x="266.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">stunServers: List&lt;String&gt;</text>
+<line x1="258.0" y1="120.0" x2="491" y2="120.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="531.0" y="20" width="184" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="531.0" y="20" width="184" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="623.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="623.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">NetworkDto</text>
+<text x="539.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">id: UUID</text>
+<text x="539.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="539.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">hostId: UUID</text>
+<text x="539.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">baseIp: String</text>
+<text x="539.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">subnetMask: String</text>
+<text x="539.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">createdAt: LocalDateTime</text>
+<line x1="531.0" y1="168.0" x2="715" y2="168.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="755.0" y="20" width="191" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="755.0" y="20" width="191" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="850.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="850.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">NetworkMemberDto</text>
+<text x="763.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">memberId: UUID</text>
+<text x="763.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">userId: UUID</text>
+<text x="763.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">virtualIpAddress: String</text>
+<text x="763.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">virtualMacAddress: String</text>
+<text x="763.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">joinedAt: LocalDateTime</text>
+<text x="763.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">permissions: List&lt;String&gt;</text>
+<line x1="755.0" y1="168.0" x2="946" y2="168.0" stroke="#8aa4c1" stroke-width="1"/>
+</g></svg>

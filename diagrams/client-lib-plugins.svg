@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1209" height="334" viewBox="0 0 1209 334" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Client: lib/plugins</text>
+<g transform="translate(0,18)">
+<line x1="309.0" y1="135.8" x2="349.0" y2="136.9" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="309.0" y1="127.9" x2="622.0" y2="119.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="622.0" y1="126.1" x2="582.0" y2="129.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="888.0" y1="138.8" x2="309.0" y2="133.4" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="888.0" y1="140.0" x2="582.0" y2="140.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="888.0" y1="129.0" x2="848.0" y2="125.6" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="289" height="224" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="289" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="164.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="164.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">bridge.ts</text>
+<line x1="20" y1="88.0" x2="309" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+registerFrame(win, info)</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+registerUiListener(pluginId, fn)</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+emitToPlugin(pluginId, name, data)</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deliverPluginMessage(rawType, payload)</text>
+<text x="28" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+networkAllowed(network, url)</text>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginHttp(network, url, options)</text>
+<text x="28" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+THEME_DEFAULTS</text>
+<text x="28" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+FrameInfo &lt;interface&gt;</text>
+<text x="28" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+PluginHttpResult &lt;interface&gt;</text>
+<rect x="349.0" y="20" width="233" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="349.0" y="20" width="233" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="465.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="465.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">clientPlugins.ts</text>
+<line x1="349.0" y1="88.0" x2="582" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="357.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginFileUrl(base, file)</text>
+<text x="357.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pluginTitle(p, lang)</text>
+<text x="357.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+versionMatches(range, version)</text>
+<text x="357.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+loadClientPlugins(options)</text>
+<text x="357.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+answerConsent(p, accepted)</text>
+<text x="357.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+postponeConsent(p)</text>
+<text x="357.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+clearClientPlugins()</text>
+<text x="357.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+activePlugin(id)</text>
+<text x="357.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+activePlugins</text>
+<text x="357.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 10 more</text>
+<rect x="622.0" y="20" width="226" height="192" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="622.0" y="20" width="226" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="735.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="735.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">nativePlugins.ts</text>
+<line x1="622.0" y1="88.0" x2="848" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="630.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativePlatform()</text>
+<text x="630.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeProgram(p)</text>
+<text x="630.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeStart(p)</text>
+<text x="630.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeSend(pluginId, message)</text>
+<text x="630.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeStop(pluginId)</text>
+<text x="630.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeOn(pluginId, fn)</text>
+<text x="630.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+nativeOnExit(pluginId, fn)</text>
+<rect x="888.0" y="20" width="261" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="888.0" y="20" width="261" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1018.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;module&gt;&gt;</text>
+<text x="1018.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">uiPlugins.ts</text>
+<line x1="888.0" y1="88.0" x2="1149" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="896.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+runsScript(level)</text>
+<text x="896.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+clearSkipped(pluginId)</text>
+<text x="896.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isSkipped(p)</text>
+<text x="896.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+applyNotificationInterceptors(n)</text>
+<text x="896.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+syncUiPlugins(plugins, windowKind)</text>
+<text x="896.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+UI_AREAS</text>
+<text x="896.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+pageOverrides</text>
+<text x="896.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+areaMounts</text>
+<text x="896.0" y="234.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+uiNavEntries</text>
+<text x="896.0" y="250.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 4 more</text>
+</g></svg>

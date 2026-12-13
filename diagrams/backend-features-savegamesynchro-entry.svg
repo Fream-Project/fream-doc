@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="428" viewBox="0 0 1030 428" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.features.savegamesynchro.entry</text>
+<g transform="translate(0,18)">
+<line x1="372.0" y1="102.8" x2="156.0" y2="88.5" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="528.0" y1="94.6" x2="568.0" y2="87.7" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="136" height="128" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="88.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;enum, API&gt;&gt;</text>
+<text x="88.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveBinding</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GAME</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GROUP</text>
+<text x="28" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">GLOBAL</text>
+<line x1="20" y1="120.0" x2="156" y2="120.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="196" y="20" width="136" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="196" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="264.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;enum, API&gt;&gt;</text>
+<text x="264.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveEntriesMode</text>
+<text x="204" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">MERGE</text>
+<text x="204" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">REPLACE</text>
+<line x1="196" y1="104.0" x2="332" y2="104.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="372.0" y="20" width="156" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="372.0" y="20" width="156" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="450.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record, API&gt;&gt;</text>
+<text x="450.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveEntry</text>
+<text x="380.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">name: String</text>
+<text x="380.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">path: String</text>
+<text x="380.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">kind: SaveEntryKind</text>
+<text x="380.0" y="128" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">binding: SaveBinding</text>
+<text x="380.0" y="144" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">shareKey: String</text>
+<text x="380.0" y="160" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">perDevice: Boolean</text>
+<line x1="372.0" y1="168.0" x2="528" y2="168.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="568.0" y="20" width="136" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="568.0" y="20" width="136" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="636.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;enum, API&gt;&gt;</text>
+<text x="636.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveEntryKind</text>
+<text x="576.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">DIRECTORY</text>
+<text x="576.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">FILE</text>
+<line x1="568.0" y1="104.0" x2="704" y2="104.0" stroke="#7aa37a" stroke-width="1"/>
+<rect x="744.0" y="20" width="226" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="744.0" y="20" width="226" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="857.0" y="36" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveConfigException</text>
+<text x="752.0" y="64" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-code: Code</text>
+<text x="752.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-detail: String</text>
+<line x1="744.0" y1="88.0" x2="970" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="752.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+toBody(): Map&lt;String, Object&gt;</text>
+<rect x="20" y="242" width="380" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="242" width="380" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="258" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SaveConfigValidator</text>
+<text x="28" y="286" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-KEY: Pattern</text>
+<line x1="20" y1="294.0" x2="400" y2="294.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="312.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+validatePathVariables(Map&lt;String, String&gt;)</text>
+<text x="28" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+validateEntries(List&lt;SaveEntry&gt;, Set&lt;String&gt;, bo...</text>
+<rect x="440.0" y="242" width="240" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="242" width="240" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="560.0" y="258" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SavePlaceholders</text>
+<text x="448.0" y="286" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+SAVE_PATH_BUILTINS: Set&lt;String&gt;</text>
+<text x="448.0" y="302" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-BUILTIN_FAMILIES: List&lt;String&gt;</text>
+<line x1="440.0" y1="310.0" x2="680" y2="310.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="328.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isBuiltin(String): boolean</text>
+<text x="448.0" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+find(String): List&lt;Found&gt;</text>
+</g></svg>

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1247" height="1796" viewBox="0 0 1247 1796" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.features.multiplayer</text>
+<g transform="translate(0,18)">
+<line x1="579.5" y1="576.0" x2="710.0" y2="228.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="710.2" y1="894.0" x2="664.3" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="624.0" y1="990.8" x2="584.0" y2="989.2" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="714.0" y1="894.0" x2="302.3" y2="466.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="278.7" y1="1148.0" x2="450.6" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="210.0" y1="1148.0" x2="210.0" y2="466.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="505.1" y1="1148.0" x2="164.5" y2="196.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="749.3" y1="1148.0" x2="431.8" y2="196.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="210.0" y1="1434.0" x2="210.0" y2="466.0" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="263.0" y1="1434.0" x2="478.5" y2="848.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="263.4" y1="1434.0" x2="710.4" y2="228.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<line x1="293.3" y1="1434.0" x2="1055.2" y2="116.0" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
+<rect x="20" y="20" width="226" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="20" width="226" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="133.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="133.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">VirtualNetwork</text>
+<line x1="20" y1="88.0" x2="246" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getName(): String</text>
+<text x="28" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getHostId(): UUID</text>
+<text x="28" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getBaseIp(): String</text>
+<text x="28" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getSubnetMask(): String</text>
+<text x="28" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getCreatedAt(): LocalDateTime</text>
+<rect x="286.0" y="20" width="233" height="176" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="286.0" y="20" width="233" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="402.5" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="402.5" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">VirtualNetworkMember</text>
+<line x1="286.0" y1="88.0" x2="519" y2="88.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="294.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getId(): UUID</text>
+<text x="294.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getNetworkId(): UUID</text>
+<text x="294.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getUserId(): UUID</text>
+<text x="294.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getVirtualIpAddress(): String</text>
+<text x="294.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getVirtualMacAddress(): String</text>
+<text x="294.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getJoinedAt(): LocalDateTime</text>
+<rect x="20" y="274" width="380" height="192" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
+<rect x="20" y="274" width="380" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
+<text x="210.0" y="288" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
+<text x="210.0" y="306" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">VirtualNetworkServiceInterface</text>
+<line x1="20" y1="342.0" x2="400" y2="342.0" stroke="#7aa37a" stroke-width="1"/>
+<text x="28" y="360.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createNetwork(String, UUID): VirtualNetwork</text>
+<text x="28" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+joinNetwork(UUID, UUID): VirtualNetworkMember</text>
+<text x="28" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+leaveNetwork(UUID, UUID)</text>
+<text x="28" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getMembersOfNetwork(UUID): List&lt;? extends Virtua...</text>
+<text x="28" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isMember(UUID, UUID): boolean</text>
+<text x="28" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteNetwork(UUID)</text>
+<text x="28" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getNetworksForUser(UUID): List&lt;? extends Virtual...</text>
+<rect x="440.0" y="274" width="268" height="256" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="274" width="268" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="574.0" y="288" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="574.0" y="306" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">Ipv4Subnet</text>
+<text x="448.0" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">network: long</text>
+<text x="448.0" y="350" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">prefix: int</text>
+<line x1="440.0" y1="358.0" x2="708" y2="358.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="448.0" y="376.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parse(String): Ipv4Subnet</text>
+<text x="448.0" y="392.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parseList(String): List&lt;Ipv4Subnet&gt;</text>
+<text x="448.0" y="408.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+parseAddress(String): long</text>
+<text x="448.0" y="424.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+format(long): String</text>
+<text x="448.0" y="440.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+networkAddress(): String</text>
+<text x="448.0" y="456.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+netmask(): String</text>
+<text x="448.0" y="472.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+broadcast(): long</text>
+<text x="448.0" y="488.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+firstMemberAddress(): long</text>
+<text x="448.0" y="504.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+lastMemberAddress(): long</text>
+<text x="448.0" y="520.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 3 more</text>
+<rect x="748.0" y="274" width="208" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="748.0" y="274" width="208" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="852.0" y="288" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="852.0" y="306" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">LobbyMembersChangedEvent</text>
+<text x="756.0" y="334" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">networkId: UUID</text>
+<text x="756.0" y="350" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">affectedUserIds: Set&lt;UUID&gt;</text>
+<line x1="748.0" y1="358.0" x2="956" y2="358.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="20" y="576" width="289" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="576" width="289" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="164.5" y="590" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;record&gt;&gt;</text>
+<text x="164.5" y="608" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">LobbySubnetChangedEvent</text>
+<text x="28" y="636" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">membersByNetwork: Map&lt;UUID, List&lt;UUID&gt;&gt;</text>
+<line x1="20" y1="644.0" x2="309" y2="644.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="349.0" y="576" width="359" height="272" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="349.0" y="576" width="359" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="528.5" y="590" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="528.5" y="608" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">MultiplayerSettings</text>
+<text x="357.0" y="636" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+LOBBY_SUBNET: String</text>
+<text x="357.0" y="652" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+FORCE_RELAY: String</text>
+<text x="357.0" y="668" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+DEFAULT_LOBBY_SUBNET: String</text>
+<text x="357.0" y="684" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-DEFAULT_STUN_PORT: int</text>
+<text x="357.0" y="700" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-MAX_LOBBY_PREFIX: int</text>
+<text x="357.0" y="716" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-memberRepository: VirtualNetworkMemberRepository</text>
+<line x1="349.0" y1="724.0" x2="708" y2="724.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="357.0" y="742.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getInitialSettings(): List&lt;SettingDefinition&gt;</text>
+<text x="357.0" y="758.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+supports(String): boolean</text>
+<text x="357.0" y="774.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+validate(String, String): Optional&lt;String&gt;</text>
+<text x="357.0" y="790.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+lobbySubnet(): Ipv4Subnet</text>
+<text x="357.0" y="806.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+p2pIgnoredSubnets(): List&lt;Ipv4Subnet&gt;</text>
+<text x="357.0" y="822.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+stunServers(): List&lt;String&gt;</text>
+<text x="357.0" y="838.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+forceRelay(): boolean</text>
+<rect x="748.0" y="576" width="380" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="748.0" y="576" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="938.0" y="590" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="938.0" y="608" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SignalingAuthHandshakeInterceptor</text>
+<text x="756.0" y="636" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+USER_ID_ATTRIBUTE: String</text>
+<line x1="748.0" y1="644.0" x2="1128" y2="644.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="756.0" y="662.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+beforeHandshake(ServerHttpRequest, ServerHttpRes...</text>
+<text x="756.0" y="678.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+afterHandshake(ServerHttpRequest, ServerHttpResp...</text>
+<rect x="20" y="894" width="144" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="894" width="144" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="92.0" y="910" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SignalingMessage</text>
+<text x="28" y="938" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-type: String</text>
+<text x="28" y="954" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-targetId: UUID</text>
+<text x="28" y="970" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-payload: String</text>
+<line x1="20" y1="978.0" x2="164" y2="978.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="204.0" y="894" width="380" height="176" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="204.0" y="894" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="394.0" y="908" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="394.0" y="926" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SignalingSessionManager</text>
+<text x="212.0" y="954" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-sessionsByIdentity: Map&lt;UUID, Set&lt;WebSocketSessi...</text>
+<line x1="204.0" y1="962.0" x2="584" y2="962.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="212.0" y="980.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+registerSession(UUID, UUID, WebSocketSession): O...</text>
+<text x="212.0" y="996.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+removeSession(WebSocketSession): Optional&lt;Regist...</text>
+<text x="212.0" y="1012.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getRegistration(WebSocketSession): Optional&lt;Regi...</text>
+<text x="212.0" y="1028.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getTargetSessions(UUID, UUID, WebSocketSession):...</text>
+<text x="212.0" y="1044.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getAllSessions(UUID): List&lt;WebSocketSession&gt;</text>
+<text x="212.0" y="1060.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isOnlineIn(UUID, UUID): boolean</text>
+<rect x="624.0" y="894" width="380" height="208" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="624.0" y="894" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="814.0" y="908" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="814.0" y="926" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">SignalingWebSocketHandler</text>
+<text x="632.0" y="954" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissions: PermissionService</text>
+<text x="632.0" y="970" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-OFFLINE_LOST: String</text>
+<text x="632.0" y="986" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-networkService: VirtualNetworkServiceInterface</text>
+<text x="632.0" y="1002" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-multiplayerSettings: MultiplayerSettings</text>
+<line x1="624.0" y1="1010.0" x2="1004" y2="1010.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="632.0" y="1028.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+afterConnectionEstablished(WebSocketSession)</text>
+<text x="632.0" y="1044.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">#handleTextMessage(WebSocketSession, TextMessage)</text>
+<text x="632.0" y="1060.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+afterConnectionClosed(WebSocketSession, CloseSta...</text>
+<text x="632.0" y="1076.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onLobbySubnetChanged(LobbySubnetChangedEvent)</text>
+<text x="632.0" y="1092.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onLobbyMembersChanged(LobbyMembersChangedEvent)</text>
+<rect x="20" y="1148" width="380" height="240" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1148" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="1162" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;RestController&gt;&gt;</text>
+<text x="210.0" y="1180" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VirtualNetworkController</text>
+<text x="28" y="1208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-permissions: PermissionService</text>
+<text x="28" y="1224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-jwtAuthenticationFilter: JwtAuthenticationFilter</text>
+<text x="28" y="1240" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-LOBBY_PERMISSIONS: List&lt;String&gt;</text>
+<line x1="20" y1="1248.0" x2="400" y2="1248.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1266.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getConfig(): ResponseEntity&lt;MultiplayerConfigDto&gt;</text>
+<text x="28" y="1282.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createNetwork(HttpServletRequest, CreateNetworkF...</text>
+<text x="28" y="1298.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+joinNetwork(HttpServletRequest, UUID): ResponseE...</text>
+<text x="28" y="1314.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+leaveNetwork(HttpServletRequest, UUID): Response...</text>
+<text x="28" y="1330.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getNetworkMembers(UUID, HttpServletRequest): Res...</text>
+<text x="28" y="1346.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteNetwork(UUID): ResponseEntity&lt;?&gt;</text>
+<text x="28" y="1362.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getMyNetworks(HttpServletRequest): ResponseEntit...</text>
+<text x="28" y="1378.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+inviteUserToNetwork(UUID, UUID, HttpServletReque...</text>
+<rect x="440.0" y="1148" width="176" height="128" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="440.0" y="1148" width="176" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="528.0" y="1162" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Entity&gt;&gt;</text>
+<text x="528.0" y="1180" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VirtualNetworkEntity</text>
+<text x="448.0" y="1208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="448.0" y="1224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-hostId: UUID</text>
+<text x="448.0" y="1240" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-subnetMask: String</text>
+<line x1="440.0" y1="1248.0" x2="616" y2="1248.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="656.0" y="1148" width="224" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="656.0" y="1148" width="224" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="768.0" y="1164" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VirtualNetworkMemberEntity</text>
+<text x="664.0" y="1192" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-id: UUID</text>
+<text x="664.0" y="1208" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-userId: UUID</text>
+<text x="664.0" y="1224" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-virtualMacAddress: String</text>
+<line x1="656.0" y1="1232.0" x2="880" y2="1232.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="559.0" y="20" width="380" height="208" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="559.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="749.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="749.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">VirtualNetworkMemberRepository</text>
+<line x1="559.0" y1="88.0" x2="939" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="567.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByNetworkId(UUID): List&lt;VirtualNetworkMember...</text>
+<text x="567.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByNetworkIdAndUserId(UUID, UUID): Optional&lt;V...</text>
+<text x="567.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+findByUserId(UUID): List&lt;VirtualNetworkMemberEnt...</text>
+<text x="567.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsByNetworkIdAndVirtualIpAddress(UUID, Strin...</text>
+<text x="567.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+existsByNetworkIdAndVirtualMacAddress(UUID, Stri...</text>
+<text x="567.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteByNetworkId(UUID)</text>
+<text x="567.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+countMembersPerNetworkDesc(): List&lt;Long&gt;</text>
+<text x="567.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+countMembersOfLargestNetwork(): long</text>
+<rect x="979.0" y="20" width="208" height="96" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="979.0" y="20" width="208" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1083.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text x="1083.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle" font-style="italic">VirtualNetworkRepository</text>
+<line x1="979.0" y1="88.0" x2="1187" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
+<rect x="20" y="1434" width="380" height="288" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="1434" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="210.0" y="1448" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
+<text x="210.0" y="1466" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">VirtualNetworkService</text>
+<text x="28" y="1494" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-networkRepository: VirtualNetworkRepository</text>
+<text x="28" y="1510" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-multiplayerSettings: MultiplayerSettings</text>
+<text x="28" y="1526" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-transactionTemplate: TransactionTemplate</text>
+<text x="28" y="1542" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-joinLocks: Object[]</text>
+<line x1="20" y1="1550.0" x2="400" y2="1550.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="1568.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+createNetwork(String, UUID): VirtualNetwork</text>
+<text x="28" y="1584.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+joinNetwork(UUID, UUID): VirtualNetworkMember</text>
+<text x="28" y="1600.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+leaveNetwork(UUID, UUID)</text>
+<text x="28" y="1616.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isMember(UUID, UUID): boolean</text>
+<text x="28" y="1632.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getMembersOfNetwork(UUID): List&lt;? extends Virtua...</text>
+<text x="28" y="1648.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+deleteNetwork(UUID)</text>
+<text x="28" y="1664.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getNetworksForUser(UUID): List&lt;? extends Virtual...</text>
+<text x="28" y="1680.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onSettingUpdated(SettingUpdatedEvent)</text>
+<text x="28" y="1696.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+onApplicationReady()</text>
+<text x="28" y="1712.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">... 1 more</text>
+</g></svg>

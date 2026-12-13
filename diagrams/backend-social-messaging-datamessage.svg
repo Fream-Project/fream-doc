@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="257" height="206" viewBox="0 0 257 206" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.social.messaging.datamessage</text>
+<g transform="translate(0,18)">
+<rect x="20" y="20" width="177" height="112" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="20" width="177" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="108.5" y="36" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">DataMessage</text>
+<text x="28" y="64" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-senderId: UUID</text>
+<text x="28" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-content: String</text>
+<text x="28" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-mimeType: String</text>
+<line x1="20" y1="104.0" x2="197" y2="104.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getType(): MessageType</text>
+</g></svg>

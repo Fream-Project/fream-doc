@@ -1,0 +1,175 @@
+{
+  "_comment": [
+    "Runtime 0 = Ryujinx Linux build (.tar.gz)",
+    "Runtime 1 = prod.keys of your own device",
+    "Runtime 2 = firmware of your own device (.tar.gz or .zip of its NCA files)"
+  ],
+  "usesPrefix": true,
+  "environmentVariables": {},
+  "pathVariables": {},
+  "saveEntriesMode": "REPLACE",
+  "saveEntries": [
+    {
+      "name": "saves",
+      "path": "{PREFIX_PATH}/bis/user",
+      "kind": "DIRECTORY",
+      "binding": "GROUP",
+      "shareKey": "ryujinx",
+      "perDevice": false
+    },
+    {
+      "name": "config",
+      "path": "{PREFIX_PATH}/Config.json",
+      "kind": "FILE",
+      "binding": "GLOBAL",
+      "shareKey": "ryujinx",
+      "perDevice": true
+    }
+  ],
+  "steps": [
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_0}",
+      "workingDirectory": "{RUNTIME_PATH_0}",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/cp \"{DOWNLOADED_ENTITY_1}\" \"{RUNTIME_PATH_1}/prod.keys\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_RUNTIME_INSTALL",
+      "type": "UNPACK_ARCHIVE",
+      "commandOrPath": "{DOWNLOADED_ENTITY_2}",
+      "workingDirectory": "{RUNTIME_PATH_2}/firmware",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-ryujinx-firmware.sh",
+      "workingDirectory": null,
+      "content": "#!/bin/sh\n# Fream: copies the unpacked firmware into Ryujinx's system NAND (written by the execution plan).\n# $1 = unpacked firmware folder of the runtime, stays as it is, $2 = Ryujinx data root (-r).\n# Layout like Ryujinx's own firmware install: bis/system/Contents/registered/<id>.nca/00\n# (also for <id>.cnmt.nca). Accepts plain NCA files as well as the <id>.nca/00 folder format.\nsrc=\"$1\"; reg=\"$2/bis/system/Contents/registered\"\nrm -rf \"$reg\"\nmkdir -p \"$reg\"\nfind \"$src\" -type f \\( -name '*.nca' -o -path '*.nca/00' \\) | while IFS= read -r f; do\n  case \"$f\" in\n    */00) n=$(basename \"$(dirname \"$f\")\") ;;\n    *) n=$(basename \"$f\") ;;\n  esac\n  n=\"${n%%.*}.nca\"\n  mkdir -p \"$reg/$n\"\n  cp \"$f\" \"$reg/$n/00\"\ndone\ncount=$(find \"$reg\" -type f -name 00 | wc -l)\necho \"[fream-ryujinx] firmware: $count NCAs installed\"\n[ \"$count\" -gt 0 ]\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_INSTALL",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-ryujinx-firmware.sh\" \"{RUNTIME_PATH_2}/firmware\" \"{PREFIX_PATH}\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}/system",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/cp \"{RUNTIME_PATH_1}/prod.keys\" \"{PREFIX_PATH}/system/prod.keys\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-ryujinx-config.json",
+      "workingDirectory": null,
+      "content": "{\n  \"version\": 70,\n  \"enable_file_log\": true,\n  \"backend_threading\": \"Auto\",\n  \"res_scale\": 1,\n  \"res_scale_custom\": 1.0,\n  \"max_anisotropy\": -1.0,\n  \"aspect_ratio\": \"Fixed16x9\",\n  \"anti_aliasing\": \"None\",\n  \"scaling_filter\": \"Bilinear\",\n  \"scaling_filter_level\": 80,\n  \"graphics_shaders_dump_path\": \"\",\n  \"logging_enable_debug\": false,\n  \"logging_enable_stub\": true,\n  \"logging_enable_info\": true,\n  \"logging_enable_warn\": true,\n  \"logging_enable_error\": true,\n  \"logging_enable_trace\": false,\n  \"logging_enable_guest\": true,\n  \"logging_enable_fs_access_log\": false,\n  \"logging_enable_avalonia\": false,\n  \"logging_filtered_classes\": [],\n  \"logging_graphics_debug_level\": \"None\",\n  \"system_language\": \"German\",\n  \"system_region\": \"Europe\",\n  \"system_time_zone\": \"UTC\",\n  \"system_time_offset\": 0,\n  \"match_system_time\": false,\n  \"use_input_global_config\": false,\n  \"docked_mode\": true,\n  \"enable_discord_integration\": false,\n  \"check_updates_on_start\": false,\n  \"update_checker_type\": \"Off\",\n  \"focus_lost_action_type\": \"DoNothing\",\n  \"show_confirm_exit\": false,\n  \"ignore_applet\": false,\n  \"skip_user_profiles\": true,\n  \"remember_window_state\": true,\n  \"show_title_bar\": true,\n  \"enable_hardware_acceleration\": true,\n  \"hide_cursor\": 1,\n  \"enable_vsync\": true,\n  \"vsync_mode\": 0,\n  \"enable_custom_vsync_interval\": false,\n  \"custom_vsync_interval\": 120,\n  \"enable_shader_cache\": true,\n  \"enable_texture_recompression\": false,\n  \"enable_macro_hle\": true,\n  \"enable_color_space_passthrough\": false,\n  \"enable_ptc\": true,\n  \"enable_low_power_ptc\": false,\n  \"tick_scalar\": 200,\n  \"enable_internet_access\": false,\n  \"enable_fs_integrity_checks\": true,\n  \"fs_global_access_log_mode\": 0,\n  \"audio_backend\": \"SDL2\",\n  \"audio_volume\": 1.0,\n  \"memory_manager_mode\": \"HostMappedUnsafe\",\n  \"dram_size\": 0,\n  \"ignore_missing_services\": false,\n  \"gui_columns\": {\n    \"fav_column\": true,\n    \"icon_column\": true,\n    \"app_column\": true,\n    \"dev_column\": true,\n    \"version_column\": true,\n    \"ldn_info_column\": true,\n    \"time_played_column\": true,\n    \"last_played_column\": true,\n    \"file_ext_column\": true,\n    \"file_size_column\": true,\n    \"path_column\": true\n  },\n  \"column_sort\": {\n    \"sort_column_id\": 0,\n    \"sort_ascending\": false\n  },\n  \"game_dirs\": [],\n  \"autoload_dirs\": [],\n  \"shown_file_types\": {\n    \"nsp\": true,\n    \"pfs0\": true,\n    \"xci\": true,\n    \"nca\": true,\n    \"nro\": true,\n    \"nso\": true\n  },\n  \"window_startup\": {\n    \"window_size_width\": 1280,\n    \"window_size_height\": 760,\n    \"window_position_x\": 0,\n    \"window_position_y\": 0,\n    \"window_maximized\": false\n  },\n  \"language_code\": \"de_DE\",\n  \"base_style\": \"Dark\",\n  \"game_list_view_mode\": 0,\n  \"show_names\": true,\n  \"grid_size\": 2,\n  \"application_sort\": 0,\n  \"is_ascending_order\": true,\n  \"start_fullscreen\": true,\n  \"start_no_ui\": false,\n  \"show_console\": false,\n  \"enable_keyboard\": false,\n  \"enable_mouse\": false,\n  \"disable_input_when_out_of_focus\": false,\n  \"hotkeys\": {\n    \"toggle_vsync_mode\": \"F1\",\n    \"screenshot\": \"F8\",\n    \"show_ui\": \"F4\",\n    \"pause\": \"F5\",\n    \"toggle_mute\": \"F2\",\n    \"res_scale_up\": \"Unbound\",\n    \"res_scale_down\": \"Unbound\",\n    \"volume_up\": \"Unbound\",\n    \"volume_down\": \"Unbound\",\n    \"custom_vsync_interval_increment\": \"Unbound\",\n    \"custom_vsync_interval_decrement\": \"Unbound\",\n    \"turbo_mode\": \"Unbound\",\n    \"turbo_mode_while_held\": false\n  },\n  \"input_config\": [\n    {\n      \"left_joycon_stick\": {\n        \"stick_up\": \"W\",\n        \"stick_down\": \"S\",\n        \"stick_left\": \"A\",\n        \"stick_right\": \"D\",\n        \"stick_button\": \"F\"\n      },\n      \"right_joycon_stick\": {\n        \"stick_up\": \"I\",\n        \"stick_down\": \"K\",\n        \"stick_left\": \"J\",\n        \"stick_right\": \"L\",\n        \"stick_button\": \"H\"\n      },\n      \"left_joycon\": {\n        \"button_minus\": \"Minus\",\n        \"button_l\": \"E\",\n        \"button_zl\": \"Q\",\n        \"button_sl\": \"Unbound\",\n        \"button_sr\": \"Unbound\",\n        \"dpad_up\": \"Up\",\n        \"dpad_down\": \"Down\",\n        \"dpad_left\": \"Left\",\n        \"dpad_right\": \"Right\"\n      },\n      \"right_joycon\": {\n        \"button_plus\": \"Plus\",\n        \"button_r\": \"U\",\n        \"button_zr\": \"O\",\n        \"button_sl\": \"Unbound\",\n        \"button_sr\": \"Unbound\",\n        \"button_x\": \"C\",\n        \"button_b\": \"X\",\n        \"button_y\": \"V\",\n        \"button_a\": \"Z\"\n      },\n      \"version\": 1,\n      \"backend\": \"WindowKeyboard\",\n      \"id\": \"0\",\n      \"name\": \"Keyboard\",\n      \"controller_type\": \"ProController\",\n      \"player_index\": \"Player1\"\n    }\n  ],\n  \"rainbow_speed\": 1.0,\n  \"graphics_backend\": \"Vulkan\",\n  \"preferred_gpu\": \"\",\n  \"multiplayer_mode\": 0,\n  \"multiplayer_lan_interface_id\": \"0\",\n  \"multiplayer_disable_p2p\": false,\n  \"multiplayer_ldn_passphrase\": \"\",\n  \"ldn_server\": \"\",\n  \"use_hypervisor\": true,\n  \"enable_gdb_stub\": false,\n  \"gdb_stub_port\": 55555,\n  \"debugger_suspend_on_start\": false,\n  \"show_dirty_hacks\": false,\n  \"dirty_hacks\": []\n}\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-ryujinx-profiles.json",
+      "workingDirectory": null,
+      "content": "{\n  \"profiles\": [\n    {\n      \"user_id\": \"00000000000000010000000000000000\",\n      \"name\": \"{USERNAME_1_10_\"^a-zA-Z0-9 ._-\"}\",\n      \"account_state\": \"Open\",\n      \"online_play_state\": \"Closed\",\n      \"last_modified_timestamp\": 0,\n      \"image\": \"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzeiiivsj5QKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Z\"\n    }\n  ],\n  \"last_opened\": \"00000000000000010000000000000000\"\n}\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-ryujinx-setup.sh",
+      "workingDirectory": null,
+      "content": "#!/bin/sh\n# Fream: prepares the Ryujinx data folder before every start (written by the execution plan).\n# $1 = Ryujinx data root (-r), $2 = profile name, $3 = multiplayer mode (0 = off, 2 = LdnMitm),\n# $4 = own virtual LAN IP (empty outside a lobby).\nroot=\"$1\"; name=\"$2\"; mode=\"$3\"; vip=\"$4\"\n\n# Config.json: Fream's full template on the first start (Ryujinx would otherwise write its defaults only\n# after the game was loaded), afterwards only Fream's own values are set, everything else stays as the user set it.\ncfg=\"$root/Config.json\"\n[ -f \"$cfg\" ] || cp \"$root/fream-ryujinx-config.json\" \"$cfg\"\niface=0\nif [ -n \"$vip\" ]; then\n  # LdnMitm sends its LAN broadcasts on this interface (.NET uses the interface name as ID on Linux)\n  iface=$(ip -o -4 addr show 2>/dev/null | awk -v ip=\"$vip\" '{ split($4, a, \"/\"); if (a[1] == ip) { print $2; exit } }')\n  [ -n \"$iface\" ] || iface=fream0\nfi\nset_value() {\n  sed -i -E \"s/^([[:space:]]*\\\"$1\\\":[[:space:]]*)[^,]*(,?)[[:space:]]*\\$/\\\\1$2\\\\2/\" \"$cfg\"\n}\nset_value multiplayer_mode \"$mode\"\nset_value multiplayer_lan_interface_id \"\\\"$iface\\\"\"\nset_value start_fullscreen true\nset_value show_confirm_exit false\nset_value update_checker_type \"\\\"Off\\\"\"\nset_value enable_discord_integration false\nset_value skip_user_profiles true\n\n# Profiles.json: the default user carries the Fream name; its ID (and with it the saves) never changes.\nprof=\"$root/system/Profiles.json\"\nmkdir -p \"$root/system\"\nif [ -f \"$prof\" ]; then\n  tmp=\"$prof.fream\"\n  awk -v name=\"$name\" '\n    /\"user_id\": \"00000000000000010000000000000000\"/ { default_user = 1 }\n    default_user && /\"name\":/ { sub(/\"name\": \"[^\"]*\"/, \"\\\"name\\\": \\\"\" name \"\\\"\"); default_user = 0 }\n    { print }\n  ' \"$prof\" > \"$tmp\" && mv \"$tmp\" \"$prof\"\nelse\n  cp \"$root/fream-ryujinx-profiles.json\" \"$prof\"\nfi\necho \"[fream-ryujinx] profile '$name', multiplayer mode $mode, LAN interface $iface\"\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-ryujinx-setup.sh\" \"{PREFIX_PATH}\" \"{USERNAME_1_10_\"^a-zA-Z0-9 ._-\"}\" \"0\" \"\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "NO_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh \"{PREFIX_PATH}/fream-ryujinx-setup.sh\" \"{PREFIX_PATH}\" \"{USERNAME_1_10_\"^a-zA-Z0-9 ._-\"}\" \"2\" \"{VIRTUAL_IP}\"",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "IN_LOBBY",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "CREATE_TEXT_FILE",
+      "commandOrPath": "{PREFIX_PATH}/fream-ryujinx-content.py",
+      "workingDirectory": null,
+      "content": "#!/usr/bin/env python3\n# Fream: registers update and DLC NSPs that lie next to the game or in folders below it (Update, DLC, ...) for Ryujinx\n# (written by the execution plan).\n# argv: 1 = Ryujinx data root (-r), 2 = game file (base game).\n# Ryujinx only reads games/<title id>/updates.json and dlc.json when a game is started directly; the library scan\n# that fills them does not run then. The title IDs come from the ticket names (<title id><key generation>.tik) in\n# the NSP file table, which is not encrypted. File names of the NSPs do not matter.\nimport json\nimport os\nimport struct\nimport sys\n\nTAG = \"[fream-ryujinx]\"\n\n\ndef pfs0_names(path):\n    with open(path, \"rb\") as f:\n        head = f.read(16)\n        if len(head) < 16 or head[:4] != b\"PFS0\":\n            return None\n        count, table_size = struct.unpack(\"<II\", head[4:12])\n        entries = f.read(count * 0x18)\n        table = f.read(table_size)\n    names = []\n    for i in range(count):\n        name_offset = struct.unpack_from(\"<I\", entries, i * 0x18 + 0x10)[0]\n        end = table.find(b\"\\0\", name_offset)\n        if end < 0:  # the last name may end with the table\n            end = len(table)\n        names.append(table[name_offset:end].decode(\"utf-8\", \"replace\"))\n    return names\n\n\ndef write_json(path, data):\n    text = json.dumps(data, indent=2)\n    try:\n        with open(path, \"r\", encoding=\"utf-8\") as f:\n            if f.read() == text:\n                return\n    except OSError:\n        pass\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    with open(path, \"w\", encoding=\"utf-8\") as f:\n        f.write(text)\n    print(TAG, \"written:\", path)\n\n\ndef main():\n    root = sys.argv[1]\n    game = os.path.abspath(sys.argv[2])\n    folder = os.path.dirname(game)\n    updates = {}\n    dlcs = {}\n    found = []\n    for top, dirs, files in os.walk(folder):\n        dirs.sort()\n        found += [os.path.join(top, f) for f in sorted(files)]\n    for path in found:\n        entry = os.path.relpath(path, folder)\n        if path == game or not entry.lower().endswith(\".nsp\") or not os.path.isfile(path):\n            continue\n        names = pfs0_names(path)\n        if names is None:\n            print(TAG, entry + \": not an NSP (no PFS0 header), skipped\")\n            continue\n        title_ids = sorted({int(n[:16], 16) for n in names if n.lower().endswith(\".tik\") and len(n) == 36})\n        ncas = [\"/\" + n for n in names if n.lower().endswith(\".nca\") and not n.lower().endswith(\".cnmt.nca\")]\n        patches = [t for t in title_ids if t & 0x1FFF == 0x800]\n        add_ons = [t for t in title_ids if t & 0x1FFF > 0x1000]\n        if not title_ids:\n            print(TAG, entry + \": no ticket, title ID unknown, skipped (add it in Ryujinx under Manage Title Updates / DLC)\")\n        elif patches:\n            updates.setdefault(patches[0] & ~0x1FFF, []).append(path)\n            print(TAG, entry + \": update %016X\" % patches[0])\n        elif len(add_ons) == 1 and len(ncas) == 1:\n            dlcs.setdefault(add_ons[0] & ~0x1FFF, []).append({\n                \"path\": path,\n                \"dlc_nca_list\": [{\"path\": ncas[0], \"title_id\": add_ons[0], \"is_enabled\": True}],\n            })\n            print(TAG, entry + \": DLC %016X\" % add_ons[0])\n        elif add_ons:\n            print(TAG, entry + \": %d DLC titles / %d NCAs in one NSP, assignment unknown, skipped \"\n                  \"(add it in Ryujinx under Manage DLC)\" % (len(add_ons), len(ncas)))\n        else:\n            print(TAG, entry + \": neither update nor DLC, skipped\")\n    for base, paths in updates.items():\n        if len(paths) > 1:\n            print(TAG, \"several updates for %016X, using the last by name: %s\" % (base, os.path.basename(paths[-1])))\n        write_json(os.path.join(root, \"games\", \"%016x\" % base, \"updates.json\"), {\"selected\": paths[-1], \"paths\": paths})\n    for base, containers in dlcs.items():\n        write_json(os.path.join(root, \"games\", \"%016x\" % base, \"dlc.json\"), containers)\n\n\ntry:\n    main()\nexcept Exception as error:  # never block the game start\n    print(TAG, \"updates/DLC not registered:\", error)\n",
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "/bin/sh -c 'if command -v python3 >/dev/null; then python3 -I \"{PREFIX_PATH}/fream-ryujinx-content.py\" \"{PREFIX_PATH}\" \"{GAME_EXE}\"; else echo \"[fream-ryujinx] python3 missing: updates/DLC not registered\"; fi'",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_START",
+      "type": "EXECUTE_COMMAND",
+      "commandOrPath": "\"{RUNTIME_PATH_0}/publish/Ryujinx\" -r \"{PREFIX_PATH}\" --profile \"{USERNAME_1_10_\"^a-zA-Z0-9 ._-\"}\" --fullscreen \"{GAME_EXE}\"",
+      "workingDirectory": "{PREFIX_PATH}",
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    },
+    {
+      "phase": "ON_GAME_UNINSTALL",
+      "type": "DELETE_DIRECTORY",
+      "commandOrPath": "{PREFIX_PATH}",
+      "workingDirectory": null,
+      "content": null,
+      "runOn": "ALWAYS",
+      "background": false
+    }
+  ]
+}
