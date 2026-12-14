@@ -1,7 +1,3 @@
-> **Fream is in closed development and not public yet. This documentation is under construction.**
-
-<div align="center">
-
 # FREAM
 
 **The Revolutionary Selfhosted Game Platform**
