@@ -1,3 +1,5 @@
+<div align="center">
+
 # FREAM
 
 **The Revolutionary Selfhosted Game Platform**
