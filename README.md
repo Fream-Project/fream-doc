@@ -54,8 +54,14 @@ Every part of Fream has its own repository. Open an issue in the repository of t
 | Documentation | [`fream-doc`](https://github.com/Fream-Project/fream-doc/issues) |
 
 ## Donate
-[Monero: 4ASDsMQjfAtPuTWecnLPC4eNMHm6jH36rGsC7ovUbrFndfUjJGhNnGLZ8uX8HFjmZN8eNMVbbv9ZS2FuzYDw346J7QPX9q8](monero:4ASDsMQjfAtPuTWecnLPC4eNMHm6jH36rGsC7ovUbrFndfUjJGhNnGLZ8uX8HFjmZN8eNMVbbv9ZS2FuzYDw346J7QPX9q8)
-[Bitcoin: bc1qc7x9dw5mqjlx7v5yvasm9f9zuwgfh84ufn9jen](bitcoin:bc1qc7x9dw5mqjlx7v5yvasm9f9zuwgfh84ufn9jen)
+#### Monero:
+```text
+4ASDsMQjfAtPuTWecnLPC4eNMHm6jH36rGsC7ovUbrFndfUjJGhNnGLZ8uX8HFjmZN8eNMVbbv9ZS2FuzYDw346J7QPX9q8
+```
+#### Bitcoin:
+```text
+bc1qc7x9dw5mqjlx7v5yvasm9f9zuwgfh84ufn9jen
+```
 
 ## License
 
