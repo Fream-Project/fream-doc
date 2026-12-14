@@ -4,7 +4,7 @@
 
 **The Revolutionary Selfhosted Game Platform**
 
-Manage owned games, free of DRM
+Manage DRM-free games
 
 [Repositories](https://github.com/Fream-Project) · [Documentation](en/README.md) · [Deutsch](README.de.md)
 
