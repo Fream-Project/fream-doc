@@ -5,14 +5,14 @@ The Fream client is available as an AppImage and as an RPM package. The AppImage
 ## AppImage
 
 ```bash
-chmod +x Fream_0.7.0_amd64.AppImage
-./Fream_0.7.0_amd64.AppImage
+chmod +x Fream_0.7.1_amd64.AppImage
+./Fream_0.7.1_amd64.AppImage
 ```
 
 ## RPM
 
 ```bash
-sudo dnf install ./Fream-0.7.0-1.x86_64.rpm
+sudo dnf install ./Fream-0.7.1-1.x86_64.rpm
 ```
 
 The package installs GStreamer, the required plugins and the PipeWire integration as dependencies. As recommended packages dnf also installs the 32 bit versions of FreeType, the Vulkan loader and the Mesa Vulkan drivers, which 32 bit Windows games under Proton need. A proprietary graphics driver ships its 32 bit libraries in a separate package that must be installed to match the installed driver version.
