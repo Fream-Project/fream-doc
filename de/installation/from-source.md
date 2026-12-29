@@ -20,7 +20,7 @@ cd fream-backend
 ./mvnw install
 ```
 
-Das Ergebnis liegt unter `fream-server/target/fream-0.7.0.jar`. `install` legt zusätzlich `fream-plugin-api` in das lokale Maven-Repository, dort finden die Plugins sie. Der Build führt alle Tests aus, `-DskipTests` überspringt sie. Einzelne Module lassen sich mit `-pl` bauen.
+Das Ergebnis liegt unter `fream-server/target/fream-<version>.jar`, bspw. `fream-0.8.0.jar`. `install` legt zusätzlich `fream-plugin-api` in das lokale Maven-Repository, dort finden die Plugins sie. Der Build führt alle Tests aus, `-DskipTests` überspringt sie. Einzelne Module lassen sich mit `-pl` bauen.
 
 ```bash
 ./mvnw -pl fream-server -am package
