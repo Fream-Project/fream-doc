@@ -26,6 +26,52 @@ Mit Fream lassen sich die eigenen Spiele sammeln, verwalten und spielen. Der Fre
 | **Remote Play** | Ein Spiel von einem eigenen Rechner auf jedes andere Gerät streamen. |
 | **Linux Support** | Linux-Client mit Kompatibilitätsschichten für Emulatoren und Windows-Spiele. |
 
+## Client
+
+### Katalog
+
+<img src="img/catalog.png" alt="Katalog" width="800">
+
+Alle Spiele des Servers auf einen Blick, oben empfohlene Spiele, dazu Suche und Filter.
+
+<img src="img/catalog_game.png" alt="Spielseite im Katalog" width="800">
+
+Die Spielseite zeigt Screenshots, Beschreibung, Genres, Bewertung, Downloadgröße, etc.
+
+### Bibliothek
+
+<img src="img/library.png" alt="Bibliothek" width="800">
+
+Die eigenen Spiele, mit Suche und Filtern.
+
+<img src="img/library_game.png" alt="Spielseite in der Bibliothek" width="800">
+
+Ein Spiel installieren, starten und verwalten, mit Import, Informationen und Kommentaren.
+
+### Downloads
+
+<img src="img/download.png" alt="Downloads" width="800">
+
+Der laufende Download mit Netzwerk- und Festplattengeschwindigkeit, Warteschlange und abgeschlossene Downloads.
+
+### Profil
+
+<img src="img/profile_with_custom_background.png" alt="Profil mit eigenem Hintergrund" width="800">
+
+Das eigene Profil mit konfigurierbarem Avatar und Hintergrund, letzten Aktivitäten, Kommentaren und Freunden.
+
+### Chat
+
+<img src="img/chat.png" alt="Chat" width="800">
+
+Chats mit Freunden, mit Anhängen, Emojis und GIFs.
+
+### Mehrspieler
+
+<img src="img/multiplayer_lobby.png" alt="Mehrspieler-Lobby" width="800">
+
+Ein virtuelles LAN zum gemeinsamen Spielen, mit Sprachchat und Bildschirmfreigabe.
+
 ## Dokumentation
 
 Die Dokumentation ist in [Englisch](README.md) und [Deutsch](README.de.md) verfügbar. Das [Inhaltsverzeichnis](de/README.md) listet alle Inhalte der Dokumentation auf. Beispiele für Execution Plans liegen in [examples](examples/execution-plans/README.de.md).
@@ -54,8 +100,14 @@ Jeder Teil von Fream hat ein eigenes Repository. Fehler werden als Issue im Repo
 | Dokumentation | [`fream-doc`](https://github.com/Fream-Project/fream-doc/issues) |
 
 ## Spenden
-
-Spenden ist noch nicht möglich.
+#### Monero:
+```text
+4ASDsMQjfAtPuTWecnLPC4eNMHm6jH36rGsC7ovUbrFndfUjJGhNnGLZ8uX8HFjmZN8eNMVbbv9ZS2FuzYDw346J7QPX9q8
+```
+#### Bitcoin:
+```text
+bc1qc7x9dw5mqjlx7v5yvasm9f9zuwgfh84ufn9jen
+```
 
 ## Lizenz
 

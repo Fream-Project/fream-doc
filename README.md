@@ -26,6 +26,52 @@ Fream collects, manages and plays owned games. The Fream server runs on a privat
 | **Remote Play** | Stream a game from one computer to any other device. |
 | **Linux Support** | Linux client with compatibility layers for emulators and Windows games. |
 
+## Client
+
+### Catalog
+
+<img src="img/catalog.png" alt="Catalog" width="800">
+
+All games of the server at a glance, with featured games at the top, search and filters.
+
+<img src="img/catalog_game.png" alt="Game page in the catalog" width="800">
+
+The game page shows screenshots, description, genres, rating, download size, etc.
+
+### Library
+
+<img src="img/library.png" alt="Library" width="800">
+
+The own games, with search and filters.
+
+<img src="img/library_game.png" alt="Game page in the library" width="800">
+
+Install, start and manage a game, with import, information and comments.
+
+### Downloads
+
+<img src="img/download.png" alt="Downloads" width="800">
+
+Current download with network and disk speed, queue and completed downloads.
+
+### Profile
+
+<img src="img/profile_with_custom_background.png" alt="Profile with an own background" width="800">
+
+Own profile with custom avatar and background, recent activity, comments and friends.
+
+### Chat
+
+<img src="img/chat.png" alt="Chat" width="800">
+
+Chats with friends, with attachments, emojis and GIFs.
+
+### Multiplayer
+
+<img src="img/multiplayer_lobby.png" alt="Multiplayer lobby" width="800">
+
+A virtual LAN for playing together, with voice chat and screen sharing.
+
 ## Documentation
 
 The documentation is available in [English](README.md) and [German](README.de.md). The [table of contents](en/README.md) lists all contents of the documentation. Example execution plans are in [examples](examples/execution-plans/README.md).
