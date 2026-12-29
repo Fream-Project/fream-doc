@@ -6,7 +6,7 @@ Ein Diagramm pro Ordner des Frontends und pro Rust Modul, aus dem Code erzeugt v
 
 ## components
 
-Enthält `Chat.svelte`, `CommentsSection.svelte`, `ConfirmDialog.svelte`, `DeviceSettings.svelte`, `FriendPickerModal.svelte`, `GifPicker.svelte`, `GlobalSaves.svelte`, `ImageModal.svelte`, `Multiplayer.svelte`, `Navbar.svelte`, `Pagination.svelte`, `ProfileMediaView.svelte`, `QuickConnectApproveModal.svelte`, `SaveConflictDialog.svelte`, `SaveConflictHost.svelte`, `SaveManager.svelte`, `Titlebar.svelte`, `ToastCard.svelte`, `UserAvatar.svelte`, `UserCardView.svelte`, `UserHoverCardHost.svelte`, `UserSearchModal.svelte`.
+Enthält `Chat.svelte`, `CommentsSection.svelte`, `ConfirmDialog.svelte`, `DeviceSettings.svelte`, `FriendPickerModal.svelte`, `GifPicker.svelte`, `GlobalSaves.svelte`, `ImageModal.svelte`, `Multiplayer.svelte`, `Navbar.svelte`, `Pagination.svelte`, `ProfileMediaView.svelte`, `QuickConnectApproveModal.svelte`, `SaveConflictDialog.svelte`, `SaveConflictHost.svelte`, `SaveManager.svelte`, `Titlebar.svelte`, `ToastCard.svelte`, `UserAvatar.svelte`, `UserCardView.svelte`, `UserHoverCardHost.svelte`, `UserSearchModal.svelte`, `VersionMismatchDialog.svelte`.
 
 ![components](../../diagrams/client-components.svg)
 
@@ -36,7 +36,7 @@ Enthält `devices.ts`, `messaging.ts`, `multiplayer.ts`.
 
 ## lib/core
 
-Enthält `api.ts`, `backendError.ts`, `gameInvites.ts`, `i18n-helper.ts`, `i18n.ts`, `media.ts`, `overlayHud.ts`, `overlaySettings.ts`, `padNav.ts`, `planError.ts`, `platformFilter.ts`, `pluginNotificationFormat.ts`, `pluginNotifications.ts`, `releaseYear.ts`, `saveConflicts.ts`, `saveTexts.ts`, `types.ts`, `uiDiagnostics.ts`, `userCard.ts`, `users.ts`, `videoLoop.ts`.
+Enthält `api.ts`, `backendError.ts`, `gameInvites.ts`, `i18n-helper.ts`, `i18n.ts`, `media.ts`, `overlayHud.ts`, `overlaySettings.ts`, `padNav.ts`, `planError.ts`, `platformFilter.ts`, `pluginNotificationFormat.ts`, `pluginNotifications.ts`, `releaseYear.ts`, `saveConflicts.ts`, `saveTexts.ts`, `types.ts`, `uiDiagnostics.ts`, `userCard.ts`, `users.ts`, `versionCheck.ts`, `videoLoop.ts`.
 
 ![lib/core](../../diagrams/client-lib-core.svg)
 

@@ -705,7 +705,8 @@
     "UserAvatar.svelte",
     "UserCardView.svelte",
     "UserHoverCardHost.svelte",
-    "UserSearchModal.svelte"
+    "UserSearchModal.svelte",
+    "VersionMismatchDialog.svelte"
    ]
   },
   {
@@ -776,6 +777,7 @@
     "uiDiagnostics.ts",
     "userCard.ts",
     "users.ts",
+    "versionCheck.ts",
     "videoLoop.ts"
    ]
   },

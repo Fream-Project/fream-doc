@@ -18,7 +18,7 @@ Signaturen nutzen Ed25519 über die SHA256 der Jar. Die Signaturdatei `<jar>.sig
 Das Signierwerkzeug ist Teil der Jar der Plugin-API aus den [Releases von fream-backend](https://github.com/Fream-Project/fream-backend/releases) und benötigt keine weiteren Abhängigkeiten.
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner keygen ~/fream-keys meinname
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner keygen ~/fream-keys meinname
 ```
 
 Es entstehen `meinname.key` als privater Schlüssel, der geheim bleiben muss und nie committet werden darf, und `meinname.pub` als öffentlicher Schlüssel für Server-Admins.
@@ -26,7 +26,7 @@ Es entstehen `meinname.key` als privater Schlüssel, der geheim bleiben muss und
 ## Eine Jar signieren
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner sign \
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner sign \
   target/fream-hello-plugin-1.0.0.jar ~/fream-keys/meinname.key ~/fream-keys/meinname.pub
 ```
 
@@ -35,7 +35,7 @@ Daraus entsteht `fream-hello-plugin-1.0.0.jar.sig`. Signiert wird **nach** dem l
 Der Fingerprint eines öffentlichen Schlüssels lässt sich ebenfalls anzeigen.
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner fingerprint ~/fream-keys/meinname.pub
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner fingerprint ~/fream-keys/meinname.pub
 ```
 
 ## Schlüssel auf dem Server hinterlegen
@@ -71,7 +71,7 @@ Ein Repository ist ein JSON-Katalog auf einem beliebigen Webserver, dessen Adres
         {
           "version": "1.0.0",
           "requiredApi": ">=0.3.0 <0.4.0",
-          "requiredBackend": ">=0.7.0",
+          "requiredBackend": ">=0.8.0 <0.9.0",
           "requiredClient": "",
           "dependencies": {},
           "url": "https://plugins.example.org/hello/fream-hello-plugin-1.0.0.jar",

@@ -18,7 +18,7 @@ Signatures use Ed25519 over the SHA256 of the jar. The signature file `<jar>.sig
 The signing tool is part of the plugin API jar from the [releases of fream-backend](https://github.com/Fream-Project/fream-backend/releases) and requires no further dependencies.
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner keygen ~/fream-keys myname
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner keygen ~/fream-keys myname
 ```
 
 This creates `myname.key` as private key, which must be kept secret and never committed, and `myname.pub` as public key for server admins.
@@ -26,7 +26,7 @@ This creates `myname.key` as private key, which must be kept secret and never co
 ## Sign a jar
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner sign \
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner sign \
   target/fream-hello-plugin-1.0.0.jar ~/fream-keys/myname.key ~/fream-keys/myname.pub
 ```
 
@@ -35,7 +35,7 @@ This creates `fream-hello-plugin-1.0.0.jar.sig`. Signing happens **after** the l
 The fingerprint of a public key can be shown as well.
 
 ```bash
-java -cp fream-plugin-api-0.7.0.jar org.fream.plugin.tools.PluginSigner fingerprint ~/fream-keys/myname.pub
+java -cp fream-plugin-api-0.8.0.jar org.fream.plugin.tools.PluginSigner fingerprint ~/fream-keys/myname.pub
 ```
 
 ## Registering a key on the server
@@ -71,7 +71,7 @@ A repository is a JSON catalog on any web server whose address admins add in the
         {
           "version": "1.0.0",
           "requiredApi": ">=0.3.0 <0.4.0",
-          "requiredBackend": ">=0.7.0",
+          "requiredBackend": ">=0.8.0 <0.9.0",
           "requiredClient": "",
           "dependencies": {},
           "url": "https://plugins.example.org/hello/fream-hello-plugin-1.0.0.jar",

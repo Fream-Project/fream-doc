@@ -23,7 +23,7 @@ A plugin is a Maven project in its own repository, here `fream-plugin-hello`. De
 
   <properties>
     <java.version>26</java.version>
-    <fream.version>0.7.0</fream.version>
+    <fream.version>0.8.0</fream.version>
   </properties>
 
   <dependencies>
@@ -62,7 +62,7 @@ id=hello
 name=Hello Plugin
 version=@project.version@
 requiredApi=>=0.3.0 <0.4.0
-requiredBackend=>=0.7.0
+requiredBackend=>=0.8.0 <0.9.0
 ```
 
 | Key | Meaning |
@@ -78,6 +78,8 @@ requiredBackend=>=0.7.0
 | `clientRequired` | With `true` users cannot decline the client part. |
 
 Ranges use `>=`, `>`, `<=`, `<` and `=`, joined by spaces. An empty range means any version.
+
+`requiredBackend` and `requiredClient` name the Fream version the plugin works with, not the version of the plugin. The first two parts are the overall version, for example `0.8` in `0.8.1`. The last part counts fixes within that version and may differ between server and client. `>=0.8.0 <0.9.0` therefore accepts every 0.8 version. `fream.version` in `pom.xml` is the version of `fream-plugin-api` the plugin is built against.
 
 ## 3. The plugin class
 
@@ -176,11 +178,11 @@ public class HelloController {
 
 The jar lies in `target/`. The Maven wrapper comes with the templates.
 
-Maven takes the plugin API from the local Maven repository. The jar `fream-plugin-api-0.7.0.jar` from the [releases of fream-backend](https://github.com/Fream-Project/fream-backend/releases) gets there once with this command.
+Maven takes the plugin API from the local Maven repository. The jar `fream-plugin-api-0.8.0.jar` from the [releases of fream-backend](https://github.com/Fream-Project/fream-backend/releases) gets there once with this command.
 
 ```bash
-mvn install:install-file -Dfile=fream-plugin-api-0.7.0.jar \
-  -DgroupId=org.fream -DartifactId=fream-plugin-api -Dversion=0.7.0 -Dpackaging=jar
+mvn install:install-file -Dfile=fream-plugin-api-0.8.0.jar \
+  -DgroupId=org.fream -DartifactId=fream-plugin-api -Dversion=0.8.0 -Dpackaging=jar
 ```
 
 The POM created that way names no dependencies. A plugin that uses Jackson annotations adds `com.fasterxml.jackson.core:jackson-annotations` itself, the Spring Boot parent provides the version. Alternatively `./mvnw install -DskipTests` in a clone of `fream-backend` builds the API and puts it into the local Maven repository with all dependencies. Tests that load the classes of the server need this way, because it also installs them.
