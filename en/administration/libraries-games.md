@@ -17,6 +17,7 @@ The server expects games in chunks with a manifest. They are created with the sc
 
 - A single top level folder in the input is removed so that the game files sit at the root.
 - Files larger than the chunk size are split into parts (`chunk_0003.tar.gz.part000`, `...part001`).
+- Symbolic links stay links. A link to a folder is packed as link, the folder it points to on its own.
 - `FREAM_TMPDIR` sets a different temporary directory.
 - The exit code is 0 only on success. `check` fails on a wrong checksum or a damaged archive.
 - The server uses the same script. It is copied into the server jar when building, so plugins pack in the same format through `GamePackerInterface`.

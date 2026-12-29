@@ -17,6 +17,7 @@ Der Server erwartet Spiele in Chunks mit Manifest. Erzeugt werden sie mit dem Sk
 
 - Ein einzelner oberster Ordner in der Eingabe wird entfernt, damit die Spieldateien an der Wurzel liegen.
 - Dateien über der Chunkgröße werden in Teile aufgeteilt (`chunk_0003.tar.gz.part000`, `...part001`).
+- Symbolische Links bleiben Links. Ein Link auf einen Ordner wird als Link gepackt, der Ordner, auf den er zeigt, für sich.
 - `FREAM_TMPDIR` legt ein anderes temporäres Verzeichnis fest.
 - Der Exit Code ist nur bei Erfolg 0. `check` schlägt bei falscher Prüfsumme oder beschädigtem Archiv fehl.
 - Der Server nutzt dasselbe Script. Es wird beim Bauen in die Server-Jar kopiert, Plugins packen über `GamePackerInterface` also im selben Format.
