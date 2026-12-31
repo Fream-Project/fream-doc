@@ -44,7 +44,7 @@ The save entries of games and plans. `SaveConfigValidator` checks entries and pa
 
 ## features.ytdownloader
 
-Downloads trailer videos of games from a video platform when an admin adds them, so they are stored on the server like any other medium.
+Downloads trailer videos of games from a video platform with yt-dlp when an admin adds them, so they are stored on the server like any other medium.
 
 ![Package features.ytdownloader](../../diagrams/backend-features-ytdownloader.svg)
 

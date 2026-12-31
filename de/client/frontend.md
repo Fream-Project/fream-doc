@@ -39,6 +39,7 @@ Das Wurzellayout (`routes/+layout.svelte`) enthält die gemeinsamen Elemente all
 | `lib/components/` | Gemeinsame Komponenten wie Navigation, Chat, Kommentare, Spielstand-Manager, Dialoge und Nutzerkarten, mit Unterordnern für Overlay, Stream und Plugins |
 | `lib/stream/` | Client des Stream-Zuschauers, Codec und Eingabe-Vorlieben, Pad-Belegung. |
 | `lib/plugins/` | Hosting der Client-Teile von Plugins, siehe [Plugin-Host](plugin-host.md). |
+| `lib/dialogs.ts` | Zentrale Abfragen und Hinweise, per Controller bedienbar. |
 | `lib/i18n/` | `de.json` und `en.json`. |
 
 ## Rechte in der Oberfläche

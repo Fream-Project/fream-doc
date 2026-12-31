@@ -172,7 +172,9 @@
    "file": "backend-features-ytdownloader.svg",
    "classes": [
     "YouTubeDownloadService",
-    "YouTubeDownloadServiceInterface"
+    "YouTubeDownloadServiceInterface",
+    "YouTubeDownloadSettings",
+    "YtDlpArguments"
    ]
   },
   {
@@ -688,6 +690,7 @@
     "CommentsSection.svelte",
     "ConfirmDialog.svelte",
     "DeviceSettings.svelte",
+    "DialogHost.svelte",
     "FriendPickerModal.svelte",
     "GifPicker.svelte",
     "GlobalSaves.svelte",
@@ -759,6 +762,7 @@
    "modules": [
     "api.ts",
     "backendError.ts",
+    "dialogs.ts",
     "gameInvites.ts",
     "i18n-helper.ts",
     "i18n.ts",

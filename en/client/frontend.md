@@ -39,6 +39,7 @@ The root layout (`routes/+layout.svelte`) contains the elements shared by all pa
 | `lib/components/` | Shared components such as navigation, chat, comments, save manager, dialogs and user cards, with sub folders for overlay, stream and plugins |
 | `lib/stream/` | Client of the stream viewer, codec and input preferences, pad mapping. |
 | `lib/plugins/` | Hosting of plugin client parts, see [Plugin host](plugin-host.md). |
+| `lib/dialogs.ts` | Central questions and notices, reachable with the controller. |
 | `lib/i18n/` | `de.json` and `en.json`. |
 
 ## Rights in the interface

@@ -1694,7 +1694,7 @@
   "adminCheck": false,
   "produces": null,
   "consumes": null,
-  "javadoc": "Identifies a game with a provider game and loads its metadata @param gameUUID: String id of the game @param providerGameId: String id at the provider @param igdbID: String old name of providerGameId @param providerName: String provider, null for the main one @return ResponseEntity ok, 400 without id"
+  "javadoc": "Identifies a game with a provider game and loads its metadata @param gameUUID: String id of the game @param providerGameId: String id at the provider @param igdbID: String old name of providerGameId @param providerName: String provider, null for the main one @return ResponseEntity ok with message and warnings (media not loaded), 400 without id"
  },
  {
   "method": "POST",
@@ -1765,7 +1765,7 @@
   "adminCheck": false,
   "produces": null,
   "consumes": null,
-  "javadoc": "Downloads a provider media into a game @param gameUUID: String id of the game @param mediaIdentifier: String id at the provider @param category: MediaCategory kind @param providerName: String provider, null for the main one @return ResponseEntity ok or 400"
+  "javadoc": "Downloads a provider media into a game @param gameUUID: String id of the game @param mediaIdentifier: String id at the provider @param category: MediaCategory kind @param providerName: String provider, null for the main one @return ResponseEntity ok, 400 with the reason if a trailer download fails"
  },
  {
   "method": "GET",

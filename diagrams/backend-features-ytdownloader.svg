@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="222" viewBox="0 0 880 222" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1258" height="428" viewBox="0 0 1258 428" font-family="Segoe UI, Roboto, Arial, sans-serif">
 <defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#4a6a8a"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#9aa7b4"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20" y="20" font-size="14" font-weight="700" fill="#1f2328">Package org.fream.features.ytdownloader</text>
 <g transform="translate(0,18)">
 <line x1="440.0" y1="80.4" x2="400.0" y2="79.6" stroke="#4a6a8a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="820.0" y1="103.0" x2="860.0" y2="107.1" stroke="#b4bec8" stroke-width="1" marker-end="url(#open)"/>
 <rect x="20" y="20" width="380" height="112" rx="4" fill="#ffffff" stroke="#7aa37a" stroke-width="1.2"/>
 <rect x="20" y="20" width="380" height="40" rx="4" fill="#eef6ee" stroke="#7aa37a" stroke-width="1.2"/>
 <text x="210.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;interface, API&gt;&gt;</text>
@@ -15,9 +16,29 @@
 <rect x="440.0" y="20" width="380" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
 <text x="630.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Service&gt;&gt;</text>
 <text x="630.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">YouTubeDownloadService</text>
-<text x="448.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-mediaService: MediaServiceInterface</text>
-<line x1="440.0" y1="88.0" x2="820" y2="88.0" stroke="#8aa4c1" stroke-width="1"/>
-<text x="448.0" y="106.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+initSettings()</text>
+<text x="448.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-FILE_NAME: String</text>
+<text x="448.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-mediaService: MediaServiceInterface</text>
+<line x1="440.0" y1="104.0" x2="820" y2="104.0" stroke="#8aa4c1" stroke-width="1"/>
 <text x="448.0" y="122.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+isAutoDownloadEnabled(): boolean</text>
 <text x="448.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+downloadAndSaveYouTubeVideo(String, MediaCategor...</text>
+<rect x="860.0" y="20" width="338" height="208" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="860.0" y="20" width="338" height="40" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="1029.0" y="34" font-size="10.5" fill="#59636e" text-anchor="middle">&lt;&lt;Component&gt;&gt;</text>
+<text x="1029.0" y="52" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">YouTubeDownloadSettings</text>
+<text x="868.0" y="80" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+EXECUTABLE: String</text>
+<text x="868.0" y="96" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+AUTO_DOWNLOAD: String</text>
+<text x="868.0" y="112" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+DEFAULT_ARGUMENTS: String</text>
+<line x1="860.0" y1="120.0" x2="1198" y2="120.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="868.0" y="138.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+getInitialSettings(): List&lt;SettingDefinition&gt;</text>
+<text x="868.0" y="154.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+supports(String): boolean</text>
+<text x="868.0" y="170.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+validate(String, String): Optional&lt;String&gt;</text>
+<text x="868.0" y="186.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+executable(): String</text>
+<text x="868.0" y="202.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+arguments(): List&lt;String&gt;</text>
+<text x="868.0" y="218.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+autoDownload(): boolean</text>
+<rect x="20" y="274" width="219" height="80" rx="4" fill="#ffffff" stroke="#8aa4c1" stroke-width="1.2"/>
+<rect x="20" y="274" width="219" height="24" rx="4" fill="#eef3f9" stroke="#8aa4c1" stroke-width="1.2"/>
+<text x="129.5" y="290" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">YtDlpArguments</text>
+<text x="28" y="318" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">-FORBIDDEN_LONG: List&lt;String&gt;</text>
+<line x1="20" y1="326.0" x2="239" y2="326.0" stroke="#8aa4c1" stroke-width="1"/>
+<text x="28" y="344.0" font-size="11.5" font-family="Consolas, Menlo, monospace" fill="#24292f">+split(String): List&lt;String&gt;</text>
 </g></svg>

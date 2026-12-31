@@ -90,7 +90,7 @@ Enthält `SaveBinding`, `SaveConfigException`, `SaveConfigValidator`, `SaveEntri
 
 ## org.fream.features.ytdownloader
 
-Enthält `YouTubeDownloadService`, `YouTubeDownloadServiceInterface`.
+Enthält `YouTubeDownloadService`, `YouTubeDownloadServiceInterface`, `YouTubeDownloadSettings`, `YtDlpArguments`.
 
 ![org.fream.features.ytdownloader](../../diagrams/backend-features-ytdownloader.svg)
 

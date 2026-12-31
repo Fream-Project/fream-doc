@@ -6,7 +6,7 @@ One diagram per folder of the frontend and per Rust module, generated from the c
 
 ## components
 
-Contains `Chat.svelte`, `CommentsSection.svelte`, `ConfirmDialog.svelte`, `DeviceSettings.svelte`, `FriendPickerModal.svelte`, `GifPicker.svelte`, `GlobalSaves.svelte`, `ImageModal.svelte`, `Multiplayer.svelte`, `Navbar.svelte`, `Pagination.svelte`, `ProfileMediaView.svelte`, `QuickConnectApproveModal.svelte`, `SaveConflictDialog.svelte`, `SaveConflictHost.svelte`, `SaveManager.svelte`, `Titlebar.svelte`, `ToastCard.svelte`, `UserAvatar.svelte`, `UserCardView.svelte`, `UserHoverCardHost.svelte`, `UserSearchModal.svelte`, `VersionMismatchDialog.svelte`.
+Contains `Chat.svelte`, `CommentsSection.svelte`, `ConfirmDialog.svelte`, `DeviceSettings.svelte`, `DialogHost.svelte`, `FriendPickerModal.svelte`, `GifPicker.svelte`, `GlobalSaves.svelte`, `ImageModal.svelte`, `Multiplayer.svelte`, `Navbar.svelte`, `Pagination.svelte`, `ProfileMediaView.svelte`, `QuickConnectApproveModal.svelte`, `SaveConflictDialog.svelte`, `SaveConflictHost.svelte`, `SaveManager.svelte`, `Titlebar.svelte`, `ToastCard.svelte`, `UserAvatar.svelte`, `UserCardView.svelte`, `UserHoverCardHost.svelte`, `UserSearchModal.svelte`, `VersionMismatchDialog.svelte`.
 
 ![components](../../diagrams/client-components.svg)
 
@@ -36,7 +36,7 @@ Contains `devices.ts`, `messaging.ts`, `multiplayer.ts`.
 
 ## lib/core
 
-Contains `api.ts`, `backendError.ts`, `gameInvites.ts`, `i18n-helper.ts`, `i18n.ts`, `media.ts`, `overlayHud.ts`, `overlaySettings.ts`, `padNav.ts`, `planError.ts`, `platformFilter.ts`, `pluginNotificationFormat.ts`, `pluginNotifications.ts`, `releaseYear.ts`, `saveConflicts.ts`, `saveTexts.ts`, `types.ts`, `uiDiagnostics.ts`, `userCard.ts`, `users.ts`, `versionCheck.ts`, `videoLoop.ts`.
+Contains `api.ts`, `backendError.ts`, `dialogs.ts`, `gameInvites.ts`, `i18n-helper.ts`, `i18n.ts`, `media.ts`, `overlayHud.ts`, `overlaySettings.ts`, `padNav.ts`, `planError.ts`, `platformFilter.ts`, `pluginNotificationFormat.ts`, `pluginNotifications.ts`, `releaseYear.ts`, `saveConflicts.ts`, `saveTexts.ts`, `types.ts`, `uiDiagnostics.ts`, `userCard.ts`, `users.ts`, `versionCheck.ts`, `videoLoop.ts`.
 
 ![lib/core](../../diagrams/client-lib-core.svg)
 

@@ -44,7 +44,7 @@ Die Spielstandeinträge von Spielen und Plans. `SaveConfigValidator` prüft Eint
 
 ## features.ytdownloader
 
-Lädt Trailer Videos von Spielen von einer Videoplattform, wenn ein Admin sie hinzufügt. So liegen sie wie jedes andere Medium auf dem Server.
+Lädt Trailer Videos von Spielen mit yt-dlp von einer Videoplattform, wenn ein Admin sie hinzufügt. So liegen sie wie jedes andere Medium auf dem Server.
 
 ![Package features.ytdownloader](../../diagrams/backend-features-ytdownloader.svg)
 

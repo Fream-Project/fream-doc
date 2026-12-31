@@ -25,6 +25,26 @@ Schlüssel, Tokens und Passwörter sind geheime Einstellungen, nämlich `igdb_se
 | `main_game_api_provider` | Name des Metadaten-Providers für Scans und Suchen. |
 | Schlüssel und Tokens der Provider | Jeder eingebaute oder Plugin-Provider bringt die Einstellungen mit, die er braucht, zum Beispiel einen API-Key. Optionale Tokens heben Rate Limits an. |
 
+## Trailer-Download
+
+Trailer werden mit [yt-dlp](https://github.com/yt-dlp/yt-dlp) geladen. Auf dem Server müssen yt-dlp, ffmpeg und eine JavaScript-Laufzeit wie node installiert sein.
+
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `yt_dlp_path` | `yt-dlp` | Pfad oder Name des Programms yt-dlp. |
+| `yt_dlp_arguments` | siehe unten | Argumente für yt-dlp, getrennt durch Leerzeichen oder Zeilenumbrüche. `"..."` und `'...'` fassen zusammen, `\` maskiert das nächste Zeichen. Es läuft keine Shell. Leer heißt keine Argumente. |
+| `yt_dlp_auto_download` | `false` | Trailer des Providers beim Identifizieren eines Spiels laden. |
+
+Der Standard von `yt_dlp_arguments` lädt bei einer Playlist-URL nur das Video selbst, das beste Video und den besten Ton bis 1080p und bevorzugt h264 und aac, weil jeder Player sie abspielt. Gibt es nichts bis 1080p, nimmt yt-dlp die nächste Auflösung, statt abzubrechen. Das Ergebnis wird zu einer mp4 zusammengeführt:
+
+```
+--no-playlist --no-cache-dir --force-ipv4 --js-runtimes node -f "bv*+ba/b" -S "res:1080,vcodec:h264,acodec:aac" --merge-output-format mp4
+```
+
+Fream fügt nur die Ausgabedatei und die URL hinzu. Deshalb werden `-o`/`--output`, `-P`/`--paths`, `-a`/`--batch-file`, `--load-info-json` und `--` abgelehnt. Alles andere, etwa `--ffmpeg-location`, `--js-runtimes node:/pfad/zu/node`, `--proxy` oder `--extractor-args`, lässt sich hier einstellen.
+
+Schlägt ein Download fehl, zeigt das Adminpanel den letzten Fehler von yt-dlp.
+
 ## Multiplayer
 
 | Schlüssel | Standard | Bedeutung |
