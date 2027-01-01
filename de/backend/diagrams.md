@@ -192,7 +192,7 @@ Enthält `ClientManifest`, `ClientPluginConsentEntity`, `ClientPluginConsentRepo
 
 ## org.fream.plugin.data
 
-Enthält `PluginBackupService`, `PluginDataConfig`, `PluginDataDeletionService`, `PluginDataEntity`, `PluginDataRepository`, `PluginDataStore`, `PluginDataStoreService`, `PluginDataStores`, `PluginSchema`, `PluginSchemaInitializer`.
+Enthält `PluginDataConfig`, `PluginDataDeletionService`, `PluginDataEntity`, `PluginDataRepository`, `PluginDataStore`, `PluginDataStoreService`, `PluginDataStores`, `PluginSchema`, `PluginSchemaInitializer`.
 
 ![org.fream.plugin.data](../../diagrams/backend-plugin-data.svg)
 
@@ -297,6 +297,12 @@ Enthält `DeviceHeartbeatForm`, `DeviceInfoDto`, `RemoteDeviceCommandDto`.
 Enthält `BackendVersion`, `InfoController`, `RestartController`.
 
 ![org.fream.system](../../diagrams/backend-system.svg)
+
+## org.fream.system.database
+
+Enthält `CoreSchemaFilterProvider`, `CoreSchemaMigrator`, `DatabaseBackupService`, `DatabaseConfig`.
+
+![org.fream.system.database](../../diagrams/backend-system-database.svg)
 
 ## org.fream.user
 

@@ -34,8 +34,23 @@ Die Seiten nutzen das Markdown von GitHub. Links zwischen Seiten sind relative P
 - Jeder sichtbare Text des Clients steht in den Dateien unter `fream-client/src/lib/i18n`.
 - Client-Änderungen funktionieren auf jedem Linux-Gerät. Keine Sonderwege für einzelne Geräte.
 - Ein Problem erst als Issue erstellen, dann nachstellen und den Code fixen.
-- Während der Entwicklung keine Kompatibilitätsschichten für alte Namen oder Formate. Sauber umbenennen und auf neue Versionsstandards aktualisieren.
+- Während der Entwicklung keine Kompatibilitätsschichten für alte Namen oder Formate. Sauber umbenennen und auf neue Versionsstandards aktualisieren. Ausnahme ist die Datenbank, siehe unten.
 - Test Oriented Development. Mit jeder Code-Erweiterung Tests schreiben, die die zusätzliche Änderung testen.
+
+## Änderungen an der Datenbank
+
+Ab 0.8 wird jede Datenbank einer älteren Fream-Version beim Start des Servers aktualisiert. Alle Änderungen am Datenbankschema finden in den Flyway-Migrationen des Kerns statt:
+
+```
+fream-backend/fream-server/src/main/resources/db/migration/h2/
+fream-backend/fream-server/src/main/resources/db/migration/postgresql/
+```
+
+- Jede Änderung an Entities, Tabellen, Spalten, Indizes oder gespeicherten Daten, bspw. eine umbenannte oder entfernte Einstellung, braucht eine neue Migration `V<n>__fream_<version>_<was>.sql` mit der nächsten Nummer.
+- Veröffentlichte Migrationen werden nie geändert, auch nicht zum Korrigieren. Eine Korrektur ist eine neue Migration!
+- `V1__fream_0_7_0.sql` ist das Schema von 0.7.0. Datenbanken von 0.7 ohne Migrationshistorie werden als V1 markiert und bekommen nur die späteren Migrationen.
+- Die DDL einer geänderten Entity lässt sich von Hibernate erzeugen. Den Server einmal mit `jakarta.persistence.schema-generation.scripts.action=create` auf einer leeren Datenbank starten und die betroffenen Zeilen übernehmen.
+- Plugins halten ihre Tabellen im eigenen Schema mit eigenen Migrationen unter `db/plugin/<id>/`, siehe [Server-Plugins](../plugins/server-plugins.md).
 
 ## Tests, bevor eine Änderung fertig ist
 

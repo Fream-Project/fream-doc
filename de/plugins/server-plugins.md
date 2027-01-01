@@ -145,7 +145,7 @@ public class Visit {
 - Entity-Namen benötigen das Präfix des Plugins, da sie serverweit eindeutig sein müssen.
 - Join-Tabellen und Collection-Tabellen liegen ebenfalls im eigenen Schema.
 - Beziehungen zu Entities des Kerns oder anderer Plugins sind nicht erlaubt, stattdessen werden IDs gespeichert.
-- Flyway-Migrationen liegen in der Jar unter `db/plugin/<id>/V1__beschreibung.sql` und laufen im eigenen Schema, bevor Hibernate die Entities liest. Ohne Migrationen legt Hibernate die Tabellen selbst an.
+- Flyway-Migrationen liegen in der Jar unter `db/plugin/<id>/V1__beschreibung.sql` und laufen im eigenen Schema, bevor Hibernate die Entities liest. Hibernate legt keine Tabellen an. Ein Plugin mit Entities ohne Migrationen wird abgelehnt.
 
 Vor jeder Installation und jedem Update sichert der Server die Datenbank. "Daten löschen" im Plugin-Menü entfernt Schema, Speichereinträge, Medien und Einstellungen des Plugins.
 

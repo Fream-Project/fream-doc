@@ -145,7 +145,7 @@ public class Visit {
 - Entity names need the prefix of the plugin, as they must be unique across the server.
 - Join tables and collection tables also live in the own schema.
 - Relations to entities of the core or other plugins are not allowed, IDs are stored instead.
-- Flyway migrations live in the jar under `db/plugin/<id>/V1__description.sql` and run in the own schema before Hibernate reads the entities. Without migrations Hibernate creates the tables itself.
+- Flyway migrations live in the jar under `db/plugin/<id>/V1__description.sql` and run in the own schema before Hibernate reads the entities. Hibernate creates no tables. A plugin with entities but without migrations is rejected.
 
 The server backs up the database before every install and update. "Delete data" in the plugin menu removes schema, store entries, media and settings of the plugin.
 

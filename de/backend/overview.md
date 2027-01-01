@@ -40,7 +40,7 @@ Ein Neustart aus dem Adminpanel schließt den Spring-Context und führt diese Sc
 
 | Daten | Ablage |
 |---|---|
-| Datenbank | Standardmäßig H2 als Datei in `data/`. Hibernate aktualisiert das Schema beim Start (`ddl-auto=update`). |
+| Datenbank | Standardmäßig H2 als Datei in `data/`, PostgreSQL ist auch möglich. Beim Start führt `CoreSchemaMigrator` die Flyway-Migrationen in `db/migration/<vendor>/` aus, nach einem Backup nach `data/backups/`. |
 | Medien | Unterhalb der Einstellung `fream_data_root_path`, ein Ordner pro Medienkategorie |
 | Spiele | Bibliotheksordner, nur lesender Zugriff |
 | Plugins | Eigenes Datenbankschema und Key-Value-Speicher pro Plugin |

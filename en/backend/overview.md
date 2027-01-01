@@ -40,7 +40,7 @@ A restart from the admin panel closes the Spring context and runs these steps ag
 
 | Data | Storage |
 |---|---|
-| Database | H2 as a file in `data/` by default. Hibernate updates the schema at startup (`ddl-auto=update`). |
+| Database | H2 as a file in `data/` by default, PostgreSQL also possible. At startup `CoreSchemaMigrator` runs the Flyway migrations in `db/migration/<vendor>/`, after a backup to `data/backups/`. |
 | Media | Below the setting `fream_data_root_path`, one folder per media category |
 | Games | Library folders, read only access |
 | Plugins | Own database schema and key value store per plugin |

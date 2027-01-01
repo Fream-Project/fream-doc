@@ -7,7 +7,9 @@
 3. Die Jar in `/opt/fream` ersetzen. Bei geändertem Dateinamen `ExecStart` in der Dienstdatei anpassen.
 4. Server starten und das Log prüfen mit `journalctl -u fream -f`.
 
-Das Datenbankschema wird beim Start aktualisiert. Während der Entwicklung können sich Formate ohne Migration ändern. Die Release Notes beschreiben in diesem Fall die nötigen Anpassungen.
+Beim Start bringt der Server die Datenbank mit den mitgelieferten Migrationen auf seine Version. Vorher sichert er die Datenbank nach `data/backups/` (Einstellung `app.database.backup-folder`). Ein Server ab 0.8 aktualisiert jede Datenbank ab 0.7.0.
+
+Eine neuere Datenbank lässt sich nicht auf eine ältere Version zurückführen. Für den Weg zurück den Server stoppen, das Backup von vor dem Update zurückspielen und die alte Version starten.
 
 Server und Clients müssen zueinander passen. Bringt der Server neue Endpunkte oder Felder mit, sollten auch die Clients aktualisiert werden.
 
@@ -27,7 +29,7 @@ AppImage ersetzen oder das neue RPM installieren. Installierte Spiele, Runtimes 
 
 > **Tipp**
 >
-> Vor jeder Plugin-Installation und jedem Plugin-Update sichert der Server die Datenbank automatisch nach `plugins/backups/`. Ein reguläres Backup ersetzt das nicht.
+> Vor jeder Änderung an der Datenbank sichert der Server sie automatisch, bei einer neuen Fream-Version nach `data/backups/`, bei Plugin-Installationen und -Updates nach `plugins/backups/`. Bei PostgreSQL braucht das `pg_dump`. Ein reguläres Backup ersetzt das nicht.
 ## Admin-Passwort vergessen
 
 Den Server einmal mit `--resetAdmin` starten. Der Nutzer `admin` erhält ein neues Passwort und die Admin-Rolle, das Passwort erscheint einmalig im Terminal. Die Option danach wieder entfernen.

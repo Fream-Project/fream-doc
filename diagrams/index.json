@@ -412,7 +412,6 @@
    "package": "org.fream.plugin.data",
    "file": "backend-plugin-data.svg",
    "classes": [
-    "PluginBackupService",
     "PluginDataConfig",
     "PluginDataDeletionService",
     "PluginDataEntity",
@@ -613,6 +612,16 @@
     "BackendVersion",
     "InfoController",
     "RestartController"
+   ]
+  },
+  {
+   "package": "org.fream.system.database",
+   "file": "backend-system-database.svg",
+   "classes": [
+    "CoreSchemaFilterProvider",
+    "CoreSchemaMigrator",
+    "DatabaseBackupService",
+    "DatabaseConfig"
    ]
   },
   {

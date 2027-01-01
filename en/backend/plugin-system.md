@@ -55,7 +55,7 @@ Data of plugins.
 | `PluginSchema` | Each plugin gets the database schema `plugin_<id>`. Its own entities live there. |
 | `PluginSchemaInitializer`, `PluginDataConfig` | Run before Hibernate maps the tables. Back up the database if plugins changed, create schemas and run the migrations from `db/plugin/<id>/`. |
 | `PluginDataStore`, `PluginDataStores` | A key value store per plugin for small data, without own tables. |
-| `PluginBackupService` | Copy of the database before installs and updates, kept in `plugins/backups/`. |
+| `DatabaseBackupService` | Copy of the database before installs and updates, kept in `plugins/backups/`. Lives in `system.database` and also backs up before core migrations. |
 | `PluginDataDeletionService` | Deletes schema, store entries, media and settings of a switched off plugin |
 
 ![Package plugin.data](../../diagrams/backend-plugin-data.svg)

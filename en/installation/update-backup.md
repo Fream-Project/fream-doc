@@ -7,7 +7,9 @@
 3. Replace the jar in `/opt/fream`. If the file name changed, adjust `ExecStart` in the service file.
 4. Start the server and check the log with `journalctl -u fream -f`.
 
-The database schema is updated at startup. During development, formats can change without a migration. The release notes then describe the required adjustments.
+At startup the server brings the database to its version with the migrations it contains. Before that it backs up the database to `data/backups/` (setting `app.database.backup-folder`). A server from 0.8 on updates every database from 0.7.0 on.
+
+A newer database cannot be moved back to an older version. To go back, stop the server, restore the backup made before the update and start the old version.
 
 Server and clients must match. If the server brings new endpoints or fields, the clients should be updated as well.
 
@@ -27,7 +29,7 @@ Replace the AppImage or install the new RPM. Installed games, runtimes and saves
 
 > **Tip**
 >
-> Before every plugin installation and update the server automatically backs up the database to `plugins/backups/`. This does not replace a regular backup.
+> Before every update of the database the server automatically backs up the database, to `data/backups/` for a new Fream version and to `plugins/backups/` for plugin installations and updates. On PostgreSQL this needs `pg_dump`. This does not replace a regular backup.
 ## Lost admin password
 
 Start the server once with `--resetAdmin`. The user `admin` gets a new password and the admin role, and the password is printed once to the terminal. Remove the option afterwards.
